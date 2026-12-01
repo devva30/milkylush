@@ -140,23 +140,23 @@ export default function DispatchCustomerAssignmentPage({
       {/* Top Summary Stat Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>TOTAL CUSTOMERS IN HUB</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>TOTAL CUSTOMERS IN HUB</div>
           <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#1E293B', marginTop: '4px' }}>{users.length} Customers</div>
-          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>Registered customer profiles</div>
+          <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>Registered customer profiles</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>AUTO-ASSIGNED CUSTOMERS</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>AUTO-ASSIGNED CUSTOMERS</div>
           <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>{assignedUsersCount} / {users.length}</div>
-          <div style={{ fontSize: '0.75rem', color: '#047857', marginTop: '2px' }}>Dedicated rider mapped</div>
+          <div style={{ fontSize: '0.8rem', color: '#047857', marginTop: '2px' }}>Dedicated rider mapped</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: activeShiftSwap ? '#D97706' : '#64748B', textTransform: 'uppercase' }}>TEMPORARY SHIFT STATUS</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: activeShiftSwap ? '#D97706' : '#64748B', textTransform: 'uppercase' }}>TEMPORARY SHIFT STATUS</div>
           <div style={{ fontSize: '1.2rem', fontWeight: 700, color: activeShiftSwap ? '#D97706' : '#059669', marginTop: '6px' }}>
             {activeShiftSwap ? '⚠️ Active Substitute Override' : '🟢 Standard Duty Routes'}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>
             {activeShiftSwap ? `${activeShiftSwap.absentName} ➔ ${activeShiftSwap.subName}` : 'All riders on standard duty'}
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function DispatchCustomerAssignmentPage({
           <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ArrowRightLeft size={18} style={{ color: '#D97706' }} /> Rider Absence &amp; Shift Substitution Manager
           </h3>
-          <p style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '4px' }}>
+          <p style={{ fontSize: '0.84rem', color: '#64748B', marginTop: '4px' }}>
             If a rider is absent today, select a substitute rider. All dispatches assigned to the absent rider will automatically re-route to the substitute!
           </p>
 
@@ -191,7 +191,7 @@ export default function DispatchCustomerAssignmentPage({
                   border: '1px solid #FDE68A',
                   borderRadius: '6px',
                   padding: '0.35rem 0.85rem',
-                  fontSize: '0.75rem',
+                  fontSize: '0.8rem',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
@@ -203,7 +203,7 @@ export default function DispatchCustomerAssignmentPage({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '1rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <div>
-                  <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#1E293B' }}>Absent Rider Today</label>
+                  <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#1E293B' }}>Absent Rider Today</label>
                   <select
                     value={absentRiderId}
                     onChange={(e) => setAbsentRiderId(e.target.value)}
@@ -217,7 +217,7 @@ export default function DispatchCustomerAssignmentPage({
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#1E293B' }}>Substitute Rider</label>
+                  <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#1E293B' }}>Substitute Rider</label>
                   <select
                     value={substituteRiderId}
                     onChange={(e) => setSubstituteRiderId(e.target.value)}
@@ -289,7 +289,7 @@ export default function DispatchCustomerAssignmentPage({
         <div className="table-container" style={{ border: 'none' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.72rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
                 <th style={{ padding: '0.85rem 1.25rem' }}>CUSTOMER NAME</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>CONTACT PHONE</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>DELIVERY ADDRESS</th>
@@ -325,7 +325,7 @@ export default function DispatchCustomerAssignmentPage({
 
                       <td style={{ padding: '0.85rem 1.25rem' }}>
                         <span style={{
-                          fontSize: '0.72rem',
+                          fontSize: '0.78rem',
                           fontWeight: 700,
                           padding: '3px 10px',
                           borderRadius: '12px',

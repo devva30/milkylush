@@ -203,7 +203,7 @@ export default function NotificationCenter({
             <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-main)', margin: 0, lineHeight: 1.1 }}>
               Notifications
             </h4>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
               {unreadCount} unread alert{unreadCount !== 1 ? 's' : ''}
             </span>
           </div>
@@ -215,7 +215,7 @@ export default function NotificationCenter({
               onClick={handleMarkAllRead}
               title="Mark all as read"
               style={{
-                fontSize: '0.74rem',
+                fontSize: '0.8rem',
                 fontWeight: 600,
                 color: '#047857',
                 backgroundColor: '#ECFDF5',
@@ -268,7 +268,7 @@ export default function NotificationCenter({
             border: activeFilter === 'all' ? '1px solid #047857' : '1px solid var(--border-color)',
             backgroundColor: activeFilter === 'all' ? '#047857' : 'var(--bg-card)',
             color: activeFilter === 'all' ? '#FFFFFF' : 'var(--text-main)',
-            fontSize: '0.74rem',
+            fontSize: '0.8rem',
             fontWeight: 600,
             cursor: 'pointer'
           }}
@@ -284,7 +284,7 @@ export default function NotificationCenter({
             border: activeFilter === 'unread' ? '1px solid #047857' : '1px solid var(--border-color)',
             backgroundColor: activeFilter === 'unread' ? '#047857' : 'var(--bg-card)',
             color: activeFilter === 'unread' ? '#FFFFFF' : 'var(--text-main)',
-            fontSize: '0.74rem',
+            fontSize: '0.8rem',
             fontWeight: 600,
             cursor: 'pointer'
           }}
@@ -356,10 +356,10 @@ export default function NotificationCenter({
                     <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.25 }}>
                       {notif.title}
                     </div>
-                    <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '2px', lineHeight: 1.35 }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px', lineHeight: 1.35 }}>
                       {notif.message}
                     </div>
-                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', marginTop: '4px', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '4px', fontWeight: 600 }}>
                       {notif.timestamp}
                     </div>
                   </div>
@@ -386,7 +386,7 @@ export default function NotificationCenter({
           <div style={{ padding: '2.5rem 1rem', textAlign: 'center', color: 'var(--text-muted)' }}>
             <Bell size={28} style={{ opacity: 0.4, marginBottom: '8px' }} />
             <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>No notifications found</div>
-            <div style={{ fontSize: '0.75rem', marginTop: '2px' }}>You are all caught up!</div>
+            <div style={{ fontSize: '0.8rem', marginTop: '2px' }}>You are all caught up!</div>
           </div>
         )}
       </div>

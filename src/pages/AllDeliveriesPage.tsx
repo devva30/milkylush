@@ -286,13 +286,13 @@ export default function AllDeliveriesPage({
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             TOTAL PENDING DELIVERIES
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: 'var(--text-main)', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {totalEntriesCount}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Un-delivered active orders &amp; plans
           </div>
         </div>
@@ -308,13 +308,13 @@ export default function AllDeliveriesPage({
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             SUBSCRIPTION DELIVERIES
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {subCount}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Daily recurring milk &amp; dairy drops
           </div>
         </div>
@@ -330,13 +330,13 @@ export default function AllDeliveriesPage({
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             ONE-TIME ORDERS
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#2563EB', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {oneTimeCount}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Single custom product purchases
           </div>
         </div>
@@ -352,13 +352,13 @@ export default function AllDeliveriesPage({
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             UNASSIGNED DRIVERS
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#D97706', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {unassignedCount}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Awaiting fleet driver dispatch
           </div>
         </div>
@@ -380,7 +380,7 @@ export default function AllDeliveriesPage({
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
           
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', marginRight: '4px' }}>DATE:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-muted)', marginRight: '4px' }}>DATE:</span>
             {[
               { key: 'all', label: 'All Dates' },
               { key: 'today', label: 'Today' },
@@ -433,14 +433,14 @@ export default function AllDeliveriesPage({
         {/* Custom Date Range Picker Input (When Custom selected) */}
         {dateFilter === 'custom' && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', backgroundColor: 'var(--bg-main)', padding: '0.6rem 0.85rem', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-main)' }}>From Date:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main)' }}>From Date:</span>
             <input
               type="date"
               value={customStartDate}
               onChange={(e) => setCustomStartDate(e.target.value)}
               style={{ padding: '0.35rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '0.8rem' }}
             />
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-main)' }}>To Date:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main)' }}>To Date:</span>
             <input
               type="date"
               value={customEndDate}
@@ -455,7 +455,7 @@ export default function AllDeliveriesPage({
           
           {/* Order Type Chips */}
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', marginRight: '4px' }}>TYPE:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-muted)', marginRight: '4px' }}>TYPE:</span>
             {[
               { key: 'all', label: 'All Types' },
               { key: 'subscription', label: 'Subscription' },
@@ -471,7 +471,7 @@ export default function AllDeliveriesPage({
                   backgroundColor: typeFilter === t.key ? '#047857' : 'var(--bg-main)',
                   color: typeFilter === t.key ? '#FFFFFF' : 'var(--text-main)',
                   fontWeight: 600,
-                  fontSize: '0.78rem',
+                  fontSize: '0.84rem',
                   cursor: 'pointer'
                 }}
               >
@@ -479,7 +479,7 @@ export default function AllDeliveriesPage({
               </button>
             ))}
 
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', marginLeft: '8px', marginRight: '4px' }}>STATUS:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-muted)', marginLeft: '8px', marginRight: '4px' }}>STATUS:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
@@ -489,7 +489,7 @@ export default function AllDeliveriesPage({
                 border: '1px solid var(--border-color)',
                 backgroundColor: 'var(--bg-main)',
                 color: 'var(--text-main)',
-                fontSize: '0.78rem',
+                fontSize: '0.84rem',
                 fontWeight: 600,
                 outline: 'none',
                 cursor: 'pointer'
@@ -533,15 +533,15 @@ export default function AllDeliveriesPage({
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)' }}>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DELIVERY ID</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>CUSTOMER</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>ADDRESS &amp; HUB</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>PRODUCTS</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TYPE</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>SCHEDULED DATE</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DRIVER FLEET</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>STATUS</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>ACTIONS</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DELIVERY ID</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>CUSTOMER</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>ADDRESS &amp; HUB</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>PRODUCTS</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TYPE</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>SCHEDULED DATE</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DRIVER FLEET</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>STATUS</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>ACTIONS</th>
               </tr>
             </thead>
             <tbody>
@@ -560,17 +560,17 @@ export default function AllDeliveriesPage({
                     {/* Customer */}
                     <td style={{ fontWeight: 600, fontSize: '0.82rem', padding: '0.75rem 0.85rem', verticalAlign: 'middle' }}>
                       <div style={{ color: '#047857' }}>{item.customerName}</div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '1px' }}>📞 {item.phone}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '1px' }}>📞 {item.phone}</div>
                     </td>
 
                     {/* Address */}
-                    <td style={{ fontSize: '0.78rem', color: 'var(--text-main)', maxWidth: '240px', padding: '0.75rem 0.85rem', verticalAlign: 'middle', lineHeight: 1.3 }}>
+                    <td style={{ fontSize: '0.84rem', color: 'var(--text-main)', maxWidth: '240px', padding: '0.75rem 0.85rem', verticalAlign: 'middle', lineHeight: 1.3 }}>
                       {item.address}
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                         📍 {hubCodeName}
                       </div>
                       {(item.deliveryInstructions || item.rawObject?.deliveryInstructions) && (
-                        <div style={{ marginTop: '4px', fontSize: '0.71rem', fontWeight: 600, color: '#B45309', backgroundColor: '#FEF3C7', border: '1px solid #FDE68A', borderRadius: '6px', padding: '2px 6px', display: 'inline-block' }}>
+                        <div style={{ marginTop: '4px', fontSize: '0.78rem', fontWeight: 600, color: '#B45309', backgroundColor: '#FEF3C7', border: '1px solid #FDE68A', borderRadius: '6px', padding: '2px 6px', display: 'inline-block' }}>
                           📝 Note: {item.deliveryInstructions || item.rawObject?.deliveryInstructions}
                         </div>
                       )}
@@ -589,7 +589,7 @@ export default function AllDeliveriesPage({
                         border: item.orderType === 'Subscription' ? '1px solid #A7F3D0' : '1px solid #BFDBFE',
                         padding: '3px 9px',
                         borderRadius: '12px',
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         fontWeight: 700,
                         display: 'inline-block'
                       }}>
@@ -598,9 +598,9 @@ export default function AllDeliveriesPage({
                     </td>
 
                     {/* Scheduled Date & Time */}
-                    <td style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-main)', padding: '0.75rem 0.85rem', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
+                    <td style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main)', padding: '0.75rem 0.85rem', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                       <div>{formatDateTimeString(item.rawDate, item.rawObject?.timing)}</div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                         📅 Slot: {item.rawObject?.timing === 'evening' ? 'Evening (5-7 PM)' : 'Morning (6-8 AM)'}
                       </div>
                     </td>
@@ -621,7 +621,7 @@ export default function AllDeliveriesPage({
                           border: '1px solid var(--border-color)',
                           backgroundColor: 'var(--bg-main)',
                           color: item.deliveryAgentId ? 'var(--text-main)' : '#D97706',
-                          fontSize: '0.74rem',
+                          fontSize: '0.8rem',
                           fontWeight: 600,
                           outline: 'none',
                           cursor: 'pointer'
@@ -644,7 +644,7 @@ export default function AllDeliveriesPage({
                         border: item.status === 'outForDelivery' ? '1px solid #FDE68A' : '1px solid #A7F3D0',
                         padding: '3px 9px',
                         borderRadius: '12px',
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         fontWeight: 700,
                         display: 'inline-block'
                       }}>
@@ -662,7 +662,7 @@ export default function AllDeliveriesPage({
                           border: '1px solid var(--border-color)',
                           backgroundColor: 'var(--bg-main)',
                           color: 'var(--text-main)',
-                          fontSize: '0.74rem',
+                          fontSize: '0.8rem',
                           fontWeight: 600,
                           cursor: 'pointer',
                           whiteSpace: 'nowrap'
@@ -696,7 +696,7 @@ export default function AllDeliveriesPage({
           flexWrap: 'wrap',
           gap: '1rem'
         }}>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
             Showing {filteredEntries.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} to {Math.min(currentPage * pageSize, filteredEntries.length)} of {filteredEntries.length} pending entries
           </span>
 
@@ -717,7 +717,7 @@ export default function AllDeliveriesPage({
             >
               <ChevronLeft size={16} />
             </button>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main)' }}>
               Page {currentPage} of {totalPages}
             </span>
             <button

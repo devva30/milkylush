@@ -249,13 +249,13 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.02)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             TOTAL BOTTLES ISSUED
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#0284C7', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)' }}>
             {totalIssued} Units
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Cumulative milk drops
           </div>
         </div>
@@ -271,13 +271,13 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.02)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             PENDING WITH CUSTOMERS
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#D97706', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)' }}>
             {totalPending} Bottles
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Awaiting empty pickup
           </div>
         </div>
@@ -293,13 +293,13 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.02)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             COLLECTED TODAY
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)' }}>
             {collectedToday} Bottles
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Returned by riders today
           </div>
         </div>
@@ -315,13 +315,13 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.02)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             DAMAGED / BROKEN BOTTLES
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#DC2626', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)' }}>
             {totalDamaged} Units
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Reported broken / lost
           </div>
         </div>
@@ -348,7 +348,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                 backgroundColor: statusFilter === f.id ? '#047857' : 'var(--bg-main)',
                 color: statusFilter === f.id ? '#FFFFFF' : 'var(--text-main)',
                 fontWeight: 600,
-                fontSize: '0.76rem',
+                fontSize: '0.82rem',
                 cursor: 'pointer',
               }}
             >
@@ -371,7 +371,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
               borderRadius: '8px',
               border: '1px solid var(--border-color)',
               backgroundColor: 'var(--bg-main)',
-              fontSize: '0.78rem',
+              fontSize: '0.84rem',
               color: 'var(--text-main)',
               outline: 'none'
             }}
@@ -385,7 +385,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
         <div className="table-container" style={{ border: 'none', borderRadius: '0' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER &amp; ROUTE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>ASSIGNED RIDER</th>
                 <th style={{ padding: '0.85rem 1rem' }}>ISSUED BOTTLES</th>
@@ -404,8 +404,8 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                 <tr key={r.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.88rem' }}>{r.customerName}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>Route: {r.route}</div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Phone: {r.phone}</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px' }}>Route: {r.route}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Phone: {r.phone}</div>
                   </td>
                   
                   <td style={{ padding: '0.85rem 1rem', fontSize: '0.82rem', fontWeight: 600, color: '#047857' }}>
@@ -438,7 +438,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
 
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <span style={{
-                      fontSize: '0.72rem',
+                      fontSize: '0.78rem',
                       fontWeight: 700,
                       color: r.status === 'Collected Today' ? '#047857' : r.status === 'Overdue (> 7 Days)' ? '#DC2626' : '#D97706',
                       backgroundColor: r.status === 'Collected Today' ? '#ECFDF5' : r.status === 'Overdue (> 7 Days)' ? '#FEE2E2' : '#FEF3C7',
@@ -456,7 +456,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                         onClick={() => handleOpenHistoryModal(r)}
                         style={{
                           padding: '0.38rem 0.7rem',
-                          fontSize: '0.76rem',
+                          fontSize: '0.82rem',
                           fontWeight: 600,
                           backgroundColor: 'var(--bg-main)',
                           color: 'var(--text-main)',
@@ -476,7 +476,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                         onClick={() => handleOpenReturnModal(r)}
                         style={{
                           padding: '0.38rem 0.75rem',
-                          fontSize: '0.76rem',
+                          fontSize: '0.82rem',
                           fontWeight: 600,
                           backgroundColor: '#047857',
                           color: '#FFFFFF',
@@ -538,7 +538,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                 <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
                   Record Empty Bottle Return
                 </h3>
-                <span style={{ fontSize: '0.78rem', color: '#047857', fontWeight: 600 }}>Customer: {selectedRecord.customerName}</span>
+                <span style={{ fontSize: '0.84rem', color: '#047857', fontWeight: 600 }}>Customer: {selectedRecord.customerName}</span>
               </div>
               <button 
                 onClick={() => setIsReturnModalOpen(false)}
@@ -658,7 +658,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                         color: '#047857',
                         border: '1px solid #A7F3D0',
                         fontWeight: 700,
-                        fontSize: '0.74rem',
+                        fontSize: '0.8rem',
                         cursor: 'pointer'
                       }}
                     >
@@ -678,31 +678,31 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
             {/* Quick Summary Chips */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.75rem', marginBottom: '1rem' }}>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL ISSUED</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL ISSUED</div>
                 <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0284C7' }}>{selectedRecord.issuedCount} Bottles</div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>RETURNED TO DATE</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>RETURNED TO DATE</div>
                 <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#047857' }}>{selectedRecord.returnedCount} Bottles</div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>PENDING PICKUP</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>PENDING PICKUP</div>
                 <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#D97706' }}>{selectedRecord.pendingCount} Bottles</div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>DAMAGED</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>DAMAGED</div>
                 <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#DC2626' }}>{selectedRecord.damagedCount} Units</div>
               </div>
             </div>
 
             {/* Admin Manual Override Controls */}
             <div style={{ backgroundColor: '#ECFDF5', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid #A7F3D0', marginBottom: '1.25rem' }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', marginBottom: '6px' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', marginBottom: '6px' }}>
                 ⚙️ Admin Manual Bottle Counter Override (Syncs directly to Customer Profile)
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1.2fr', gap: '0.75rem', alignItems: 'center' }}>
                 <div>
-                  <label style={{ fontSize: '0.7rem', fontWeight: 600, color: '#047857', display: 'block', marginBottom: '2px' }}>Returned Bottles</label>
+                  <label style={{ fontSize: '0.76rem', fontWeight: 600, color: '#047857', display: 'block', marginBottom: '2px' }}>Returned Bottles</label>
                   <input
                     type="number"
                     value={editReturnedInput}
@@ -711,7 +711,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.7rem', fontWeight: 600, color: '#DC2626', display: 'block', marginBottom: '2px' }}>Damaged / Broken</label>
+                  <label style={{ fontSize: '0.76rem', fontWeight: 600, color: '#DC2626', display: 'block', marginBottom: '2px' }}>Damaged / Broken</label>
                   <input
                     type="number"
                     value={editDamagedInput}
@@ -744,7 +744,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                     backgroundColor: '#047857',
                     color: '#FFFFFF',
                     fontWeight: 700,
-                    fontSize: '0.78rem',
+                    fontSize: '0.84rem',
                     padding: '0.55rem 0.85rem',
                     borderRadius: '8px',
                     border: 'none',
@@ -809,7 +809,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                         <span>Date &amp; Time: {evt.date} • {evt.time}</span>
                       </div>
                       <span style={{
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         fontWeight: 700,
                         backgroundColor: evt.bottlesReturned > 0 ? '#ECFDF5' : '#FEF3C7',
                         color: evt.bottlesReturned > 0 ? '#047857' : '#D97706',
@@ -825,7 +825,7 @@ export default function BottleManagementPage({ selectedHubId, onNavigateTab, sho
                       📦 Items: {evt.items}
                     </div>
 
-                    <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.76rem', color: 'var(--text-muted)', paddingTop: '4px', borderTop: '1px solid var(--border-color)' }}>
+                    <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.82rem', color: 'var(--text-muted)', paddingTop: '4px', borderTop: '1px solid var(--border-color)' }}>
                       <div>🥛 <strong>Issued:</strong> {evt.bottlesIssued} Bottles</div>
                       <div>🍾 <strong>Returned:</strong> <span style={{ color: '#047857', fontWeight: 600 }}>{evt.bottlesReturned} Empties</span></div>
                       <div>⏳ <strong>Pending at Home:</strong> <span style={{ color: evt.pendingBalance > 0 ? '#D97706' : '#047857', fontWeight: 600 }}>{evt.pendingBalance} Bottles</span></div>

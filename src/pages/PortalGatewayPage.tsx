@@ -110,7 +110,7 @@ export default function PortalGatewayPage({
           }}>
             <div>
               <div style={{
-                fontSize: '0.75rem',
+                fontSize: '0.8rem',
                 fontWeight: 700,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',

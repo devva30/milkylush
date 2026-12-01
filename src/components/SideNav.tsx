@@ -82,7 +82,7 @@ export default function SideNav({
     onCloseMobile?.();
   };
 
-  const width = isCollapsed ? '72px' : '264px';
+  const width = isCollapsed ? '64px' : '228px';
 
   const button = (item: NavItem) => {
     const Icon = item.icon;
@@ -96,7 +96,7 @@ export default function SideNav({
         aria-current={active ? 'page' : undefined}
         className={`sidenav-item ${active ? 'active' : ''}`}
       >
-        <Icon size={18} strokeWidth={active ? 2.4 : 2} />
+        <Icon size={16} strokeWidth={active ? 2.4 : 2} />
         {!isCollapsed && <span>{item.label}</span>}
       </button>
     );
@@ -107,7 +107,7 @@ export default function SideNav({
       {isMobileOpen && <div className="sidebar-mobile-backdrop" onClick={onCloseMobile} />}
       <aside className={`sidebar-container sidenav ${isMobileOpen ? 'mobile-open' : ''}`} style={{ width }}>
         <div className="sidenav-brand">
-          <img src={logoImg} alt="MilkyLush" style={{ height: isCollapsed ? '28px' : '38px', maxWidth: isCollapsed ? '44px' : '170px', objectFit: 'contain' }} />
+          <img src={logoImg} alt="MilkyLush" style={{ height: isCollapsed ? '24px' : '32px', maxWidth: isCollapsed ? '40px' : '150px', objectFit: 'contain' }} />
           {!isCollapsed && consoleName && <div className="sidenav-console">{consoleName}</div>}
         </div>
 

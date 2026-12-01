@@ -410,7 +410,7 @@ These are real messages and each one is chargeable.`
           <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>
             Automated WhatsApp Messages
           </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '4px 0 14px 0' }}>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '4px 0 14px 0' }}>
             These send on their own, with nobody watching the panel. Choose which approved template each one
             uses. Saved for the whole team, so the automatic sender picks it up too.
           </div>
@@ -452,7 +452,7 @@ These are real messages and each one is chargeable.`
 
                       <span
                         style={{
-                          fontSize: '0.7rem',
+                          fontSize: '0.76rem',
                           fontWeight: 700,
                           padding: '2px 10px',
                           borderRadius: '10px',
@@ -464,7 +464,7 @@ These are real messages and each one is chargeable.`
                       </span>
                     </div>
 
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: '4px 0 10px 0' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '4px 0 10px 0' }}>
                       {AUTOMATION_LABELS[key].description}
                     </div>
 
@@ -487,7 +487,7 @@ These are real messages and each one is chargeable.`
                       </select>
 
                       {key === 'subscriptionExpiry' && (
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: 'var(--text-main)', fontWeight: 600 }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', color: 'var(--text-main)', fontWeight: 600 }}>
                           Send
                           <input
                             type="number"
@@ -522,7 +522,7 @@ These are real messages and each one is chargeable.`
                         {busy ? 'Saving…' : 'Save'}
                       </button>
 
-                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: !daysValid ? '#B91C1C' : changed ? '#92400E' : '#047857' }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: !daysValid ? '#B91C1C' : changed ? '#92400E' : '#047857' }}>
                         {!daysValid
                           ? 'Days must be between 1 and 30'
                           : changed
@@ -538,7 +538,7 @@ These are real messages and each one is chargeable.`
             </div>
           )}
 
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '10px' }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '10px' }}>
             To change the wording, edit the template in Getgabs and wait for Meta approval, then pick it here.
           </div>
         </div>
@@ -549,7 +549,7 @@ These are real messages and each one is chargeable.`
           <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)' }}>
             Staff alert number — {HUBS[selectedHubId]?.name || selectedHubId}
           </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '4px 0 12px 0' }}>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '4px 0 12px 0' }}>
             New order and new subscription alerts for this hub are sent to this WhatsApp number. Each hub has its own;
             switch hubs at the top to set the other one. Leave it empty to turn alerts off for this hub.
           </div>
@@ -582,7 +582,7 @@ These are real messages and each one is chargeable.`
             >
               {alertSaving ? 'Saving…' : 'Save'}
             </button>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: alertNote ? (alertNote.ok ? '#047857' : '#B91C1C') : !alertValid ? '#B91C1C' : alertChanged ? '#92400E' : 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: alertNote ? (alertNote.ok ? '#047857' : '#B91C1C') : !alertValid ? '#B91C1C' : alertChanged ? '#92400E' : 'var(--text-muted)' }}>
               {alertLoading
                 ? 'Loading…'
                 : alertNote
@@ -625,28 +625,28 @@ These are real messages and each one is chargeable.`
                     </option>
                   ))}
                 </select>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                   WhatsApp only delivers pre-approved templates. To change the wording, edit the template in Getgabs and wait for Meta approval.
                 </div>
                 {templatesError && (
-                  <div style={{ fontSize: '0.75rem', color: '#B91C1C', marginTop: '6px', fontWeight: 600 }}>{templatesError}</div>
+                  <div style={{ fontSize: '0.8rem', color: '#B91C1C', marginTop: '6px', fontWeight: 600 }}>{templatesError}</div>
                 )}
                 {templateInfoError && (
-                  <div style={{ fontSize: '0.75rem', color: '#B91C1C', marginTop: '6px', fontWeight: 600 }}>{templateInfoError}</div>
+                  <div style={{ fontSize: '0.8rem', color: '#B91C1C', marginTop: '6px', fontWeight: 600 }}>{templateInfoError}</div>
                 )}
                 {templateInfo && templateInfo.bodyVariables === 0 && (
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                     No variables: this is sent exactly as approved.
                   </div>
                 )}
                 {templateInfo && templateInfo.bodyVariables === 1 && (
-                  <div style={{ fontSize: '0.75rem', color: '#92400E', marginTop: '6px', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.8rem', color: '#92400E', marginTop: '6px', fontWeight: 600 }}>
                     This template has one variable, which is filled with each person's name. Getgabs' example for it is
                     “{templateInfo.examples[0]}”. Only use it if the message opens with something like “Hi {'{{1}}'},”.
                   </div>
                 )}
                 {templateBlocked && templateInfo && (
-                  <div style={{ fontSize: '0.78rem', color: '#B91C1C', marginTop: '6px', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.84rem', color: '#B91C1C', marginTop: '6px', fontWeight: 600 }}>
                     This template needs {templateInfo.bodyVariables} values filled in for every message, which a broadcast
                     can't supply, so it can't be sent from here. Choose a template with no variables, or with only the
                     person's name.
@@ -669,7 +669,7 @@ These are real messages and each one is chargeable.`
                   <option value="typed">Type in numbers…</option>
                   <option value="upload">Upload a list from a file (Excel or CSV)…</option>
                 </select>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                   {targetAudience === 'custom'
                     ? `${recipients.length} customer(s) selected.`
                     : targetAudience === 'typed'
@@ -684,7 +684,7 @@ These are real messages and each one is chargeable.`
 
               {targetAudience === 'typed' && (
                 <div style={{ border: '1px dashed var(--border-color)', borderRadius: '12px', padding: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', backgroundColor: 'var(--bg-main)' }}>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                     Type or paste one or more mobile numbers, one per line or separated by commas. You can add a name
                     before a number, like “Ravi, 9876543210”. Indian mobile numbers only; nothing is saved.
                   </div>
@@ -698,7 +698,7 @@ These are real messages and each one is chargeable.`
                     style={{ width: '100%', padding: '0.6rem', borderRadius: '10px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.85rem', resize: 'vertical', outline: 'none', boxSizing: 'border-box' }}
                   />
                   {typedText.trim() && (
-                    <div style={{ fontSize: '0.78rem', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.84rem', fontWeight: 600 }}>
                       <span style={{ color: '#047857' }}>{typed.contacts.length} valid number(s)</span>
                       {typed.repeated > 0 && <span style={{ color: '#92400E' }}> · {typed.repeated} repeated removed</span>}
                       {typed.bad.length > 0 && (
@@ -707,11 +707,11 @@ These are real messages and each one is chargeable.`
                     </div>
                   )}
                   {overUploadLimit && (
-                    <div style={{ fontSize: '0.78rem', color: '#B91C1C', fontWeight: 700 }}>
+                    <div style={{ fontSize: '0.84rem', color: '#B91C1C', fontWeight: 700 }}>
                       One send is limited to {BROADCAST_MAX_UPLOAD} numbers.
                     </div>
                   )}
-                  <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', fontSize: '0.76rem', color: 'var(--text-main)', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', fontSize: '0.82rem', color: 'var(--text-main)', cursor: 'pointer' }}>
                     <input type="checkbox" data-testid="consent-typed" checked={consent} disabled={sending} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: '2px' }} />
                     <span>I confirm these people have agreed to receive WhatsApp messages from MilkyLush.</span>
                   </label>
@@ -720,7 +720,7 @@ These are real messages and each one is chargeable.`
 
               {targetAudience === 'upload' && (
                 <div style={{ border: '1px dashed var(--border-color)', borderRadius: '12px', padding: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.7rem', backgroundColor: 'var(--bg-main)' }}>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                     Upload an Excel (.xlsx) or CSV file with a column of mobile numbers and, if you have one, a column of
                     names. The file is read in your browser and the numbers are used for this send only; they are not saved
                     in MilkyLush. Indian mobile numbers only.
@@ -738,22 +738,22 @@ These are real messages and each one is chargeable.`
                     style={{ fontSize: '0.8rem', color: 'var(--text-main)' }}
                   />
 
-                  {uploadError && <div style={{ fontSize: '0.78rem', color: '#B91C1C', fontWeight: 600 }}>{uploadError}</div>}
+                  {uploadError && <div style={{ fontSize: '0.84rem', color: '#B91C1C', fontWeight: 600 }}>{uploadError}</div>}
 
                   {upload && imported && (
                     <>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-main)', fontWeight: 600 }}>
+                      <div style={{ fontSize: '0.84rem', color: 'var(--text-main)', fontWeight: 600 }}>
                         {upload.fileName}
                         {upload.sheetName ? ` · sheet “${upload.sheetName}”` : ''} · {imported.rows} row(s)
                       </div>
 
                       {imported.phoneColumn < 0 ? (
-                        <div style={{ fontSize: '0.78rem', color: '#B91C1C', fontWeight: 600 }}>
+                        <div style={{ fontSize: '0.84rem', color: '#B91C1C', fontWeight: 600 }}>
                           No column of phone numbers was found. Check the file has 10-digit mobile numbers, or choose the
                           phone column below.
                         </div>
                       ) : (
-                        <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>
+                        <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857' }}>
                           {imported.contacts.length} ready to message
                           {imported.duplicates > 0 && (
                             <span style={{ color: '#92400E' }}> · {imported.duplicates} repeated number(s) removed</span>
@@ -768,14 +768,14 @@ These are real messages and each one is chargeable.`
                       )}
 
                       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                        <label style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-main)', display: 'flex', flexDirection: 'column', gap: '3px', flex: '1 1 180px' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-main)', display: 'flex', flexDirection: 'column', gap: '3px', flex: '1 1 180px' }}>
                           Phone numbers are in
                           <select
                             data-testid="phone-column"
                             value={imported.phoneColumn}
                             disabled={sending}
                             onChange={(e) => setUploadColumns((c) => ({ ...c, phone: Number(e.target.value) }))}
-                            style={{ padding: '0.45rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.78rem' }}
+                            style={{ padding: '0.45rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.84rem' }}
                           >
                             {imported.phoneColumn < 0 && <option value={-1}>Choose a column…</option>}
                             {Array.from({ length: imported.columnCount }, (_, i) => (
@@ -783,14 +783,14 @@ These are real messages and each one is chargeable.`
                             ))}
                           </select>
                         </label>
-                        <label style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-main)', display: 'flex', flexDirection: 'column', gap: '3px', flex: '1 1 180px' }}>
+                        <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-main)', display: 'flex', flexDirection: 'column', gap: '3px', flex: '1 1 180px' }}>
                           Names are in
                           <select
                             data-testid="name-column"
                             value={imported.nameColumn ?? -1}
                             disabled={sending}
                             onChange={(e) => setUploadColumns((c) => ({ ...c, name: Number(e.target.value) < 0 ? null : Number(e.target.value) }))}
-                            style={{ padding: '0.45rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.78rem' }}
+                            style={{ padding: '0.45rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.84rem' }}
                           >
                             <option value={-1}>No names (use “Customer”)</option>
                             {Array.from({ length: imported.columnCount }, (_, i) => (
@@ -801,7 +801,7 @@ These are real messages and each one is chargeable.`
                       </div>
 
                       {recipients.length > 0 && (
-                        <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                           <div style={{ fontWeight: 600, marginBottom: '2px' }}>First few:</div>
                           {recipients.slice(0, 5).map((r) => (
                             <div key={r.id}>{r.name} · +{r.phone.slice(0, 2)} {r.phone.slice(2)}</div>
@@ -811,13 +811,13 @@ These are real messages and each one is chargeable.`
                       )}
 
                       {overUploadLimit && (
-                        <div style={{ fontSize: '0.78rem', color: '#B91C1C', fontWeight: 600 }}>
+                        <div style={{ fontSize: '0.84rem', color: '#B91C1C', fontWeight: 600 }}>
                           That is {recipients.length} people, and one send is limited to {BROADCAST_MAX_UPLOAD}. Split the file
                           into smaller ones, or use the Broadcast section in Getgabs for very large lists.
                         </div>
                       )}
 
-                      <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', fontSize: '0.76rem', color: 'var(--text-main)', cursor: 'pointer' }}>
+                      <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', fontSize: '0.82rem', color: 'var(--text-main)', cursor: 'pointer' }}>
                         <input
                           type="checkbox"
                           data-testid="consent"
@@ -836,7 +836,7 @@ These are real messages and each one is chargeable.`
                         type="button"
                         disabled={sending}
                         onClick={() => { setUpload(null); setUploadColumns({}); setConsent(false); setResults(null); setUploadError(''); }}
-                        style={{ alignSelf: 'flex-start', padding: '0.35rem 0.8rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.74rem', fontWeight: 600, cursor: sending ? 'not-allowed' : 'pointer' }}
+                        style={{ alignSelf: 'flex-start', padding: '0.35rem 0.8rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.8rem', fontWeight: 600, cursor: sending ? 'not-allowed' : 'pointer' }}
                       >
                         Remove this file
                       </button>
@@ -860,7 +860,7 @@ These are real messages and each one is chargeable.`
                       type="button"
                       disabled={sending}
                       onClick={() => setPickedIds(searchMatches.map((r) => r.id))}
-                      style={{ padding: '0.45rem 0.7rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                      style={{ padding: '0.45rem 0.7rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
                     >
                       Select all
                     </button>
@@ -868,7 +868,7 @@ These are real messages and each one is chargeable.`
                       type="button"
                       disabled={sending}
                       onClick={() => setPickedIds([])}
-                      style={{ padding: '0.45rem 0.7rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                      style={{ padding: '0.45rem 0.7rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
                     >
                       Clear
                     </button>
@@ -932,7 +932,7 @@ These are real messages and each one is chargeable.`
               </button>
 
               {sending && (
-                <div style={{ padding: '0.7rem 0.85rem', borderRadius: '12px', border: '1px solid #FDE68A', backgroundColor: '#FFFBEB', fontSize: '0.76rem', color: '#92400E', display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <div style={{ padding: '0.7rem 0.85rem', borderRadius: '12px', border: '1px solid #FDE68A', backgroundColor: '#FFFBEB', fontSize: '0.82rem', color: '#92400E', display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
                   <span style={{ flex: '1 1 200px' }}>
                     Keep this tab open until it finishes: about {estimateBroadcastMinutes(progress.total)} minute(s) in total.
                   </span>
@@ -941,7 +941,7 @@ These are real messages and each one is chargeable.`
                     data-testid="stop"
                     disabled={stopping}
                     onClick={() => { stopRequested.current = true; setStopping(true); }}
-                    style={{ padding: '0.35rem 0.9rem', borderRadius: '8px', border: 'none', backgroundColor: stopping ? '#94A3B8' : '#B91C1C', color: '#FFFFFF', fontSize: '0.74rem', fontWeight: 700, cursor: stopping ? 'not-allowed' : 'pointer' }}
+                    style={{ padding: '0.35rem 0.9rem', borderRadius: '8px', border: 'none', backgroundColor: stopping ? '#94A3B8' : '#B91C1C', color: '#FFFFFF', fontSize: '0.8rem', fontWeight: 700, cursor: stopping ? 'not-allowed' : 'pointer' }}
                   >
                     {stopping ? 'Stopping after the current messages…' : 'Stop'}
                   </button>
@@ -955,15 +955,15 @@ These are real messages and each one is chargeable.`
                     {failedResults.length > 0 && ` · ${failedResults.length} failed`}
                   </div>
                   {failedResults.slice(0, 8).map((r, i) => (
-                    <div key={i} style={{ fontSize: '0.75rem', color: '#B91C1C' }}>
+                    <div key={i} style={{ fontSize: '0.8rem', color: '#B91C1C' }}>
                       {r.recipient.name} ({r.recipient.phone}) — {r.message}
                     </div>
                   ))}
                   {failedResults.length > 8 && (
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>…and {failedResults.length - 8} more</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>…and {failedResults.length - 8} more</div>
                   )}
                   {skipped > 0 && (
-                    <div style={{ fontSize: '0.75rem', color: '#92400E', fontWeight: 600, marginTop: '6px' }}>
+                    <div style={{ fontSize: '0.8rem', color: '#92400E', fontWeight: 600, marginTop: '6px' }}>
                       Stopped: {skipped} were not sent.
                     </div>
                   )}
@@ -972,7 +972,7 @@ These are real messages and each one is chargeable.`
                       type="button"
                       data-testid="download-results"
                       onClick={downloadResults}
-                      style={{ padding: '0.35rem 0.8rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.74rem', fontWeight: 600, cursor: 'pointer' }}
+                      style={{ padding: '0.35rem 0.8rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', color: 'var(--text-main)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
                     >
                       Download results (CSV)
                     </button>
@@ -981,7 +981,7 @@ These are real messages and each one is chargeable.`
                         type="button"
                         data-testid="retry-failed"
                         onClick={handleRetryFailed}
-                        style={{ padding: '0.35rem 0.8rem', borderRadius: '8px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer' }}
+                        style={{ padding: '0.35rem 0.8rem', borderRadius: '8px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
                       >
                         Retry the {failedResults.length} that failed
                       </button>
@@ -1000,7 +1000,7 @@ These are real messages and each one is chargeable.`
 
             <div style={{ backgroundColor: '#FFFFFF', padding: '1rem', borderRadius: '16px', border: '1px solid #A7F3D0', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px', borderBottom: '1px solid #E2E8F0', paddingBottom: '8px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#047857', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700 }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#047857', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700 }}>
                   ML
                 </div>
                 <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#047857' }}>MilkyLush Official Verified</div>
@@ -1010,14 +1010,14 @@ These are real messages and each one is chargeable.`
                 {selectedTemplate ? (
                   <>
                     Template <strong>{selectedTemplate}</strong> will be delivered exactly as Meta approved it.
-                    <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '6px' }}>
+                    <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '6px' }}>
                       Open Getgabs to see or edit the approved wording.
                     </div>
                   </>
                 ) : (
                   'Choose an approved template to broadcast.'
                 )}
-                <div style={{ fontSize: '0.7rem', color: '#047857', textAlign: 'right', marginTop: '6px', fontWeight: 600 }}>
+                <div style={{ fontSize: '0.76rem', color: '#047857', textAlign: 'right', marginTop: '6px', fontWeight: 600 }}>
                   Verified WhatsApp Business
                 </div>
               </div>
@@ -1041,9 +1041,9 @@ These are real messages and each one is chargeable.`
               <div key={t.title} style={{ padding: '1rem', borderRadius: '14px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--text-main)' }}>{t.title}</div>
-                  <span style={{ backgroundColor: '#ECFDF5', color: '#047857', padding: '3px 10px', borderRadius: '10px', fontSize: '0.75rem', fontWeight: 700 }}>ACTIVE</span>
+                  <span style={{ backgroundColor: '#ECFDF5', color: '#047857', padding: '3px 10px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: 700 }}>ACTIVE</span>
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '8px' }}>{t.trigger}</div>
+                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '8px' }}>{t.trigger}</div>
                 <div style={{ backgroundColor: 'var(--bg-card)', padding: '0.65rem', borderRadius: '8px', fontSize: '0.8rem', color: 'var(--text-main)', border: '1px solid var(--border-color)' }}>
                   {t.template}
                 </div>
@@ -1062,7 +1062,7 @@ These are real messages and each one is chargeable.`
           <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
             <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
               <thead>
-                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>SEGMENT COHORT</th>
                   <th style={{ padding: '0.75rem 1rem' }}>CUSTOMER COUNT</th>
                   <th style={{ padding: '0.75rem 1rem' }}>AVG SPEND</th>
@@ -1077,7 +1077,7 @@ These are real messages and each one is chargeable.`
                     <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#047857' }}>{c.count}</td>
                     <td style={{ padding: '0.75rem 1rem', color: 'var(--text-main)', fontWeight: 600 }}>{c.avgSpend}</td>
                     <td style={{ padding: '0.75rem 1rem' }}>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0284C7', backgroundColor: '#E0F2FE', padding: '3px 8px', borderRadius: '8px' }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0284C7', backgroundColor: '#E0F2FE', padding: '3px 8px', borderRadius: '8px' }}>
                         {c.retentionRate}
                       </span>
                     </td>
@@ -1085,7 +1085,7 @@ These are real messages and each one is chargeable.`
                       <button 
                         type="button" 
                         onClick={() => alert(`Initiated WhatsApp campaign trigger for cohort: ${c.name}`)} 
-                        style={{ padding: '0.4rem 0.85rem', borderRadius: '8px', backgroundColor: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
+                        style={{ padding: '0.4rem 0.85rem', borderRadius: '8px', backgroundColor: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer' }}
                       >
                         {c.action}
                       </button>

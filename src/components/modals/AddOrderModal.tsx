@@ -34,7 +34,7 @@ const fieldStyle: React.CSSProperties = {
   boxSizing: 'border-box',
 };
 const labelStyle: React.CSSProperties = {
-  fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.35rem',
+  fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '0.35rem',
 };
 
 export const AddOrderModal: React.FC<AddOrderModalProps> = (props) => {

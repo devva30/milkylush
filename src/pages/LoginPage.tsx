@@ -134,7 +134,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
           <div style={{ width: '100%' }}>
             <label style={{
               color: '#047857',
-              fontSize: '0.75rem',
+              fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.06em',
               textTransform: 'uppercase',
@@ -187,7 +187,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                   {/* Green Location Pin Icon */}
                   <MapPin size={16} style={{ color: '#059669' }} /> Hosur
                 </div>
-                <div style={{ fontSize: '0.74rem', color: isHosur ? '#059669' : '#64748B', fontWeight: 500 }}>
+                <div style={{ fontSize: '0.8rem', color: isHosur ? '#059669' : '#64748B', fontWeight: 500 }}>
                   Hosur Central Hub (TN)
                 </div>
               </div>
@@ -234,7 +234,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                   {/* Green Location Pin Icon */}
                   <MapPin size={16} style={{ color: '#059669' }} /> Bangalore
                 </div>
-                <div style={{ fontSize: '0.74rem', color: !isHosur ? '#059669' : '#64748B', fontWeight: 500 }}>
+                <div style={{ fontSize: '0.8rem', color: !isHosur ? '#059669' : '#64748B', fontWeight: 500 }}>
                   Electronic City Hub (KA)
                 </div>
               </div>
@@ -246,7 +246,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
           <div style={{ width: '100%' }}>
             <label style={{
               color: '#475569',
-              fontSize: '0.75rem',
+              fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.06em',
               textTransform: 'uppercase',
@@ -288,7 +288,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
           <div style={{ width: '100%' }}>
             <label style={{
               color: '#475569',
-              fontSize: '0.75rem',
+              fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.06em',
               textTransform: 'uppercase',
@@ -386,7 +386,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
         {/* Clean Footer Note */}
         <div style={{
           marginTop: '1.75rem',
-          fontSize: '0.78rem',
+          fontSize: '0.84rem',
           color: '#64748B',
           display: 'flex',
           alignItems: 'center',

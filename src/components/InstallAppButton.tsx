@@ -88,7 +88,7 @@ export default function InstallAppButton({ compact = false }: { compact?: boolea
                 <li>Choose <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li>
               </ol>
             )}
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.6rem' }}>
+            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.6rem' }}>
               After that, MilkyLush has its own icon and opens in one tap, with no link to type.
             </p>
           </div>

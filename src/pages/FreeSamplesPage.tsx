@@ -309,7 +309,7 @@ export default function FreeSamplesPage({
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem' }}>
         <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '4px solid #047857', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TOTAL CLAIMS</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TOTAL CLAIMS</span>
             <Gift size={18} color="#047857" />
           </div>
           <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '4px' }}>{totalClaims}</div>
@@ -317,7 +317,7 @@ export default function FreeSamplesPage({
 
         <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '4px solid #0284C7', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>PACKED &amp; PENDING</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>PACKED &amp; PENDING</span>
             <Package size={18} color="#0284C7" />
           </div>
           <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#0284C7', marginTop: '4px' }}>{packedCount}</div>
@@ -325,7 +325,7 @@ export default function FreeSamplesPage({
 
         <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '4px solid #D97706', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>OUT FOR DELIVERY</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>OUT FOR DELIVERY</span>
             <Truck size={18} color="#D97706" />
           </div>
           <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#D97706', marginTop: '4px' }}>{outForDeliveryCount}</div>
@@ -333,7 +333,7 @@ export default function FreeSamplesPage({
 
         <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '4px solid #059669', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DELIVERED SAMPLES</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DELIVERED SAMPLES</span>
             <CheckCircle2 size={18} color="#059669" />
           </div>
           <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#059669', marginTop: '4px' }}>{deliveredCount}</div>
@@ -370,7 +370,7 @@ export default function FreeSamplesPage({
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Campaign Status</label>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Campaign Status</label>
             <button
               type="button"
               onClick={handleToggleActive}
@@ -392,7 +392,7 @@ export default function FreeSamplesPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Max Claims Allowed Per Device / User</label>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Max Claims Allowed Per Device / User</label>
             <input
               type="number"
               min={1}
@@ -408,7 +408,7 @@ export default function FreeSamplesPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
               Target Free Product ({isHosur ? 'Hosur Stock' : 'Bangalore Stock'})
             </label>
             <select
@@ -426,7 +426,7 @@ export default function FreeSamplesPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Free Sample Display Title</label>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Free Sample Display Title</label>
             <input
               type="text"
               value={settings.title}
@@ -437,7 +437,7 @@ export default function FreeSamplesPage({
           </div>
 
           <div style={{ gridColumn: '1 / -1' }}>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Free Sample Subtitle / Description</label>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Free Sample Subtitle / Description</label>
             <input
               type="text"
               value={settings.subtitle}
@@ -480,7 +480,7 @@ export default function FreeSamplesPage({
                   backgroundColor: customerFilter === f.id ? '#D97706' : 'var(--bg-main)',
                   color: customerFilter === f.id ? '#FFFFFF' : 'var(--text-main)',
                   fontWeight: 600,
-                  fontSize: '0.78rem',
+                  fontSize: '0.84rem',
                   cursor: 'pointer',
                 }}
               >
@@ -501,7 +501,7 @@ export default function FreeSamplesPage({
                   backgroundColor: statusFilter === st ? '#047857' : 'var(--bg-main)',
                   color: statusFilter === st ? '#FFFFFF' : 'var(--text-main)',
                   fontWeight: 600,
-                  fontSize: '0.78rem',
+                  fontSize: '0.84rem',
                   cursor: 'pointer',
                   textTransform: 'capitalize',
                 }}
@@ -515,7 +515,7 @@ export default function FreeSamplesPage({
         <div className="table-container">
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: 'var(--bg-main)', borderBottom: '1px solid var(--border-color)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <tr style={{ backgroundColor: 'var(--bg-main)', borderBottom: '1px solid var(--border-color)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>SAMPLE ORDER ID</th>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER</th>
                 <th style={{ padding: '0.85rem 1rem' }}>DELIVERY ADDRESS</th>
@@ -546,7 +546,7 @@ export default function FreeSamplesPage({
                   return (
                     <tr key={o.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-main)', padding: '0.85rem 1rem' }}>
-                        <span style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '2px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
+                        <span style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '2px 8px', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700 }}>
                           🎁 {o.id.slice(11)}
                         </span>
                       </td>
@@ -555,7 +555,7 @@ export default function FreeSamplesPage({
                         <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-main)' }}>
                           {user?.name || 'Customer'}
                         </div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                           {user?.phone || 'No Phone'}
                         </div>
                       </td>
@@ -568,7 +568,7 @@ export default function FreeSamplesPage({
                         {o.items?.[0]?.product?.name || settings.productName} (x1)
                       </td>
 
-                      <td style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', padding: '0.85rem 1rem', whiteSpace: 'nowrap' }}>
+                      <td style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', padding: '0.85rem 1rem', whiteSpace: 'nowrap' }}>
                         {o.deliveredAt ? formatDateTime(o.deliveredAt) : formatDay(o.orderDate)}
                       </td>
 
@@ -580,7 +580,7 @@ export default function FreeSamplesPage({
                             padding: '0.3rem 0.6rem',
                             borderRadius: '8px',
                             fontWeight: 700,
-                            fontSize: '0.75rem',
+                            fontSize: '0.8rem',
                             border: '1px solid var(--border-color)',
                             backgroundColor: o.status === 'delivered' ? '#DCFCE7' : o.status === 'outForDelivery' ? '#FEF3C7' : '#EFF6FF',
                             color: o.status === 'delivered' ? '#059669' : o.status === 'outForDelivery' ? '#D97706' : '#2563EB',
@@ -608,7 +608,7 @@ export default function FreeSamplesPage({
                               border: '1px solid #047857',
                               backgroundColor: '#ECFDF5',
                               color: '#047857',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8rem',
                               fontWeight: 600,
                               cursor: 'pointer',
                             }}
@@ -626,7 +626,7 @@ export default function FreeSamplesPage({
                               border: '1px solid #D1D5DB',
                               backgroundColor: '#FFFFFF',
                               color: '#111827',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8rem',
                               fontWeight: 600,
                               cursor: 'pointer',
                             }}
@@ -690,7 +690,7 @@ export default function FreeSamplesPage({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>House / Door No.</label>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>House / Door No.</label>
                   <input
                     type="text"
                     value={editHouseNo}
@@ -700,7 +700,7 @@ export default function FreeSamplesPage({
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Street / Road</label>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Street / Road</label>
                   <input
                     type="text"
                     value={editStreet}
@@ -712,7 +712,7 @@ export default function FreeSamplesPage({
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Area / Locality</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Area / Locality</label>
                 <input
                   type="text"
                   value={editArea}
@@ -724,7 +724,7 @@ export default function FreeSamplesPage({
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem' }}>
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>City</label>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>City</label>
                   <select
                     value={editCity}
                     onChange={(e) => {
@@ -740,7 +740,7 @@ export default function FreeSamplesPage({
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>State</label>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>State</label>
                   <input
                     type="text"
                     value={editState}
@@ -750,7 +750,7 @@ export default function FreeSamplesPage({
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>PIN Code</label>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>PIN Code</label>
                   <input
                     type="text"
                     value={editPin}

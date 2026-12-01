@@ -220,7 +220,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
           
           {/* Rule 1: Order Applicability */}
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
               1. ORDER APPLICABILITY
             </label>
             <select 
@@ -231,12 +231,12 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
               <option value="first_order">Only Works on 1st Order</option>
               <option value="all_orders">Applicable on All Orders</option>
             </select>
-            <span style={{ fontSize: '0.72rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>When the friend can apply referral code</span>
+            <span style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>When the friend can apply referral code</span>
           </div>
 
           {/* Rule 2: Target Referral Limit */}
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
               2. FRIENDS SHARE TARGET LIMIT
             </label>
             <input 
@@ -246,12 +246,12 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
               placeholder="e.g. 3 friends"
               style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.88rem', fontWeight: 700, outline: 'none', color: '#047857' }}
             />
-            <span style={{ fontSize: '0.72rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>Number of friends needed to claim reward</span>
+            <span style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>Number of friends needed to claim reward</span>
           </div>
 
           {/* Rule 3: Reward Type */}
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
               3. REWARD OFFER TYPE
             </label>
             <select 
@@ -264,12 +264,12 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
               <option value="bogo">Buy 1 Get 1 Free (BOGO)</option>
               <option value="free_gift">Free Sample Gift Item</option>
             </select>
-            <span style={{ fontSize: '0.72rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>Reward type awarded to user</span>
+            <span style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>Reward type awarded to user</span>
           </div>
 
           {/* Rule 4: Reward Value / Amount */}
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
               4. REWARD VALUE ({rewardType === 'flat' ? '₹' : rewardType === 'percentage' ? '%' : 'Qty'})
             </label>
             <input 
@@ -279,12 +279,12 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
               placeholder="e.g. 50"
               style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.88rem', fontWeight: 700, outline: 'none' }}
             />
-            <span style={{ fontSize: '0.72rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>Amount deducted or gift quantity</span>
+            <span style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>Amount deducted or gift quantity</span>
           </div>
 
           {/* Rule 5: Min Cart Value Requirement */}
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
               5. MIN CART REQUIREMENT (₹)
             </label>
             <input 
@@ -294,7 +294,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
               placeholder="e.g. 100"
               style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.88rem', fontWeight: 700, outline: 'none' }}
             />
-            <span style={{ fontSize: '0.72rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>Minimum order amount needed to redeem</span>
+            <span style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '2px', display: 'block' }}>Minimum order amount needed to redeem</span>
           </div>
 
         </div>
@@ -318,7 +318,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
               ))}
             </select>
             {selectedGiftProduct && (
-              <p style={{ fontSize: '0.78rem', color: '#B45309', marginTop: '6px', fontWeight: 600 }}>
+              <p style={{ fontSize: '0.84rem', color: '#B45309', marginTop: '6px', fontWeight: 600 }}>
                 Selected Gift: <strong>{selectedGiftProduct.name}</strong> will be added free of cost when customer claims reward at checkout.
               </p>
             )}
@@ -328,7 +328,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
         {/* Banner Texts */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>Mobile App Banner Title</label>
+            <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>Mobile App Banner Title</label>
             <input 
               type="text" 
               value={bannerHeading}
@@ -338,7 +338,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>Mobile App Subtitle / Description</label>
+            <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>Mobile App Subtitle / Description</label>
             <input 
               type="text" 
               value={bannerSubtitle}
@@ -357,14 +357,14 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             {/* Step 1 */}
             <div>
-              <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '3px' }}>STEP 1 TITLE</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '3px' }}>STEP 1 TITLE</label>
               <input 
                 type="text" 
                 value={step1Title}
                 onChange={(e) => setStep1Title(e.target.value)}
                 style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid #D1D5DB', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}
               />
-              <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B7280', display: 'block', marginBottom: '3px' }}>STEP 1 DESCRIPTION</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#6B7280', display: 'block', marginBottom: '3px' }}>STEP 1 DESCRIPTION</label>
               <input 
                 type="text" 
                 value={step1Sub}
@@ -375,14 +375,14 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
 
             {/* Step 2 */}
             <div>
-              <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '3px' }}>STEP 2 TITLE</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '3px' }}>STEP 2 TITLE</label>
               <input 
                 type="text" 
                 value={step2Title}
                 onChange={(e) => setStep2Title(e.target.value)}
                 style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid #D1D5DB', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}
               />
-              <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B7280', display: 'block', marginBottom: '3px' }}>STEP 2 DESCRIPTION</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#6B7280', display: 'block', marginBottom: '3px' }}>STEP 2 DESCRIPTION</label>
               <input 
                 type="text" 
                 value={step2Sub}
@@ -393,14 +393,14 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
 
             {/* Step 3 */}
             <div style={{ gridColumn: 'span 2' }}>
-              <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '3px' }}>STEP 3 TITLE</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '3px' }}>STEP 3 TITLE</label>
               <input 
                 type="text" 
                 value={step3Title}
                 onChange={(e) => setStep3Title(e.target.value)}
                 style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid #D1D5DB', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}
               />
-              <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B7280', display: 'block', marginBottom: '3px' }}>STEP 3 DESCRIPTION</label>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#6B7280', display: 'block', marginBottom: '3px' }}>STEP 3 DESCRIPTION</label>
               <input 
                 type="text" 
                 value={step3Sub}
@@ -444,7 +444,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Users size={18} style={{ color: '#047857' }} /> Referral Reward Claims ({userReferralList.length})
             </h3>
-            <p style={{ fontSize: '0.78rem', color: '#6B7280', margin: '2px 0 0 0' }}>
+            <p style={{ fontSize: '0.84rem', color: '#6B7280', margin: '2px 0 0 0' }}>
               Customers who reached the target and claimed their reward. Approve or reject each claim; an approved reward is applied to the customer's next order.
             </p>
           </div>
@@ -454,7 +454,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
         <div className="table-container" style={{ border: '1px solid #E5E7EB', borderRadius: '12px' }}>
           <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.72rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER &amp; PHONE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>REFERRAL CODE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>SHARES TRACKED</th>
@@ -475,7 +475,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
                   <tr key={usr.userId} style={{ borderBottom: '1px solid #F3F4F6' }}>
                     <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#111827' }}>
                       {usr.userName}
-                      <div style={{ fontSize: '0.75rem', color: '#6B7280', fontWeight: 500 }}>{usr.userPhone}</div>
+                      <div style={{ fontSize: '0.8rem', color: '#6B7280', fontWeight: 500 }}>{usr.userPhone}</div>
                     </td>
                     <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#047857' }}>
                       {usr.referralCode}
@@ -490,7 +490,7 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
                     </td>
                     <td style={{ padding: '0.85rem 1rem' }}>
                       <div style={{ width: '130px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', fontWeight: 600, marginBottom: '2px', color: '#374151' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 600, marginBottom: '2px', color: '#374151' }}>
                           <span>{percent}%</span>
                           <span>{usr.joinedCount}/{target}</span>
                         </div>
@@ -501,28 +501,28 @@ export default function ReferEarnPage(_props: ReferEarnPageProps) {
                     </td>
                     <td style={{ padding: '0.85rem 1rem' }}>
                       {usr.claimStatus === 'used' ? (
-                        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#047857', backgroundColor: '#DCFCE7', padding: '3px 10px', borderRadius: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', backgroundColor: '#DCFCE7', padding: '3px 10px', borderRadius: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                           <CheckCircle2 size={12} /> Claimed Reward
                         </span>
                       ) : usr.claimStatus === 'approved' ? (
-                        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#047857', backgroundColor: '#DCFCE7', padding: '3px 10px', borderRadius: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', backgroundColor: '#DCFCE7', padding: '3px 10px', borderRadius: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                           <ShieldCheck size={12} /> Approved (next order)
                         </span>
                       ) : usr.claimStatus === 'rejected' ? (
-                        <span title={usr.rejectReason} style={{ fontSize: '0.72rem', fontWeight: 600, color: '#6B7280', backgroundColor: '#F3F4F6', padding: '3px 10px', borderRadius: '12px' }}>
+                        <span title={usr.rejectReason} style={{ fontSize: '0.78rem', fontWeight: 600, color: '#6B7280', backgroundColor: '#F3F4F6', padding: '3px 10px', borderRadius: '12px' }}>
                           Rejected{usr.rejectReason ? `: ${usr.rejectReason}` : ''}
                         </span>
                       ) : (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                          <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#B45309', backgroundColor: '#FEF3C7', padding: '3px 10px', borderRadius: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#B45309', backgroundColor: '#FEF3C7', padding: '3px 10px', borderRadius: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                             🎉 Waiting for approval
                           </span>
                           <button disabled={reviewingUid === usr.userId} onClick={() => handleReview(usr.userId, true)}
-                            style={{ fontSize: '0.72rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#047857', border: 'none', padding: '4px 10px', borderRadius: '8px', cursor: 'pointer' }}>
+                            style={{ fontSize: '0.78rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#047857', border: 'none', padding: '4px 10px', borderRadius: '8px', cursor: 'pointer' }}>
                             Approve
                           </button>
                           <button disabled={reviewingUid === usr.userId} onClick={() => handleReview(usr.userId, false)}
-                            style={{ fontSize: '0.72rem', fontWeight: 700, color: '#DC2626', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', padding: '4px 10px', borderRadius: '8px', cursor: 'pointer' }}>
+                            style={{ fontSize: '0.78rem', fontWeight: 700, color: '#DC2626', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', padding: '4px 10px', borderRadius: '8px', cursor: 'pointer' }}>
                             Reject
                           </button>
                         </div>

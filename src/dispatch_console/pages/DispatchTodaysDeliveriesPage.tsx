@@ -192,7 +192,7 @@ export default function DispatchTodaysDeliveriesPage({
                 backgroundColor: statusView === s.id ? '#044E35' : '#FFFFFF',
                 color: statusView === s.id ? '#FFFFFF' : '#475569',
                 fontWeight: 600,
-                fontSize: '0.76rem',
+                fontSize: '0.82rem',
                 cursor: 'pointer',
               }}
             >
@@ -245,7 +245,7 @@ export default function DispatchTodaysDeliveriesPage({
         <div className="table-container" style={{ border: 'none' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.72rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
                 <th style={{ padding: '0.85rem 1.25rem' }}>ORDER ID</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>CUSTOMER DETAILS</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>DELIVERY ADDRESS</th>
@@ -277,7 +277,7 @@ export default function DispatchTodaysDeliveriesPage({
 
                       <td style={{ padding: '0.85rem 1.25rem' }}>
                         <div style={{ fontWeight: 600, color: '#1E293B', fontSize: '0.85rem' }}>{customerName}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#64748B' }}>📞 {customerPhone}</div>
+                        <div style={{ fontSize: '0.8rem', color: '#64748B' }}>📞 {customerPhone}</div>
                       </td>
 
                       <td style={{ padding: '0.85rem 1.25rem', maxWidth: '280px', fontSize: '0.8rem', color: '#334155', lineHeight: '1.35' }}>
@@ -323,7 +323,7 @@ export default function DispatchTodaysDeliveriesPage({
                             borderRadius: '6px',
                             border: '1px solid #CBD5E1',
                             backgroundColor: '#FFFFFF',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8rem',
                             fontWeight: 600,
                             color: agent ? '#047857' : '#D97706',
                             outline: 'none'
@@ -345,7 +345,7 @@ export default function DispatchTodaysDeliveriesPage({
                             borderRadius: '6px',
                             border: '1px solid #CBD5E1',
                             backgroundColor: '#FFFFFF',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8rem',
                             fontWeight: 700,
                             color: order.status === 'delivered' ? '#047857' : (order.status === 'skipped' || order.status === 'cancelled') ? '#DC2626' : order.status === 'outForDelivery' ? '#1E40AF' : '#B45309',
                             outline: 'none'
@@ -358,7 +358,7 @@ export default function DispatchTodaysDeliveriesPage({
                           <option value="cancelled">CANCELLED</option>
                         </select>
                         {((order as any).skipReason || (order as any).cancellationReason) && (
-                          <div style={{ fontSize: '0.7rem', color: '#DC2626', fontWeight: 600, marginTop: '3px' }}>
+                          <div style={{ fontSize: '0.76rem', color: '#DC2626', fontWeight: 600, marginTop: '3px' }}>
                             {(order as any).skipReason || (order as any).cancellationReason}
                           </div>
                         )}
@@ -373,7 +373,7 @@ export default function DispatchTodaysDeliveriesPage({
                             padding: '0.4rem 0.8rem',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8rem',
                             fontWeight: 600,
                             color: '#334155',
                             display: 'inline-flex',

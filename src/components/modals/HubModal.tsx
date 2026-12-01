@@ -89,7 +89,7 @@ export const HubModal: React.FC<HubModalProps> = ({
                     <div style={{ fontWeight: 700, fontSize: '0.95rem', color: isSelected ? 'var(--primary-light)' : 'var(--text-main)' }}>
                       {hub.name}
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
                       {hub.address} ({hub.state})
                     </div>
                   </div>

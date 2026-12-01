@@ -150,7 +150,7 @@ export default function DispatchDeliveriesArchivePage({
         <div className="table-container" style={{ border: '1px solid #F1F5F9', borderRadius: '12px' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.7rem', color: '#64748B', letterSpacing: '0.04em' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.76rem', color: '#64748B', letterSpacing: '0.04em' }}>
                 <th style={{ padding: '0.95rem 1.25rem' }}>ORDER ID</th>
                 <th style={{ padding: '0.95rem 1.25rem' }}>CUSTOMER NAME</th>
                 <th style={{ padding: '0.95rem 1.25rem' }}>ASSIGNED RIDER</th>
@@ -187,7 +187,7 @@ export default function DispatchDeliveriesArchivePage({
                         {agent?.name || 'Unassigned'}
                       </td>
 
-                      <td style={{ padding: '1rem 1.25rem', maxWidth: '320px', fontSize: '0.78rem', color: '#334155', lineHeight: '1.4' }}>
+                      <td style={{ padding: '1rem 1.25rem', maxWidth: '320px', fontSize: '0.84rem', color: '#334155', lineHeight: '1.4' }}>
                         {order.deliveryAddress || order.address || '—'}
                       </td>
 
@@ -208,7 +208,7 @@ export default function DispatchDeliveriesArchivePage({
                             padding: '0.45rem 0.95rem',
                             borderRadius: '8px',
                             cursor: 'pointer',
-                            fontSize: '0.78rem',
+                            fontSize: '0.84rem',
                             fontWeight: 600,
                             color: '#1E293B',
                             boxShadow: '0 1px 3px rgba(0,0,0,0.05)'

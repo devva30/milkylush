@@ -37,7 +37,7 @@ const pill = (active: boolean): React.CSSProperties => ({
   backgroundColor: active ? '#0284C7' : 'var(--bg-main)',
   color: active ? '#FFFFFF' : 'var(--text-main)',
   fontWeight: 600,
-  fontSize: '0.78rem',
+  fontSize: '0.84rem',
   cursor: 'pointer',
 });
 
@@ -48,7 +48,7 @@ const dateInput = (active: boolean): React.CSSProperties => ({
   backgroundColor: active ? '#ECFDF5' : 'var(--bg-main)',
   color: active ? '#047857' : 'var(--text-main)',
   fontWeight: 600,
-  fontSize: '0.78rem',
+  fontSize: '0.84rem',
   outline: 'none',
   cursor: 'pointer',
 });
@@ -88,7 +88,7 @@ export function DateFilter({
             onChange={(e) => e.target.value && onChange({ from: e.target.value, to: value.to < e.target.value ? e.target.value : value.to })}
             style={dateInput(!activePreset)}
           />
-          <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>to</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>to</span>
           <input
             type="date"
             aria-label="To date"

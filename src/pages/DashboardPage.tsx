@@ -105,13 +105,13 @@ export default function DashboardPage({
           }}
         >
           <div>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.85, marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.85, marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <MapPin size={12} /> {isHosur ? 'HOSUR PORTAL' : 'BANGALORE PORTAL'}
             </div>
             <div style={{ fontSize: '1.2rem', fontWeight: 700, fontFamily: 'var(--font-title)' }}>
               Catalog &amp; Orders
             </div>
-            <div style={{ fontSize: '0.75rem', opacity: 0.95, marginTop: '4px' }}>
+            <div style={{ fontSize: '0.8rem', opacity: 0.95, marginTop: '4px' }}>
               {c.placedOrders} Active Orders • {c.products} Products
             </div>
           </div>
@@ -136,13 +136,13 @@ export default function DashboardPage({
           }}
         >
           <div>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.85, marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.85, marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <MapPin size={12} /> {isHosur ? 'HOSUR FLEET' : 'BANGALORE FLEET'}
             </div>
             <div style={{ fontSize: '1.2rem', fontWeight: 700, fontFamily: 'var(--font-title)' }}>
               Delivery &amp; Dispatch
             </div>
-            <div style={{ fontSize: '0.75rem', opacity: 0.95, marginTop: '4px' }}>
+            <div style={{ fontSize: '0.8rem', opacity: 0.95, marginTop: '4px' }}>
               {hubDeliveryAgents.length} Active Partners • Realtime Board
             </div>
           </div>
@@ -167,13 +167,13 @@ export default function DashboardPage({
           }}
         >
           <div>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#10B981', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#10B981', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <MapPin size={12} /> {isHosur ? 'HOSUR SECURITY' : 'BANGALORE SECURITY'}
             </div>
             <div style={{ fontSize: '1.2rem', fontWeight: 700, fontFamily: 'var(--font-title)' }}>
               Admin Access Control
             </div>
-            <div style={{ fontSize: '0.75rem', opacity: 0.9, marginTop: '4px' }}>
+            <div style={{ fontSize: '0.8rem', opacity: 0.9, marginTop: '4px' }}>
               Account Controls • Security Access
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function DashboardPage({
                 className="btn-secondary"
                 style={{
                   textTransform: 'capitalize',
-                  fontSize: '0.75rem',
+                  fontSize: '0.8rem',
                   padding: '0.3rem 0.75rem',
                   backgroundColor: dashboardFilter === filter ? 'var(--primary)' : '#FFFFFF',
                   color: dashboardFilter === filter ? '#FFFFFF' : 'var(--text-main)',
@@ -436,7 +436,7 @@ export default function DashboardPage({
       <div className="card-panel" style={{ padding: '0', overflow: 'hidden' }}>
         <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1rem', fontWeight: 600 }}>Recent Deliveries Overview</h3>
-          <button className="btn-secondary" style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }} onClick={() => onNavigateTab('orders')}>
+          <button className="btn-secondary" style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }} onClick={() => onNavigateTab('orders')}>
             View All Orders &rarr;
           </button>
         </div>

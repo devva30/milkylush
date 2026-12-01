@@ -164,23 +164,23 @@ export default function ProfitLossPage({
         {/* 3 Metric Cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
           <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.15rem', borderRadius: '14px', border: '1px solid var(--border-color)', borderLeft: '4px solid #047857' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>CATALOG PRODUCTS</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>CATALOG PRODUCTS</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857', margin: '4px 0', fontFamily: 'var(--font-title)' }}>{productAnalyticsList.length} Items</div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Active dairy SKUs</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Active dairy SKUs</div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.15rem', borderRadius: '14px', border: '1px solid var(--border-color)', borderLeft: '4px solid #0284C7' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TOTAL UNITS SOLD</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TOTAL UNITS SOLD</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#0284C7', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
               {productAnalyticsList.reduce((acc, p) => acc + p.unitsSold, 0)} Units
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Fulfilled drops</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Fulfilled drops</div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.15rem', borderRadius: '14px', border: '1px solid var(--border-color)', borderLeft: '4px solid #8B5CF6' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>GROSS PRODUCT REVENUE</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>GROSS PRODUCT REVENUE</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#8B5CF6', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
               ₹{realTotalRevenue.toLocaleString('en-IN')}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Realtime Firestore sales</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Realtime Firestore sales</div>
           </div>
         </div>
 
@@ -189,7 +189,7 @@ export default function ProfitLossPage({
           <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
             <table className="admin-table" style={{ width: '100%' }}>
               <thead>
-                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <th style={{ padding: '0.85rem 1rem' }}>PRODUCT NAME</th>
                   <th style={{ padding: '0.85rem 1rem' }}>CATEGORY</th>
                   <th style={{ padding: '0.85rem 1rem' }}>UNIT PRICE</th>
@@ -214,7 +214,7 @@ export default function ProfitLossPage({
                       <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#0284C7', fontSize: '0.88rem' }}>{p.unitsSold} units</td>
                       <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#047857', fontSize: '0.9rem' }}>₹{p.totalRev.toLocaleString('en-IN')}</td>
                       <td style={{ padding: '0.85rem 1rem' }}>
-                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 8px', borderRadius: '10px' }}>
+                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 8px', borderRadius: '10px' }}>
                           {share}%
                         </span>
                       </td>
@@ -277,25 +277,25 @@ export default function ProfitLossPage({
         {/* 3 Metric Summary Cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
           <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.15rem', borderRadius: '14px', border: '1px solid var(--border-color)', borderLeft: '4px solid #DC2626' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TOTAL OPERATIONAL EXPENSES</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TOTAL OPERATIONAL EXPENSES</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#DC2626', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
               ₹{totalExpenseSum.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>COGS + Operating Expenses</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>COGS + Operating Expenses</div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.15rem', borderRadius: '14px', border: '1px solid var(--border-color)', borderLeft: '4px solid #D97706' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>MILK PROCUREMENT SHARE</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>MILK PROCUREMENT SHARE</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#D97706', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
               ₹{cogsProcurement.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Farmer payouts</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Farmer payouts</div>
           </div>
           <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.15rem', borderRadius: '14px', border: '1px solid var(--border-color)', borderLeft: '4px solid #2563EB' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>FLEET &amp; LOGISTICS FEE</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>FLEET &amp; LOGISTICS FEE</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#2563EB', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
               ₹{cogsLogistics.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Rider route commissions</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Rider route commissions</div>
           </div>
         </div>
 
@@ -304,7 +304,7 @@ export default function ProfitLossPage({
           <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
             <table className="admin-table" style={{ width: '100%' }}>
               <thead>
-                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <th style={{ padding: '0.85rem 1rem' }}>EXPENSE CATEGORY</th>
                   <th style={{ padding: '0.85rem 1rem' }}>VENDOR / RECIPIENT</th>
                   <th style={{ padding: '0.85rem 1rem' }}>COST CLASSIFICATION</th>
@@ -326,7 +326,7 @@ export default function ProfitLossPage({
                     <td onClick={() => exp.field && editExpense(exp.field, exp.category)} title={exp.field ? 'Click to set this month\'s amount' : 'From milk purchases'}
                       style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#DC2626', fontSize: '0.9rem', cursor: exp.field ? 'pointer' : 'default', textDecoration: exp.field ? 'underline dotted' : 'none' }}>₹{exp.monthlyCost.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</td>
                     <td style={{ padding: '0.85rem 1rem' }}>
-                      <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 8px', borderRadius: '10px' }}>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 8px', borderRadius: '10px' }}>
                         {exp.status}
                       </span>
                     </td>
@@ -365,7 +365,7 @@ export default function ProfitLossPage({
                   padding: '0.45rem 0.85rem',
                   borderRadius: '8px',
                   border: 'none',
-                  fontSize: '0.78rem',
+                  fontSize: '0.84rem',
                   fontWeight: 600,
                   cursor: 'pointer',
                   backgroundColor: dateRange === r ? '#047857' : 'transparent',
@@ -404,35 +404,35 @@ export default function ProfitLossPage({
       {/* Metric Cards Summary */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
         <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.25rem', borderRadius: '16px', border: '1px solid var(--border-color)', borderLeft: '4px solid #047857' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)' }}>TOTAL GROSS INCOME</div>
+          <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)' }}>TOTAL GROSS INCOME</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
             ₹{realTotalRevenue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 600 }}>Subscriptions + One-Time orders</div>
+          <div style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 600 }}>Subscriptions + One-Time orders</div>
         </div>
 
         <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.25rem', borderRadius: '16px', border: '1px solid var(--border-color)', borderLeft: '4px solid #DC2626' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)' }}>COST OF GOODS SOLD (COGS)</div>
+          <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)' }}>COST OF GOODS SOLD (COGS)</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#DC2626', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
             ₹{totalCogs.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#DC2626', fontWeight: 600 }}>Milk purchase, bottles &amp; rider fee</div>
+          <div style={{ fontSize: '0.8rem', color: '#DC2626', fontWeight: 600 }}>Milk purchase, bottles &amp; rider fee</div>
         </div>
 
         <div style={{ backgroundColor: 'var(--bg-card)', padding: '1.25rem', borderRadius: '16px', border: '1px solid var(--border-color)', borderLeft: '4px solid #D97706' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)' }}>OPERATING EXPENSES</div>
+          <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)' }}>OPERATING EXPENSES</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#D97706', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
             ₹{totalOpex.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#D97706', fontWeight: 600 }}>Salaries, electricity &amp; marketing</div>
+          <div style={{ fontSize: '0.8rem', color: '#D97706', fontWeight: 600 }}>Salaries, electricity &amp; marketing</div>
         </div>
 
         <div style={{ backgroundColor: '#ECFDF5', padding: '1.25rem', borderRadius: '16px', border: '1px solid #A7F3D0' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>NET OPERATING PROFIT</div>
+          <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857' }}>NET OPERATING PROFIT</div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857', margin: '4px 0', fontFamily: 'var(--font-title)' }}>
             ₹{netProfit.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#047857', fontWeight: 700 }}>Net Margin: {netMargin}%</div>
+          <div style={{ fontSize: '0.8rem', color: '#047857', fontWeight: 700 }}>Net Margin: {netMargin}%</div>
         </div>
       </div>
 

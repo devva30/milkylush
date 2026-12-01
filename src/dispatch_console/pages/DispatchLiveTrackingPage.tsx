@@ -75,7 +75,7 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
               <Navigation size={18} style={{ color: '#047857' }} /> Live GPS Map View — {selectedAgent ? selectedAgent.name : selectedHubId}
             </span>
             {selectedAgent && (
-              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '8px', border: '1px solid #A7F3D0' }}>
+              <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '8px', border: '1px solid #A7F3D0' }}>
                 GPS Coords: {currentLat.toFixed(5)}, {currentLng.toFixed(5)}
               </span>
             )}
@@ -99,14 +99,14 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
                 <ShieldCheck size={18} style={{ color: '#047857' }} />
                 <div>
                   <div style={{ fontWeight: 700, color: '#1E293B' }}>{selectedAgent.name} ({selectedAgent.phone || '—'})</div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Assigned Zone: {selectedAgent.assignedZone || selectedHubId}</div>
+                  <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Assigned Zone: {selectedAgent.assignedZone || selectedHubId}</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <a
                   href={`tel:${selectedAgent.phone || ''}`}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: '#047857', color: '#FFFFFF', padding: '4px 12px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '0.76rem' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: '#047857', color: '#FFFFFF', padding: '4px 12px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '0.82rem' }}
                 >
                   <Phone size={13} /> Call Rider
                 </a>
@@ -152,17 +152,17 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
                       <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1E293B' }}>
                         🚴 {agent.name}
                       </div>
-                      <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>
                         Zone: {agent.assignedZone || 'Hosur Central'}
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: '#047857', fontWeight: 600, marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.78rem', color: '#047857', fontWeight: 600, marginTop: '2px' }}>
                         GPS: {agent.lat.toFixed(4)}, {agent.lng.toFixed(4)}
                       </div>
                     </div>
 
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
                       <span style={{
-                        fontSize: '0.68rem',
+                        fontSize: '0.75rem',
                         fontWeight: 700,
                         color: agent.isOnline ? '#047857' : '#64748B',
                         backgroundColor: agent.isOnline ? '#DCFCE7' : '#F1F5F9',
@@ -172,7 +172,7 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
                         {agent.isOnline ? '🟢 Live GPS' : '⚪ Off Duty'}
                       </span>
                       {isSelected && (
-                        <span style={{ fontSize: '0.65rem', fontWeight: 700, color: '#047857' }}>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857' }}>
                           ✓ Tracking
                         </span>
                       )}

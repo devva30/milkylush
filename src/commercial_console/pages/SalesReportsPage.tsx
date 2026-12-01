@@ -241,7 +241,7 @@ export default function SalesReportsPage({
           <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
             <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
               <thead>
-                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>ORDER ID</th>
                   <th style={{ padding: '0.75rem 1rem' }}>CUSTOMER DETAILS</th>
                   <th style={{ padding: '0.75rem 1rem' }}>ITEMS SUMMARY</th>
@@ -255,13 +255,13 @@ export default function SalesReportsPage({
                     <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#047857' }}>{order.id.slice(11)}</td>
                     <td style={{ padding: '0.75rem 1rem' }}>
                       <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{order.customerName || 'Customer'}</div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{formatDay(order.orderDate)} · {order.deliveryAddress?.slice(0, 28) || '—'}</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{formatDay(order.orderDate)} · {order.deliveryAddress?.slice(0, 28) || '—'}</div>
                     </td>
                     <td style={{ padding: '0.75rem 1rem', color: 'var(--text-main)' }}>
                       {order.items && order.items.length > 0 ? order.items.map((i: any) => `${i.productName || i.product?.name || 'Milk'} (x${i.quantity || 1})`).join(', ') : '—'}
                     </td>
                     <td style={{ padding: '0.75rem 1rem' }}>
-                      <span style={{ backgroundColor: order.status === 'delivered' ? '#ECFDF5' : '#FEF3C7', color: order.status === 'delivered' ? '#047857' : '#D97706', padding: '4px 10px', borderRadius: '12px', fontSize: '0.75rem', fontWeight: 700 }}>
+                      <span style={{ backgroundColor: order.status === 'delivered' ? '#ECFDF5' : '#FEF3C7', color: order.status === 'delivered' ? '#047857' : '#D97706', padding: '4px 10px', borderRadius: '12px', fontSize: '0.8rem', fontWeight: 700 }}>
                         {order.status.toUpperCase()}
                       </span>
                     </td>
@@ -285,19 +285,19 @@ export default function SalesReportsPage({
             {/* Metric Overview */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>TOTAL AGGREGATED SALES</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>TOTAL AGGREGATED SALES</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>
                   ₹{salesSummaryList.reduce((acc, s) => acc + s.totalRevenue, 0).toLocaleString('en-IN')}
                 </div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>SUBSCRIPTION REVENUE</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>SUBSCRIPTION REVENUE</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0284C7', marginTop: '4px' }}>
                   ₹{salesSummaryList.reduce((acc, s) => acc + s.subRevenue, 0).toLocaleString('en-IN')}
                 </div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>ONE-TIME SALES</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>ONE-TIME SALES</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#8B5CF6', marginTop: '4px' }}>
                   ₹{salesSummaryList.reduce((acc, s) => acc + s.oneTimeRevenue, 0).toLocaleString('en-IN')}
                 </div>
@@ -307,7 +307,7 @@ export default function SalesReportsPage({
             <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
               <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
                 <thead>
-                  <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                     <th style={{ padding: '0.75rem 1rem' }}>DATE</th>
                     <th style={{ padding: '0.75rem 1rem' }}>FULFILLED DROPS</th>
                     <th style={{ padding: '0.75rem 1rem' }}>SUBSCRIPTION SALES</th>
@@ -338,7 +338,7 @@ export default function SalesReportsPage({
           <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
             <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
               <thead>
-                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>PRODUCT NAME</th>
                   <th style={{ padding: '0.75rem 1rem' }}>UNIT PRICE</th>
                   <th style={{ padding: '0.75rem 1rem' }}>UNITS SOLD</th>
@@ -364,7 +364,7 @@ export default function SalesReportsPage({
           <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
             <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
               <thead>
-                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>CUSTOMER NAME</th>
                   <th style={{ padding: '0.75rem 1rem' }}>PHONE NUMBER</th>
                   <th style={{ padding: '0.75rem 1rem' }}>ORDERS / SUBSCRIPTIONS</th>
@@ -377,7 +377,7 @@ export default function SalesReportsPage({
                     <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: 'var(--text-main)' }}>{user.name}</td>
                     <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{user.phone}</td>
                     <td style={{ padding: '0.75rem 1rem' }}>
-                      <span style={{ backgroundColor: '#ECFDF5', color: '#047857', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.78rem' }}>
+                      <span style={{ backgroundColor: '#ECFDF5', color: '#047857', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.84rem' }}>
                         {user.walletBalance}
                       </span>
                     </td>
@@ -394,19 +394,19 @@ export default function SalesReportsPage({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>DELIVERY FEES COLLECTED</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>DELIVERY FEES COLLECTED</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>
                   ₹{deliveryChargeList.reduce((acc, r) => acc + r.feeCollected, 0)}
                 </div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>RIDER PAYOUT COMMISSIONS</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>RIDER PAYOUT COMMISSIONS</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#DC2626', marginTop: '4px' }}>
                   ₹{deliveryChargeList.reduce((acc, r) => acc + r.riderPayout, 0)}
                 </div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>NET LOGISTICS MARGIN</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>NET LOGISTICS MARGIN</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0284C7', marginTop: '4px' }}>
                   ₹{deliveryChargeList.reduce((acc, r) => acc + r.netMargin, 0)}
                 </div>
@@ -416,7 +416,7 @@ export default function SalesReportsPage({
             <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
               <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
                 <thead>
-                  <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                     <th style={{ padding: '0.75rem 1rem' }}>ROUTE NAME</th>
                     <th style={{ padding: '0.75rem 1rem' }}>ASSIGNED RIDER</th>
                     <th style={{ padding: '0.75rem 1rem' }}>COMPLETED DROPS</th>
@@ -449,7 +449,7 @@ export default function SalesReportsPage({
           <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
             <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
               <thead>
-                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>SUBSCRIBER</th>
                   <th style={{ padding: '0.75rem 1rem' }}>PRODUCT PLAN</th>
                   <th style={{ padding: '0.75rem 1rem' }}>LEAVE / HOLD STATUS</th>
@@ -469,7 +469,7 @@ export default function SalesReportsPage({
                       <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: 'var(--text-main)' }}>{sub.customerName || 'Subscriber'}</td>
                       <td style={{ padding: '0.75rem 1rem', color: '#047857', fontWeight: 600 }}>{sub.productName || '—'}</td>
                       <td style={{ padding: '0.75rem 1rem' }}>
-                        <span style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.75rem' }}>
+                        <span style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem' }}>
                           ON VACATION HOLD
                         </span>
                       </td>

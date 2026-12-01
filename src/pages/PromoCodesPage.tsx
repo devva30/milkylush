@@ -159,7 +159,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
           <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.15rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Ticket size={20} style={{ color: '#047857' }} /> Create New Promo Code / Coupon
           </h3>
-          <span style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.84rem', color: '#6B7280', fontWeight: 600 }}>
             Syncs live with Mobile App &amp; Web Checkout
           </span>
         </div>
@@ -169,7 +169,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
             
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
                 1. PROMO CODE NAME *
               </label>
               <input 
@@ -182,7 +182,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
                 2. DISCOUNT TYPE *
               </label>
               <select 
@@ -196,7 +196,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
                 3. DISCOUNT VALUE ({newDiscountType === 'flat' ? '₹' : '%'}) *
               </label>
               <input 
@@ -209,7 +209,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
                 4. MIN CART AMOUNT (₹) *
               </label>
               <input 
@@ -226,7 +226,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
             
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
                 5. VALIDITY DURATION (DAYS)
               </label>
               <input 
@@ -239,7 +239,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
                 6. APPLICABLE PURCHASE TYPE *
               </label>
               <select 
@@ -254,7 +254,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '4px' }}>
                 🎯 TARGET SPECIFIC PRODUCT
               </label>
               <select 
@@ -272,7 +272,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
                 7. TOTAL MAX USAGE LIMIT *
               </label>
               <input 
@@ -285,7 +285,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
                 8. LIMIT PER CUSTOMER *
               </label>
               <input 
@@ -335,7 +335,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
         <div className="table-container" style={{ border: '1px solid #E5E7EB', borderRadius: '12px' }}>
           <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.72rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>PROMO CODE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>DISCOUNT OFFER</th>
                 <th style={{ padding: '0.85rem 1rem' }}>MIN CART</th>
@@ -369,7 +369,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                   </td>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <span style={{
-                      fontSize: '0.72rem',
+                      fontSize: '0.78rem',
                       fontWeight: 600,
                       color: item.status === 'active' ? '#059669' : '#6B7280',
                       backgroundColor: item.status === 'active' ? '#DCFCE7' : '#F3F4F6',
@@ -385,7 +385,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                         onClick={() => handleShareCode(item.code)}
                         style={{
                           padding: '0.35rem 0.75rem',
-                          fontSize: '0.78rem',
+                          fontSize: '0.84rem',
                           fontWeight: 600,
                           borderRadius: '8px',
                           backgroundColor: '#ECFDF5',
@@ -404,7 +404,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                         onClick={() => handleToggleCodeStatus(item)}
                         style={{
                           padding: '0.35rem 0.75rem',
-                          fontSize: '0.78rem',
+                          fontSize: '0.84rem',
                           fontWeight: 600,
                           borderRadius: '8px',
                           backgroundColor: '#FFFFFF',
@@ -424,7 +424,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                         onClick={() => handleDeleteCode(item)}
                         style={{
                           padding: '0.35rem 0.75rem',
-                          fontSize: '0.78rem',
+                          fontSize: '0.84rem',
                           fontWeight: 600,
                           borderRadius: '8px',
                           backgroundColor: '#FEE2E2',
@@ -458,7 +458,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
         <div className="table-container" style={{ border: '1px solid #E5E7EB', borderRadius: '12px' }}>
           <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.72rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER NAME &amp; CONTACT</th>
                 <th style={{ padding: '0.85rem 1rem' }}>APPLIED PROMO / REFERRAL CODE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>DISCOUNT SAVED (₹)</th>

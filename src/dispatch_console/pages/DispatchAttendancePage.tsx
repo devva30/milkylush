@@ -367,46 +367,46 @@ export default function DispatchAttendancePage({
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #E2E8F0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.5px' }}>TOTAL FLEET</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.5px' }}>TOTAL FLEET</span>
             <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#334155' }}>
               <UserCheck size={16} />
             </div>
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#1E293B', marginTop: '6px' }}>{filteredAgents.length} Riders</div>
-          <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px' }}>Assigned to {selectedHubId === 'bengaluru' ? 'Bangalore' : 'Hosur'} Hub</div>
+          <div style={{ fontSize: '0.84rem', color: '#64748B', marginTop: '2px' }}>Assigned to {selectedHubId === 'bengaluru' ? 'Bangalore' : 'Hosur'} Hub</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #86EFAC', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#166534', textTransform: 'uppercase', letterSpacing: '0.5px' }}>ON SHIFT NOW</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#166534', textTransform: 'uppercase', letterSpacing: '0.5px' }}>ON SHIFT NOW</span>
             <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#166534' }}>
               <CheckCircle size={16} />
             </div>
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#166534', marginTop: '6px' }}>{presentCount} Active</div>
-          <div style={{ fontSize: '0.78rem', color: '#166534', marginTop: '2px' }}>Punched in & on duty</div>
+          <div style={{ fontSize: '0.84rem', color: '#166534', marginTop: '2px' }}>Punched in & on duty</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #FCA5A5', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase', letterSpacing: '0.5px' }}>MARKED ABSENT</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase', letterSpacing: '0.5px' }}>MARKED ABSENT</span>
             <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#FEF2F2', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DC2626' }}>
               <UserX size={16} />
             </div>
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#DC2626', marginTop: '6px' }}>{absentCount} Absent</div>
-          <div style={{ fontSize: '0.78rem', color: '#DC2626', marginTop: '2px' }}>Off-duty or leave today</div>
+          <div style={{ fontSize: '0.84rem', color: '#DC2626', marginTop: '2px' }}>Off-duty or leave today</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #93C5FD', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#1E40AF', textTransform: 'uppercase', letterSpacing: '0.5px' }}>PUNCTUALITY RATE</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1E40AF', textTransform: 'uppercase', letterSpacing: '0.5px' }}>PUNCTUALITY RATE</span>
             <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#DBEAFE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1E40AF' }}>
               <Clock size={16} />
             </div>
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#1E40AF', marginTop: '6px' }}>{punctualityRate}%</div>
-          <div style={{ fontSize: '0.78rem', color: '#1E40AF', marginTop: '2px' }}>On-time morning shift check-ins</div>
+          <div style={{ fontSize: '0.84rem', color: '#1E40AF', marginTop: '2px' }}>On-time morning shift check-ins</div>
         </div>
       </div>
 
@@ -419,7 +419,7 @@ export default function DispatchAttendancePage({
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
                 Monthly Rider Attendance Roster ({selectedMonth})
               </h3>
-              <p style={{ fontSize: '0.78rem', color: '#64748B', margin: '2px 0 0 0' }}>
+              <p style={{ fontSize: '0.84rem', color: '#64748B', margin: '2px 0 0 0' }}>
                 Interactive daily punch status matrix for all {daysInMonth} days in {selectedMonth}
               </p>
             </div>
@@ -439,7 +439,7 @@ export default function DispatchAttendancePage({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ backgroundColor: '#F1F5F9', textTransform: 'uppercase', fontSize: '0.72rem', color: '#475569', borderBottom: '1px solid #E2E8F0' }}>
+                <tr style={{ backgroundColor: '#F1F5F9', textTransform: 'uppercase', fontSize: '0.78rem', color: '#475569', borderBottom: '1px solid #E2E8F0' }}>
                   <th style={{ padding: '0.9rem 1.25rem', textAlign: 'left', minWidth: '190px' }}>Rider Name & Phone</th>
                   <th style={{ padding: '0.9rem 0.75rem', textAlign: 'center' }}>Present</th>
                   <th style={{ padding: '0.9rem 0.75rem', textAlign: 'center' }}>Absent</th>
@@ -463,7 +463,7 @@ export default function DispatchAttendancePage({
                       <tr key={agent.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
                         <td style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>
                           <div style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.9rem' }}>🚴 {agent.name}</div>
-                          <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px' }}>📞 {agent.phone || 'N/A'}</div>
+                          <div style={{ fontSize: '0.84rem', color: '#64748B', marginTop: '2px' }}>📞 {agent.phone || 'N/A'}</div>
                         </td>
 
                         <td style={{ padding: '0.9rem 0.75rem', textAlign: 'center', fontWeight: 700, color: '#166534' }}>
@@ -504,7 +504,7 @@ export default function DispatchAttendancePage({
                                     width: '20px',
                                     height: '20px',
                                     borderRadius: '5px',
-                                    fontSize: '0.68rem',
+                                    fontSize: '0.75rem',
                                     fontWeight: 700,
                                     display: 'inline-flex',
                                     alignItems: 'center',
@@ -574,7 +574,7 @@ export default function DispatchAttendancePage({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ backgroundColor: '#F1F5F9', textTransform: 'uppercase', fontSize: '0.72rem', color: '#475569', borderBottom: '1px solid #E2E8F0' }}>
+                <tr style={{ backgroundColor: '#F1F5F9', textTransform: 'uppercase', fontSize: '0.78rem', color: '#475569', borderBottom: '1px solid #E2E8F0' }}>
                   <th style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>RIDER NAME</th>
                   <th style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>PHONE</th>
                   <th style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>ASSIGNED HUB</th>
@@ -612,7 +612,7 @@ export default function DispatchAttendancePage({
 
                         <td style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>
                           <span style={{
-                            fontSize: '0.76rem',
+                            fontSize: '0.82rem',
                             fontWeight: 700,
                             padding: '4px 12px',
                             borderRadius: '14px',
@@ -625,7 +625,7 @@ export default function DispatchAttendancePage({
 
                         <td style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>
                           <span style={{
-                            fontSize: '0.78rem',
+                            fontSize: '0.84rem',
                             fontWeight: 700,
                             padding: '4px 12px',
                             borderRadius: '14px',
@@ -750,15 +750,15 @@ export default function DispatchAttendancePage({
                 return (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
                     <div style={{ backgroundColor: '#DCFCE7', borderRadius: '14px', padding: '1rem', textAlign: 'center', border: '1px solid #86EFAC' }}>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>PRESENT DAYS</div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>PRESENT DAYS</div>
                       <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#166534', marginTop: '2px' }}>{stats.presentDays} Days</div>
                     </div>
                     <div style={{ backgroundColor: '#FEF2F2', borderRadius: '14px', padding: '1rem', textAlign: 'center', border: '1px solid #FCA5A5' }}>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>ABSENT DAYS</div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>ABSENT DAYS</div>
                       <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#DC2626', marginTop: '2px' }}>{stats.absentDays} Days</div>
                     </div>
                     <div style={{ backgroundColor: '#DBEAFE', borderRadius: '14px', padding: '1rem', textAlign: 'center', border: '1px solid #93C5FD' }}>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#1E40AF', textTransform: 'uppercase' }}>ATTENDANCE RATE</div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1E40AF', textTransform: 'uppercase' }}>ATTENDANCE RATE</div>
                       <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#1E40AF', marginTop: '2px' }}>{stats.attendancePct}%</div>
                     </div>
                   </div>
@@ -802,7 +802,7 @@ export default function DispatchAttendancePage({
                             <span style={{
                               padding: '3px 10px',
                               borderRadius: '10px',
-                              fontSize: '0.75rem',
+                              fontSize: '0.8rem',
                               fontWeight: 700,
                               backgroundColor: isPresent ? '#DCFCE7' : isAbsent ? '#FEF2F2' : '#F1F5F9',
                               color: isPresent ? '#166534' : isAbsent ? '#DC2626' : '#64748B',

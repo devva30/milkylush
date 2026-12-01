@@ -185,12 +185,12 @@ export default function DispatchHubContactSettingsPage({
             <PhoneCall size={20} style={{ color: '#047857' }} />
             <div>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>Call Dispatch & Manager Phone Numbers</h3>
-              <p style={{ fontSize: '0.75rem', color: '#64748B', margin: 0 }}>Add multiple callable phone numbers (triggers call pop-up in app)</p>
+              <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0 }}>Add multiple callable phone numbers (triggers call pop-up in app)</p>
             </div>
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               Hub Manager Name
             </label>
             <input
@@ -211,7 +211,7 @@ export default function DispatchHubContactSettingsPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               Primary Dispatch Phone Number
             </label>
             <input
@@ -232,7 +232,7 @@ export default function DispatchHubContactSettingsPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               Additional Support Phone Numbers (Comma Separated)
             </label>
             <input
@@ -250,7 +250,7 @@ export default function DispatchHubContactSettingsPage({
                 outline: 'none'
               }}
             />
-            <span style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '4px', display: 'block' }}>
+            <span style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '4px', display: 'block' }}>
               When multiple numbers are added, tapping "Call Dispatch" in app shows a call selection pop-up modal!
             </span>
           </div>
@@ -262,12 +262,12 @@ export default function DispatchHubContactSettingsPage({
             <Mail size={20} style={{ color: '#047857' }} />
             <div>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>Help Center Support Emails & WhatsApp</h3>
-              <p style={{ fontSize: '0.75rem', color: '#64748B', margin: 0 }}>Configure support email addresses and WhatsApp contact</p>
+              <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0 }}>Configure support email addresses and WhatsApp contact</p>
             </div>
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               Primary Support Email
             </label>
             <input
@@ -288,7 +288,7 @@ export default function DispatchHubContactSettingsPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               Additional Support Emails (Comma Separated)
             </label>
             <input
@@ -309,7 +309,7 @@ export default function DispatchHubContactSettingsPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               WhatsApp Help Number
             </label>
             <input
@@ -336,12 +336,12 @@ export default function DispatchHubContactSettingsPage({
             <AlertTriangle size={20} style={{ color: '#DC2626' }} />
             <div>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>Emergency SOS Direct Dial</h3>
-              <p style={{ fontSize: '0.75rem', color: '#64748B', margin: 0 }}>Rider Profile Emergency SOS direct alert phone number</p>
+              <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0 }}>Rider Profile Emergency SOS direct alert phone number</p>
             </div>
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               Emergency SOS Call Number
             </label>
             <input
@@ -368,12 +368,12 @@ export default function DispatchHubContactSettingsPage({
             <Target size={20} style={{ color: '#047857' }} />
             <div>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>Hub Fixed Target Operations</h3>
-              <p style={{ fontSize: '0.75rem', color: '#64748B', margin: 0 }}>Daily drop and bottle collection fixed targets for {activeHub}</p>
+              <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0 }}>Daily drop and bottle collection fixed targets for {activeHub}</p>
             </div>
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               Fixed Daily Drop Target (Count)
             </label>
             <input
@@ -394,7 +394,7 @@ export default function DispatchHubContactSettingsPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+            <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
               Fixed Daily Bottle Collection Target (Count)
             </label>
             <input
@@ -422,7 +422,7 @@ export default function DispatchHubContactSettingsPage({
               <Building2 size={20} style={{ color: '#047857' }} />
               <div>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>Help Center FAQs Management</h3>
-                <p style={{ fontSize: '0.75rem', color: '#64748B', margin: 0 }}>Add, edit, or remove FAQs synced live to rider app Help Center for {hubTitle}</p>
+                <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0 }}>Add, edit, or remove FAQs synced live to rider app Help Center for {hubTitle}</p>
               </div>
             </div>
 
@@ -461,7 +461,7 @@ export default function DispatchHubContactSettingsPage({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     FAQ #{index + 1}
                   </span>
                   <button
@@ -473,7 +473,7 @@ export default function DispatchHubContactSettingsPage({
                       border: 'none',
                       borderRadius: '6px',
                       padding: '0.35rem 0.6rem',
-                      fontSize: '0.75rem',
+                      fontSize: '0.8rem',
                       fontWeight: 600,
                       cursor: 'pointer',
                       display: 'flex',
@@ -486,7 +486,7 @@ export default function DispatchHubContactSettingsPage({
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
                     Question:
                   </label>
                   <input
@@ -507,7 +507,7 @@ export default function DispatchHubContactSettingsPage({
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.75rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>
                     Answer / Guidance:
                   </label>
                   <textarea

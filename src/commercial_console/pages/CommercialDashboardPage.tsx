@@ -145,7 +145,7 @@ export default function CommercialDashboardPage({
           <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#1E293B' }}>
             ₹{totalGrossRevenue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: '#166534', marginTop: '6px', fontWeight: 600 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.84rem', color: '#166534', marginTop: '6px', fontWeight: 600 }}>
             <ArrowUpRight size={14} />
             <span>This month (closed days + counter sales)</span>
           </div>
@@ -170,7 +170,7 @@ export default function CommercialDashboardPage({
           <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#059669' }}>
             ₹{estimatedNetProfit.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', color: '#059669', marginTop: '6px', fontWeight: 600 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.84rem', color: '#059669', marginTop: '6px', fontWeight: 600 }}>
             <span>Net Margin: {totalGrossRevenue > 0 ? ((estimatedNetProfit / totalGrossRevenue) * 100).toFixed(1) : '0.0'}%</span>
           </div>
         </div>
@@ -194,7 +194,7 @@ export default function CommercialDashboardPage({
           <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#1E293B' }}>
             {totalMilkLiters > 0 ? `${totalMilkLiters.toLocaleString()} Liters` : '0 Liters'}
           </div>
-          <div style={{ fontSize: '0.78rem', color: '#D97706', marginTop: '6px', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.84rem', color: '#D97706', marginTop: '6px', fontWeight: 600 }}>
             Avg Fat: 4.2% | Avg SNF: 8.5%
           </div>
         </div>
@@ -218,7 +218,7 @@ export default function CommercialDashboardPage({
           <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#1E293B' }}>
             {extra.customers} Recipient Alerts
           </div>
-          <div style={{ fontSize: '0.78rem', color: '#166534', marginTop: '6px', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.84rem', color: '#166534', marginTop: '6px', fontWeight: 600 }}>
             98.4% Delivery Success Rate
           </div>
         </div>
@@ -271,7 +271,7 @@ export default function CommercialDashboardPage({
                     </div>
                     <div>
                       <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#1E293B' }}>{item.title}</div>
-                      <div style={{ fontSize: '0.78rem', color: '#64748B' }}>{item.sub}</div>
+                      <div style={{ fontSize: '0.84rem', color: '#64748B' }}>{item.sub}</div>
                     </div>
                   </div>
                   <ArrowUpRight size={18} style={{ color: '#94A3B8' }} />
@@ -318,14 +318,14 @@ export default function CommercialDashboardPage({
                     </div>
                     <div>
                       <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1E293B' }}>{prod.name}</div>
-                      <div style={{ fontSize: '0.76rem', color: '#64748B' }}>₹{(prod.qty ? prod.value / prod.qty / 100 : 0).toFixed(2)} per {prod.unit || 'pack'}</div>
+                      <div style={{ fontSize: '0.82rem', color: '#64748B' }}>₹{(prod.qty ? prod.value / prod.qty / 100 : 0).toFixed(2)} per {prod.unit || 'pack'}</div>
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#166534' }}>
                       ₹{(prod.value / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#059669', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600 }}>
                       {estShare} units sold
                     </div>
                   </div>

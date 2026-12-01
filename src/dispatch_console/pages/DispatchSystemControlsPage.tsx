@@ -303,13 +303,13 @@ export default function DispatchSystemControlsPage({
                 resize: 'none'
               }}
             />
-            <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '4px' }}>
+            <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '4px' }}>
               This notice is displayed to all riders immediately when the app status is closed.
             </div>
 
             {/* Template Suggestions Chips */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '10px' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>Use Template Suggestions:</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>Use Template Suggestions:</span>
               
               <button
                 type="button"
@@ -319,7 +319,7 @@ export default function DispatchSystemControlsPage({
                   borderRadius: '16px',
                   border: '1px solid #E2E8F0',
                   backgroundColor: '#F8FAFC',
-                  fontSize: '0.74rem',
+                  fontSize: '0.8rem',
                   fontWeight: 600,
                   color: '#334155',
                   cursor: 'pointer'
@@ -336,7 +336,7 @@ export default function DispatchSystemControlsPage({
                   borderRadius: '16px',
                   border: '1px solid #E2E8F0',
                   backgroundColor: '#F8FAFC',
-                  fontSize: '0.74rem',
+                  fontSize: '0.8rem',
                   fontWeight: 600,
                   color: '#334155',
                   cursor: 'pointer'
@@ -353,7 +353,7 @@ export default function DispatchSystemControlsPage({
                   borderRadius: '16px',
                   border: '1px solid #E2E8F0',
                   backgroundColor: '#F8FAFC',
-                  fontSize: '0.74rem',
+                  fontSize: '0.8rem',
                   fontWeight: 600,
                   color: '#334155',
                   cursor: 'pointer'
@@ -371,7 +371,7 @@ export default function DispatchSystemControlsPage({
             <h4 style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
               👤 Custom Access Override (Rider Exceptions)
             </h4>
-            <p style={{ fontSize: '0.76rem', color: '#64748B', margin: '3px 0 10px 0' }}>
+            <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '3px 0 10px 0' }}>
               Grant specific riders complete access to use the mobile application even when the system is closed.
             </p>
 
@@ -405,7 +405,7 @@ export default function DispatchSystemControlsPage({
             {/* Granted Riders List */}
             <div style={{ marginTop: '10px' }}>
               {allowedRiders.length === 0 ? (
-                <div style={{ fontSize: '0.78rem', color: '#94A3B8', fontStyle: 'italic' }}>
+                <div style={{ fontSize: '0.84rem', color: '#94A3B8', fontStyle: 'italic' }}>
                   No rider exceptions added yet.
                 </div>
               ) : (
@@ -421,7 +421,7 @@ export default function DispatchSystemControlsPage({
                           backgroundColor: '#ECFDF5',
                           border: '1px solid #A7F3D0',
                           color: '#047857',
-                          fontSize: '0.78rem',
+                          fontSize: '0.84rem',
                           fontWeight: 600,
                           display: 'inline-flex',
                           alignItems: 'center',

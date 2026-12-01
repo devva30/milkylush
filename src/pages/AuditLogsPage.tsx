@@ -76,7 +76,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
       {/* Header Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
             ADMIN SECURITY &amp; SYSTEM AUDIT PORTAL • {hubLabel}
           </div>
           <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: 'var(--text-main)', margin: '2px 0 0 0' }}>
@@ -94,7 +94,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         {/* Card 1: TOTAL ADMIN ACTIONS */}
         <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '4px solid #059669' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--primary-light, #047857)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--primary-light, #047857)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               TOTAL ADMIN ACTIONS
             </span>
             <ShieldCheck size={18} style={{ color: '#059669' }} />
@@ -102,7 +102,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
           <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-main)', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
             {auditLogs.length}
           </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Recorded administrative operations
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         {/* Card 2: SECURITY & LOGINS */}
         <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '4px solid #2563EB' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               SECURITY &amp; LOGINS
             </span>
             <Key size={18} style={{ color: '#2563EB' }} />
@@ -118,7 +118,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
           <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-main)', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
             {auditLogs.filter(l => l.category === 'Security & Login').length}
           </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Admin logins &amp; permission grants
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         {/* Card 3: PRICING & CATALOG EDITS */}
         <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '4px solid #D97706' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#D97706', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#D97706', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               PRICING &amp; CATALOG EDITS
             </span>
             <Settings size={18} style={{ color: '#D97706' }} />
@@ -134,7 +134,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
           <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-main)', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
             {auditLogs.filter(l => l.category === 'Catalog & Pricing').length}
           </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Product price &amp; plan overrides
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         {/* Card 4: FINANCIAL & REFUND LOGS */}
         <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '4px solid #7C3AED' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#7C3AED', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#7C3AED', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               FINANCIAL &amp; REFUNDS
             </span>
             <FileText size={18} style={{ color: '#7C3AED' }} />
@@ -150,7 +150,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
           <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-main)', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
             {auditLogs.filter(l => l.category === 'Financials & Refunds').length}
           </div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Wallet refunds &amp; report exports
           </div>
         </div>
@@ -236,7 +236,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
 
         {/* Category Pills Row */}
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', marginRight: '4px' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', marginRight: '4px' }}>
             Category:
           </span>
           {[
@@ -256,7 +256,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                 border: 'none',
                 backgroundColor: activeCategoryFilter === cat.id ? '#047857' : 'var(--bg-main)',
                 color: activeCategoryFilter === cat.id ? '#FFFFFF' : 'var(--text-main)',
-                fontSize: '0.78rem',
+                fontSize: '0.84rem',
                 fontWeight: 600,
                 cursor: 'pointer'
               }}
@@ -273,7 +273,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         <div className="table-container" style={{ border: 'none', borderRadius: '0' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+              <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>TIMESTAMP</th>
                 <th style={{ padding: '0.85rem 1rem' }}>ADMIN OPERATOR</th>
                 <th style={{ padding: '0.85rem 1rem' }}>CATEGORY</th>
@@ -295,8 +295,8 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                       <span style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.85rem' }}>{log.adminName}</span>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{log.adminEmail}</span>
-                      <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', padding: '1px 6px', borderRadius: '6px', width: 'fit-content', marginTop: '3px' }}>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{log.adminEmail}</span>
+                      <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', padding: '1px 6px', borderRadius: '6px', width: 'fit-content', marginTop: '3px' }}>
                         {log.adminRole}
                       </span>
                     </div>
@@ -305,7 +305,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                   {/* CATEGORY Column */}
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <span style={{
-                      fontSize: '0.72rem',
+                      fontSize: '0.78rem',
                       fontWeight: 700,
                       color: log.category === 'Security & Login' ? '#2563EB' : log.category === 'Catalog & Pricing' ? '#D97706' : log.category === 'Financials & Refunds' ? '#7C3AED' : '#059669',
                       backgroundColor: log.category === 'Security & Login' ? '#EFF6FF' : log.category === 'Catalog & Pricing' ? '#FEF3C7' : log.category === 'Financials & Refunds' ? '#F3E8FF' : '#ECFDF5',
@@ -337,7 +337,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                         border: '1px solid var(--border-color)',
                         backgroundColor: 'var(--bg-main)',
                         color: 'var(--text-main)',
-                        fontSize: '0.75rem',
+                        fontSize: '0.8rem',
                         fontWeight: 600,
                         cursor: 'pointer'
                       }}
@@ -371,11 +371,11 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         }}>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
               Showing {filteredLogs.length > 0 ? (currentPage - 1) * (pageSize === 9999 ? filteredLogs.length : pageSize) + 1 : 0} to {Math.min(currentPage * (pageSize === 9999 ? filteredLogs.length : pageSize), filteredLogs.length)} of {filteredLogs.length} entries
             </span>
             
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
               <span>Show</span>
               <select
                 value={pageSize}
@@ -389,7 +389,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                   border: '1px solid var(--border-color)',
                   backgroundColor: 'var(--bg-main)',
                   color: 'var(--text-main)',
-                  fontSize: '0.76rem',
+                  fontSize: '0.82rem',
                   fontWeight: 600,
                   outline: 'none'
                 }}
@@ -420,7 +420,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
             >
               <ChevronLeft size={16} />
             </button>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main)' }}>
               Page {currentPage} of {totalPages}
             </span>
             <button

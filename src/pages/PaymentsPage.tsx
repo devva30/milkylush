@@ -202,13 +202,13 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             TOTAL REVENUE CASHFLOW
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)' }}>
             ₹{totalDeliveredRevenue.toLocaleString('en-IN')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Successful payments in period
           </div>
         </div>
@@ -222,13 +222,13 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             SUBSCRIPTION PAYMENTS
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#0284C7', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)' }}>
             ₹{totalSubscriptionPayments.toLocaleString('en-IN')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Plans paid in period
           </div>
         </div>
@@ -242,13 +242,13 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             REFUNDED
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#8B5CF6', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)' }}>
             ₹{totalRefunded.toLocaleString('en-IN')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Refunded via Razorpay
           </div>
         </div>
@@ -262,13 +262,13 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             TRANSACTIONS RECORDED
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#D97706', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)' }}>
             {liveTransactions.length} Txns
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             {uncheckedCount} not yet checked
           </div>
         </div>
@@ -295,7 +295,7 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
                 backgroundColor: filterType === f.id ? '#047857' : 'var(--bg-main)',
                 color: filterType === f.id ? '#FFFFFF' : 'var(--text-main)',
                 fontWeight: 600,
-                fontSize: '0.76rem',
+                fontSize: '0.82rem',
                 cursor: 'pointer',
               }}
             >
@@ -319,7 +319,7 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
               borderRadius: '8px',
               border: '1px solid var(--border-color)',
               backgroundColor: 'var(--bg-main)',
-              fontSize: '0.78rem',
+              fontSize: '0.84rem',
               color: 'var(--text-main)',
               outline: 'none'
             }}
@@ -334,7 +334,7 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
         <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <tr style={{ backgroundColor: 'var(--bg-main)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>TRANSACTION ID</th>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER DETAILS</th>
                 <th style={{ padding: '0.85rem 1rem' }}>DATE &amp; TIME</th>
@@ -352,18 +352,18 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
                   </td>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.88rem' }}>{t.customerName}</div>
-                    <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '1px' }}>Ph: {t.customerPhone}</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '1px' }}>Ph: {t.customerPhone}</div>
                   </td>
-                  <td style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                  <td style={{ padding: '0.85rem 1rem', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
                     <div>{t.date}</div>
-                    <div style={{ fontSize: '0.72rem' }}>{t.time}</div>
+                    <div style={{ fontSize: '0.78rem' }}>{t.time}</div>
                   </td>
                   <td style={{ padding: '0.85rem 1rem', fontSize: '0.8rem', fontWeight: 600, color: '#047857' }}>
                     {t.paymentMethod}
                   </td>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <span style={{
-                      fontSize: '0.72rem',
+                      fontSize: '0.78rem',
                       fontWeight: 600,
                       color: t.type === 'Subscription Payment' ? '#0284C7' : '#047857',
                       backgroundColor: t.type === 'Subscription Payment' ? '#E0F2FE' : '#ECFDF5',
@@ -382,7 +382,7 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
                   </td>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <span style={{
-                      fontSize: '0.72rem',
+                      fontSize: '0.78rem',
                       fontWeight: 700,
                       color: t.status === 'SUCCESS' ? '#047857' : t.status === 'FAILED' ? '#DC2626' : '#D97706',
                       backgroundColor: t.status === 'SUCCESS' ? '#ECFDF5' : '#FEF3C7',
@@ -394,13 +394,13 @@ export default function PaymentsPage({ selectedHubId, showToast }: PaymentsPageP
                     </span>
                     <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
                       <button disabled={busyId === t.id} onClick={() => handleChecked(t.id, !t.reconciled)}
-                        style={{ fontSize: '0.68rem', fontWeight: 600, padding: '2px 8px', borderRadius: '8px', cursor: 'pointer',
+                        style={{ fontSize: '0.75rem', fontWeight: 600, padding: '2px 8px', borderRadius: '8px', cursor: 'pointer',
                           border: '1px solid var(--border-color)', backgroundColor: t.reconciled ? '#ECFDF5' : 'var(--bg-main)', color: t.reconciled ? '#047857' : 'var(--text-muted)' }}>
                         {t.reconciled ? '✓ Checked' : 'Mark checked'}
                       </button>
                       {t.status === 'SUCCESS' && (
                         <button disabled={busyId === t.id} onClick={() => handleRefunded(t.id)}
-                          style={{ fontSize: '0.68rem', fontWeight: 600, padding: '2px 8px', borderRadius: '8px', cursor: 'pointer',
+                          style={{ fontSize: '0.75rem', fontWeight: 600, padding: '2px 8px', borderRadius: '8px', cursor: 'pointer',
                             border: '1px solid #FCA5A5', backgroundColor: '#FEF2F2', color: '#DC2626' }}>
                           Mark refunded
                         </button>

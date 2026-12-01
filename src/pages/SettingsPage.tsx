@@ -102,7 +102,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
       
       {/* Header Bar */}
       <div>
-        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
           MILKYLUSH PORTAL • SYSTEM SETTINGS
         </div>
         <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: '2px 0 0 0' }}>
@@ -154,17 +154,17 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
           {/* Profile Metadata List */}
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.85rem', textAlign: 'left', borderTop: '1px solid #F3F4F6', paddingTop: '1rem', fontSize: '0.82rem' }}>
             <div>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>EMAIL ADDRESS</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>EMAIL ADDRESS</div>
               <div style={{ fontWeight: 600, color: '#111827', marginTop: '2px' }}>{adminProfile.email}</div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>SECURITY LEVEL</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>SECURITY LEVEL</div>
               <div style={{ fontWeight: 600, color: '#111827', marginTop: '2px' }}>{adminProfile.securityLevel}</div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>REAL-TIME CONNECTION</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>REAL-TIME CONNECTION</div>
               <div style={{ fontWeight: 600, color: '#059669', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10B981' }}></span>
                 {adminProfile.connectionStatus}
@@ -214,7 +214,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
             </p>
 
             <div style={{ marginTop: '1rem' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', marginBottom: '8px' }}>Color Mode</div>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', marginBottom: '8px' }}>Color Mode</div>
               <div style={{ display: 'flex', gap: '0.75rem' }}>
                 <button
                   type="button"
@@ -270,9 +270,9 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
             <div style={{ backgroundColor: '#F9FAFB', borderRadius: '12px', padding: '1rem', border: '1px solid #E5E7EB', marginTop: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#111827' }}>Automatic Database Backups</div>
-                <div style={{ fontSize: '0.75rem', color: '#6B7280', marginTop: '2px' }}>Hourly synchronization active</div>
+                <div style={{ fontSize: '0.8rem', color: '#6B7280', marginTop: '2px' }}>Hourly synchronization active</div>
               </div>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#059669', backgroundColor: '#ECFDF5', padding: '4px 10px', borderRadius: '10px' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#059669', backgroundColor: '#ECFDF5', padding: '4px 10px', borderRadius: '10px' }}>
                 ENABLED
               </span>
             </div>
@@ -311,7 +311,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
           </div>
         </div>
 
-        <div style={{ marginTop: '0.75rem', padding: '0.65rem 0.85rem', borderRadius: '10px', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', fontSize: '0.78rem', color: '#92400E' }}>
+        <div style={{ marginTop: '0.75rem', padding: '0.65rem 0.85rem', borderRadius: '10px', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', fontSize: '0.84rem', color: '#92400E' }}>
           <strong>Realtime App Sync:</strong> Mobile app dynamically reads the active key from <code>hubs/{selectedHubId}/settings/payment</code> for customer checkout routing in {HUBS[selectedHubId]?.name || selectedHubId}.
         </div>
 
@@ -343,7 +343,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                     <MapPin size={18} color="#047857" />
                     <span style={{ fontWeight: 700, fontSize: '1rem', color: '#111827' }}>{hubDisplayName}</span>
                     {isSelected && (
-                      <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 8px', borderRadius: '8px', color: '#047857', backgroundColor: '#D1FAE5' }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '8px', color: '#047857', backgroundColor: '#D1FAE5' }}>
                         ACTIVE SELECTION
                       </span>
                     )}
@@ -353,7 +353,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                       Accept Razorpay Payments
                     </label>
 
-                    <span style={{ marginLeft: 'auto', fontSize: '0.72rem', fontWeight: 700, padding: '3px 12px', borderRadius: '12px', color: live.enabled && liveKeyId ? '#047857' : '#92400E', backgroundColor: live.enabled && liveKeyId ? '#ECFDF5' : '#FEF3C7' }}>
+                    <span style={{ marginLeft: 'auto', fontSize: '0.78rem', fontWeight: 700, padding: '3px 12px', borderRadius: '12px', color: live.enabled && liveKeyId ? '#047857' : '#92400E', backgroundColor: live.enabled && liveKeyId ? '#ECFDF5' : '#FEF3C7' }}>
                       {liveKeyId ? (live.enabled ? 'ONLINE & READY' : 'KEY SET, OFF') : 'NOT CONFIGURED'}
                     </span>
                   </div>
@@ -361,13 +361,13 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                   {/* Razorpay Key ID Field */}
                   <div style={{ marginBottom: '1rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase' }}>
+                      <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase' }}>
                         Razorpay Key ID ({hubDisplayName})
                       </label>
                       <button
                         type="button"
                         onClick={() => toggleShowKey(`rzp_${hubId}`)}
-                        style={{ background: 'none', border: 'none', color: '#047857', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                        style={{ background: 'none', border: 'none', color: '#047857', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                       >
                         {isKeyVisible ? <EyeOff size={14} /> : <Eye size={14} />}
                         {isKeyVisible ? 'Hide Key' : 'Reveal Key'}
@@ -403,7 +403,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                     >
                       <Save size={15} /> {busy ? 'Saving Key…' : 'Save Razorpay Key'}
                     </button>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 600, color: !check.ok ? '#B91C1C' : changed ? '#D97706' : '#6B7280' }}>
+                    <span style={{ fontSize: '0.84rem', fontWeight: 600, color: !check.ok ? '#B91C1C' : changed ? '#D97706' : '#6B7280' }}>
                       {!check.ok ? check.note : changed ? 'Unsaved key changes — click Save to apply to mobile app' : check.note || 'Key active & synced to app'}
                     </span>
                   </div>
@@ -445,7 +445,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
 
             <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Admin Name
                 </label>
                 <input
@@ -457,7 +457,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Admin Email
                 </label>
                 <input
@@ -469,7 +469,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   New Password (optional)
                 </label>
                 <input

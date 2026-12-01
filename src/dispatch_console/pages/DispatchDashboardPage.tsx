@@ -78,7 +78,7 @@ export default function DispatchDashboardPage({
       {/* Top Header Card */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#047857', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
             {hubLabel} • Dispatch Center
           </div>
           <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#111827', margin: '2px 0 0 0' }}>
@@ -111,33 +111,33 @@ export default function DispatchDashboardPage({
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
         
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748B', letterSpacing: '0.05em' }}>TOTAL DISPATCHES TODAY</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', letterSpacing: '0.05em' }}>TOTAL DISPATCHES TODAY</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#1E293B', marginTop: '6px' }}>{totalDispatchesToday}</div>
-          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>Scheduled for route</div>
+          <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>Scheduled for route</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#D97706', letterSpacing: '0.05em' }}>PENDING DISPATCH</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#D97706', letterSpacing: '0.05em' }}>PENDING DISPATCH</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#D97706', marginTop: '6px' }}>{pendingDispatch}</div>
-          <div style={{ fontSize: '0.75rem', color: '#B45309', marginTop: '2px' }}>Awaiting driver route</div>
+          <div style={{ fontSize: '0.8rem', color: '#B45309', marginTop: '2px' }}>Awaiting driver route</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#2563EB', letterSpacing: '0.05em' }}>OUT FOR DELIVERY</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#2563EB', letterSpacing: '0.05em' }}>OUT FOR DELIVERY</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#2563EB', marginTop: '6px' }}>{outForDelivery}</div>
-          <div style={{ fontSize: '0.75rem', color: '#1D4ED8', marginTop: '2px' }}>Live on-road packages</div>
+          <div style={{ fontSize: '0.8rem', color: '#1D4ED8', marginTop: '2px' }}>Live on-road packages</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#059669', letterSpacing: '0.05em' }}>DELIVERED TODAY</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#059669', letterSpacing: '0.05em' }}>DELIVERED TODAY</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#059669', marginTop: '6px' }}>{deliveredToday}</div>
-          <div style={{ fontSize: '0.75rem', color: '#047857', marginTop: '2px' }}>Successful dropoffs</div>
+          <div style={{ fontSize: '0.8rem', color: '#047857', marginTop: '2px' }}>Successful dropoffs</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748B', letterSpacing: '0.05em' }}>ACTIVE RIDERS ONLINE</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', letterSpacing: '0.05em' }}>ACTIVE RIDERS ONLINE</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#047857', marginTop: '6px' }}>{onlineRiders} <span style={{ fontSize: '1rem', color: '#94A3B8' }}>/ {totalRiders}</span></div>
-          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '2px' }}>Drivers on duty status</div>
+          <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>Drivers on duty status</div>
         </div>
 
       </div>
@@ -157,28 +157,28 @@ export default function DispatchDashboardPage({
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', flex: 1 }}>
               <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#D97706' }}>{pendingDispatch}</span>
               <div style={{ width: '60px', height: `${Math.max((pendingDispatch / (totalDispatchesToday || 1)) * 130, 12)}px`, backgroundColor: '#D97706', borderRadius: '6px 6px 0 0', transition: 'all 0.3s ease' }} />
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>Packed</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>Packed</span>
             </div>
 
             {/* Out for Delivery Bar */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', flex: 1 }}>
               <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#2563EB' }}>{outForDelivery}</span>
               <div style={{ width: '60px', height: `${Math.max((outForDelivery / (totalDispatchesToday || 1)) * 130, 12)}px`, backgroundColor: '#2563EB', borderRadius: '6px 6px 0 0', transition: 'all 0.3s ease' }} />
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>Out for Delivery</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>Out for Delivery</span>
             </div>
 
             {/* Delivered Bar */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', flex: 1 }}>
               <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#059669' }}>{deliveredToday}</span>
               <div style={{ width: '60px', height: `${Math.max((deliveredToday / (totalDispatchesToday || 1)) * 130, 12)}px`, backgroundColor: '#059669', borderRadius: '6px 6px 0 0', transition: 'all 0.3s ease' }} />
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>Delivered</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>Delivered</span>
             </div>
 
             {/* Cancelled Bar */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', flex: 1 }}>
               <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#EF4444' }}>{cancelledToday}</span>
               <div style={{ width: '60px', height: `${Math.max((cancelledToday / (totalDispatchesToday || 1)) * 130, 12)}px`, backgroundColor: '#EF4444', borderRadius: '6px 6px 0 0', transition: 'all 0.3s ease' }} />
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>Cancelled</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>Cancelled</span>
             </div>
 
           </div>
@@ -194,7 +194,7 @@ export default function DispatchDashboardPage({
             <div style={{ position: 'relative', width: '130px', height: '130px', borderRadius: '50%', border: '12px solid #E2E8F0', borderTopColor: '#059669', borderRightColor: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(-45deg)' }}>
               <div style={{ transform: 'rotate(45deg)', textAlign: 'center' }}>
                 <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#1E293B' }}>{onlinePercentage}%</div>
-                <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 600 }}>Online</div>
+                <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>Online</div>
               </div>
             </div>
           </div>
@@ -222,21 +222,21 @@ export default function DispatchDashboardPage({
               <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
                 Hourly Dispatch Velocity
               </h4>
-              <div style={{ fontSize: '0.72rem', color: '#64748B' }}>Peak morning milk dropoff time slots</div>
+              <div style={{ fontSize: '0.78rem', color: '#64748B' }}>Peak morning milk dropoff time slots</div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', height: '140px', paddingTop: '1rem', borderBottom: '1px solid #F1F5F9' }}>
             {slots.map((sl, i) => (
               <div key={sl.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', flex: 1 }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: sl.text }}>{slotPct[i]}%</span>
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: sl.text }}>{slotPct[i]}%</span>
                 <div style={{ width: '28px', height: `${Math.max(4, Math.round(slotPct[i] * 0.9))}px`, backgroundColor: sl.color, borderRadius: '4px 4px 0 0' }} />
-                <span style={{ fontSize: '0.68rem', color: '#64748B', fontWeight: 600 }}>{sl.label}</span>
+                <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>{sl.label}</span>
               </div>
             ))}
           </div>
           {deliveredHours.length === 0 && (
-            <div style={{ fontSize: '0.72rem', color: '#94A3B8', marginTop: '6px' }}>No drops delivered yet today.</div>
+            <div style={{ fontSize: '0.78rem', color: '#94A3B8', marginTop: '6px' }}>No drops delivered yet today.</div>
           )}
         </div>
 
@@ -248,7 +248,7 @@ export default function DispatchDashboardPage({
               <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
                 Fulfillment Success Rate
               </h4>
-              <div style={{ fontSize: '0.72rem', color: '#64748B' }}>Successful doorstep fulfillment ratio</div>
+              <div style={{ fontSize: '0.78rem', color: '#64748B' }}>Successful doorstep fulfillment ratio</div>
             </div>
           </div>
 
@@ -257,7 +257,7 @@ export default function DispatchDashboardPage({
               {successRate}%
             </div>
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', fontWeight: 600 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 600 }}>
                 <span style={{ color: '#059669' }}>Fulfilled ({deliveredToday})</span>
                 <span style={{ color: '#EF4444' }}>Failed / cancelled ({failedToday + cancelledToday})</span>
               </div>
@@ -267,7 +267,7 @@ export default function DispatchDashboardPage({
             </div>
           </div>
 
-          <div style={{ fontSize: '0.75rem', color: '#64748B', borderTop: '1px solid #F1F5F9', paddingTop: '0.5rem' }}>
+          <div style={{ fontSize: '0.8rem', color: '#64748B', borderTop: '1px solid #F1F5F9', paddingTop: '0.5rem' }}>
             ⚡ Target threshold rate is 98.5% doorstep SLA.
           </div>
         </div>
@@ -280,17 +280,17 @@ export default function DispatchDashboardPage({
               <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
                 Zone Distribution
               </h4>
-              <div style={{ fontSize: '0.72rem', color: '#64748B' }}>Today's drops by rider route ({selectedHubId.includes('bengaluru') ? 'Bengaluru' : 'Hosur'})</div>
+              <div style={{ fontSize: '0.78rem', color: '#64748B' }}>Today's drops by rider route ({selectedHubId.includes('bengaluru') ? 'Bengaluru' : 'Hosur'})</div>
             </div>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
             {routeShares.length === 0 && (
-              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>No drops scheduled today. Generate deliveries to see the split.</div>
+              <div style={{ fontSize: '0.8rem', color: '#94A3B8' }}>No drops scheduled today. Generate deliveries to see the split.</div>
             )}
             {routeShares.map((r, i) => (
               <div key={r.name}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: 600, color: '#334155' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 600, color: '#334155' }}>
                   <span>{r.name} ({r.n} drops)</span>
                   <span>{r.pct}%</span>
                 </div>
@@ -310,7 +310,7 @@ export default function DispatchDashboardPage({
           <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={18} style={{ color: '#047857' }} /> Active Rider Roster
           </h3>
-          <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>
             Hub: {selectedHubId}
           </span>
         </div>
@@ -318,7 +318,7 @@ export default function DispatchDashboardPage({
         <div className="table-container" style={{ border: 'none' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.7rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.76rem', color: '#64748B' }}>
                 <th style={{ padding: '0.85rem 1.25rem' }}>RIDER NAME</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>PHONE</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>ASSIGNED ZONE</th>
@@ -347,7 +347,7 @@ export default function DispatchDashboardPage({
                     </td>
                     <td style={{ padding: '0.85rem 1.25rem' }}>
                       <span style={{
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         fontWeight: 700,
                         padding: '3px 10px',
                         borderRadius: '12px',
@@ -366,7 +366,7 @@ export default function DispatchDashboardPage({
                           padding: '0.35rem 0.75rem',
                           borderRadius: '6px',
                           cursor: 'pointer',
-                          fontSize: '0.75rem',
+                          fontSize: '0.8rem',
                           fontWeight: 600,
                           color: '#334155',
                           display: 'inline-flex',

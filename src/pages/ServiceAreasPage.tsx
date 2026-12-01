@@ -171,7 +171,7 @@ export default function ServiceAreasPage({
               Service Area &amp; Hub Map
             </h2>
             <span style={{
-              fontSize: '0.78rem',
+              fontSize: '0.84rem',
               fontWeight: 600,
               color: isHosur ? '#059669' : '#0284C7',
               backgroundColor: isHosur ? '#ECFDF5' : '#E0F2FE',
@@ -201,7 +201,7 @@ export default function ServiceAreasPage({
               <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.15rem', margin: 0, color: '#111827' }}>
                 {isHosur ? 'Hosur Sector Boundary Outline Map' : 'Bangalore Electronic City Hub Radius Map'}
               </h3>
-              <span style={{ fontSize: '0.78rem', color: '#6B7280' }}>
+              <span style={{ fontSize: '0.84rem', color: '#6B7280' }}>
                 Interactive map displaying operational hub pin, outer boundary border, and real-time coverage radius ({numericRadius} KM).
               </span>
             </div>
@@ -273,7 +273,7 @@ export default function ServiceAreasPage({
             color: '#FFFFFF',
             padding: '8px 16px',
             borderRadius: '12px',
-            fontSize: '0.78rem',
+            fontSize: '0.84rem',
             fontWeight: 600,
             display: 'flex',
             alignItems: 'center',
@@ -307,14 +307,14 @@ export default function ServiceAreasPage({
           <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.15rem', margin: 0, color: '#111827', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Building size={20} style={{ color: isHosur ? '#047857' : '#0284C7' }} /> Edit Active Hub Operations
           </h3>
-          <span style={{ fontSize: '0.75rem', fontWeight: 600, color: isHosur ? '#059669' : '#0284C7', backgroundColor: isHosur ? '#ECFDF5' : '#E0F2FE', padding: '4px 12px', borderRadius: '10px' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: isHosur ? '#059669' : '#0284C7', backgroundColor: isHosur ? '#ECFDF5' : '#E0F2FE', padding: '4px 12px', borderRadius: '10px' }}>
             {isHosur ? 'Hosur Sector 1 & 2' : 'Electronic City Phase 1 & 2'}
           </span>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
           <div>
-            <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB NAME / TITLE</label>
+            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB NAME / TITLE</label>
             <input
               type="text"
               value={hubTitle}
@@ -325,7 +325,7 @@ export default function ServiceAreasPage({
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>CITY</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>CITY</label>
               <input
                 type="text"
                 value={hubCity}
@@ -335,7 +335,7 @@ export default function ServiceAreasPage({
             </div>
 
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>STATE</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>STATE</label>
               <input
                 type="text"
                 value={hubState}
@@ -346,7 +346,7 @@ export default function ServiceAreasPage({
           </div>
 
           <div>
-            <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>OPERATIONAL STREET ADDRESS</label>
+            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>OPERATIONAL STREET ADDRESS</label>
             <input
               type="text"
               value={address}
@@ -357,7 +357,7 @@ export default function ServiceAreasPage({
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB LATITUDE</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB LATITUDE</label>
               <input
                 type="text"
                 value={lat}
@@ -367,7 +367,7 @@ export default function ServiceAreasPage({
             </div>
 
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB LONGITUDE</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB LONGITUDE</label>
               <input
                 type="text"
                 value={lng}
@@ -377,7 +377,7 @@ export default function ServiceAreasPage({
             </div>
 
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 700, color: isHosur ? '#047857' : '#0284C7', textTransform: 'uppercase' }}>MAXIMUM DELIVERY RADIUS (KM)</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isHosur ? '#047857' : '#0284C7', textTransform: 'uppercase' }}>MAXIMUM DELIVERY RADIUS (KM)</label>
               <input
                 type="text"
                 value={radius}

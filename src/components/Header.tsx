@@ -140,7 +140,7 @@ export default function Header({
           onClick={onOpenHubModal}
           title="Switch hub"
           className="header-hub-pill"
-          style={{ display: 'flex', alignItems: 'center', gap: '6px', border: '1px solid var(--border-color)', background: 'var(--nav-active-bg)', color: 'var(--primary)', borderRadius: '999px', padding: '4px 12px', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '6px', border: '1px solid var(--border-color)', background: 'var(--nav-active-bg)', color: 'var(--primary)', borderRadius: '999px', padding: '4px 12px', fontSize: '0.84rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
         >
           <MapPin size={14} />
           {activeHub.name}
@@ -162,7 +162,7 @@ export default function Header({
               borderRadius: '20px',
               border: '1px solid var(--border-color)',
               backgroundColor: 'var(--bg-main)',
-              fontSize: '0.78rem',
+              fontSize: '0.84rem',
               color: 'var(--text-main)',
               outline: 'none'
             }}
@@ -242,7 +242,7 @@ export default function Header({
               right: '-2px',
               backgroundColor: '#EF4444',
               color: '#FFFFFF',
-              fontSize: '0.6rem',
+              fontSize: '0.75rem',
               fontWeight: 700,
               padding: '1px 5px',
               borderRadius: '10px',
@@ -290,7 +290,7 @@ export default function Header({
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.1 }}>
               {adminUsername}
             </span>
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
               Administrator
             </span>
           </div>

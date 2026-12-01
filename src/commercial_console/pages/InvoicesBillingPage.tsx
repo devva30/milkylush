@@ -141,11 +141,11 @@ export default function InvoicesBillingPage({ selectedTab }: InvoicesBillingPage
                 >
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#166534' }}>{o.id}</div>
-                    <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 600 }}>{o.customerName} · {formatDay(o.date)}</div>
+                    <div style={{ fontSize: '0.84rem', color: '#475569', fontWeight: 600 }}>{o.customerName} · {formatDay(o.date)}</div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.9rem' }}>₹{o.totalAmount}</div>
-                    <div style={{ fontSize: '0.72rem', color: '#059669', fontWeight: 600 }}>PAID</div>
+                    <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600 }}>PAID</div>
                   </div>
                 </div>
               ))}
@@ -159,11 +159,11 @@ export default function InvoicesBillingPage({ selectedTab }: InvoicesBillingPage
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #166534', paddingBottom: '0.85rem' }}>
                   <div>
                     <div style={{ fontSize: '1.2rem', fontWeight: 700, color: '#166534' }}>MILKYLUSH DAIRY PRODUCTS</div>
-                    <div onClick={handleSetGstin} title="Click to set this hub's GSTIN" style={{ fontSize: '0.75rem', color: '#64748B', cursor: 'pointer' }}>GSTIN: {gstin || 'not set (click to add)'} • {HUB_NAMES[hubId]}</div>
+                    <div onClick={handleSetGstin} title="Click to set this hub's GSTIN" style={{ fontSize: '0.8rem', color: '#64748B', cursor: 'pointer' }}>GSTIN: {gstin || 'not set (click to add)'} • {HUB_NAMES[hubId]}</div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1E293B' }}>{gstin ? 'TAX INVOICE' : 'INVOICE'}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#64748B' }}>{selectedOrder.id} · {formatDay(selectedOrder.date)}</div>
+                    <div style={{ fontSize: '0.8rem', color: '#64748B' }}>{selectedOrder.id} · {formatDay(selectedOrder.date)}</div>
                   </div>
                 </div>
 

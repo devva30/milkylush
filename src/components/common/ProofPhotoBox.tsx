@@ -43,7 +43,7 @@ export function ProofPhotoBox({ hubId, deliveryId, hasProofPhoto, riderNote, onZ
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, backgroundColor: '#FFFFFF',
             color: Number(gps![1]) <= 25 ? '#15803D' : '#B45309', padding: '0.35rem 0.85rem', borderRadius: 9999,
-            fontSize: '0.78rem', fontWeight: 700, boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
+            fontSize: '0.84rem', fontWeight: 700, boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
           }}>
             <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: Number(gps![1]) <= 25 ? '#16A34A' : '#F59E0B', display: 'inline-block' }} />
             {gpsText}

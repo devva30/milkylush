@@ -215,7 +215,7 @@ function AppContent() {
       />
 
       {/* Main Content Viewport */}
-      <div className="main-content-viewport" style={{ marginLeft: isSidebarCollapsed ? '72px' : '264px', transition: 'margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1)' }}>
+      <div className="main-content-viewport" style={{ marginLeft: isSidebarCollapsed ? '64px' : '228px', transition: 'margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1)' }}>
         <Header
           activeTab={activeTab}
           selectedHubId={selectedHubId}
@@ -254,7 +254,7 @@ function AppContent() {
                 display: 'inline-flex', alignItems: 'center', gap: '4px',
                 padding: '0.3rem 0.7rem', borderRadius: '6px',
                 backgroundColor: '#DC2626', color: '#FFFFFF',
-                border: 'none', fontWeight: 600, fontSize: '0.76rem', cursor: 'pointer'
+                border: 'none', fontWeight: 600, fontSize: '0.82rem', cursor: 'pointer'
               }}
             >
               <RefreshCw size={13} /> Retry Connection

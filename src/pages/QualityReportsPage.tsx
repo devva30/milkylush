@@ -204,7 +204,7 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
                   <span style={{
                     padding: '3px 9px',
                     borderRadius: '9999px',
-                    fontSize: '0.72rem',
+                    fontSize: '0.78rem',
                     fontWeight: 700,
                     backgroundColor: r.active ? '#ECFDF5' : '#F1F5F9',
                     color: r.active ? '#047857' : '#64748B',
@@ -231,22 +231,22 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main, #0F172A)', margin: '0 0 4px 0' }}>
                   {r.title}
                 </h3>
-                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted, #64748B)', marginBottom: '1rem' }}>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748B)', marginBottom: '1rem' }}>
                   Tested on {r.date} · {r.labName}
                 </div>
 
                 {/* Key Metrics */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '1rem' }}>
                   <div style={{ backgroundColor: '#ECFDF5', borderRadius: '8px', padding: '6px', textAlign: 'center' }}>
-                    <div style={{ fontSize: '0.65rem', fontWeight: 600, color: '#047857' }}>FAT</div>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#047857' }}>FAT</div>
                     <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#047857' }}>{r.fat}</div>
                   </div>
                   <div style={{ backgroundColor: '#FEF3C7', borderRadius: '8px', padding: '6px', textAlign: 'center' }}>
-                    <div style={{ fontSize: '0.65rem', fontWeight: 600, color: '#B45309' }}>SNF</div>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#B45309' }}>SNF</div>
                     <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#B45309' }}>{r.snf}</div>
                   </div>
                   <div style={{ backgroundColor: '#DCFCE7', borderRadius: '8px', padding: '6px', textAlign: 'center' }}>
-                    <div style={{ fontSize: '0.65rem', fontWeight: 600, color: '#15803D' }}>PURITY</div>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#15803D' }}>PURITY</div>
                     <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#15803D' }}>{r.purity}</div>
                   </div>
                 </div>
@@ -261,7 +261,7 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    fontSize: '0.76rem',
+                    fontSize: '0.82rem',
                     fontWeight: 600,
                     color: '#047857',
                     textDecoration: 'underline'

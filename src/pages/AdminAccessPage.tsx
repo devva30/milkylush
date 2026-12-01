@@ -196,7 +196,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
         <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.72rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>ADMIN NAME &amp; EMAIL</th>
                 <th style={{ padding: '0.85rem 1rem' }}>SECURITY ROLE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>HUB SCOPE</th>
@@ -209,11 +209,11 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                 <tr key={adm.id} style={{ borderBottom: '1px solid #F3F4F6' }}>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <div style={{ fontWeight: 700, color: '#111827', fontSize: '0.88rem' }}>{adm.name}</div>
-                    <div style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '1px' }}>{adm.email}</div>
+                    <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '1px' }}>{adm.email}</div>
                   </td>
                   
                   <td style={{ padding: '0.85rem 1rem' }}>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '10px' }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '10px' }}>
                       {adm.role}
                     </span>
                   </td>
@@ -224,7 +224,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
 
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <span style={{
-                      fontSize: '0.72rem',
+                      fontSize: '0.78rem',
                       fontWeight: 700,
                       color: adm.status === 'Active' ? '#059669' : '#DC2626',
                       backgroundColor: adm.status === 'Active' ? '#DCFCE7' : '#FEE2E2',
@@ -241,7 +241,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                         onClick={() => handleOpenEditPermissions(adm)}
                         style={{
                           padding: '0.45rem 0.85rem',
-                          fontSize: '0.78rem',
+                          fontSize: '0.84rem',
                           fontWeight: 600,
                           backgroundColor: '#FFFFFF',
                           color: '#111827',
@@ -258,7 +258,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                           onClick={() => handleDeleteAdmin(adm.id, adm.name)}
                           style={{
                             padding: '0.45rem 0.75rem',
-                            fontSize: '0.78rem',
+                            fontSize: '0.84rem',
                             fontWeight: 600,
                             backgroundColor: '#FEE2E2',
                             color: '#DC2626',
@@ -311,7 +311,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
 
             <form onSubmit={handleCreateAdmin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Admin Full Name
                 </label>
                 <input
@@ -324,7 +324,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Admin Email Address
                 </label>
                 <input
@@ -337,7 +337,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Security Role
                 </label>
                 <select
@@ -354,7 +354,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Hub Scope Access
                 </label>
                 <select
@@ -369,7 +369,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Temporary Access Password
                 </label>
                 <input
@@ -432,7 +432,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Admin Name / Email
                 </label>
                 <input
@@ -444,7 +444,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Security Role
                 </label>
                 <select
@@ -460,7 +460,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   Account Status
                 </label>
                 <select
@@ -475,7 +475,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
 
               {/* Checkbox Permission Toggles */}
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
                   Granular Module Permissions
                 </label>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', backgroundColor: '#F9FAFB', padding: '0.85rem', borderRadius: '10px', border: '1px solid #E5E7EB' }}>

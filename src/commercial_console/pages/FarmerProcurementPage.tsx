@@ -212,7 +212,7 @@ export default function FarmerProcurementPage({
         }}
       >
         <div>
-          <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, opacity: 0.9 }}>
+          <div style={{ fontSize: '0.84rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, opacity: 0.9 }}>
             FARMER MILK PROCUREMENT &amp; RATE CHART • {hubTitle.toUpperCase()}
           </div>
           <h1 style={{ fontSize: '1.6rem', fontWeight: 700, margin: '4px 0 4px', fontFamily: "var(--font-body)" }}>
@@ -310,7 +310,7 @@ export default function FarmerProcurementPage({
                   <td style={{ padding: '0.75rem 1rem', color: '#475569' }}>{f.village}</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#166534' }}>{f.dailySupplyLiters} Liters / day</td>
                   <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
-                    <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '4px 10px', borderRadius: '10px', fontSize: '0.75rem', fontWeight: 700 }}>
+                    <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '4px 10px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: 700 }}>
                       ACTIVE
                     </span>
                   </td>
@@ -378,14 +378,14 @@ export default function FarmerProcurementPage({
             {/* Calculated Realtime Payout Box */}
             <div style={{ backgroundColor: '#ECFDF5', padding: '1.25rem', borderRadius: '14px', border: '1px solid #A7F3D0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>QUALITY CALCULATED RATE</div>
+                <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857' }}>QUALITY CALCULATED RATE</div>
                 <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#166534' }}>
                   ₹{currentRate.toFixed(2)} / Liter
                 </div>
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>TOTAL FARMER PAYOUT</div>
+                <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857' }}>TOTAL FARMER PAYOUT</div>
                 <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#166534' }}>
                   ₹{currentTotalPayout.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                 </div>
@@ -530,7 +530,7 @@ export default function FarmerProcurementPage({
                   <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{f.bankAccount ? `A/c ${f.bankAccount}` : '—'}</td>
                   <td style={{ padding: '0.75rem 1rem' }}>
                     <button type="button" disabled={busy} onClick={() => handlePayFarmer(f.id, f.name)}
-                      style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.75rem', border: '1px solid #FDE68A', cursor: 'pointer' }}>
+                      style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem', border: '1px solid #FDE68A', cursor: 'pointer' }}>
                       PENDING · Mark paid
                     </button>
                   </td>
@@ -543,7 +543,7 @@ export default function FarmerProcurementPage({
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#1E293B' }}>{p.farmerName} ({p.farmerId})</td>
                   <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{p.method}</td>
                   <td style={{ padding: '0.75rem 1rem' }}>
-                    <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.75rem' }}>SETTLED</span>
+                    <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem' }}>SETTLED</span>
                   </td>
                   <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#166534' }}>₹{(p.amount / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
                 </tr>

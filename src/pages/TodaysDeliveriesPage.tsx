@@ -1,9 +1,11 @@
 import { useState, useMemo, useEffect } from 'react';
 import { closeDay } from '../data/stats';
-import { Download, Search, ArrowLeft, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Download, Search, ArrowLeft, ExternalLink, ChevronLeft, ChevronRight, Phone, Mail, CalendarDays, StickyNote } from 'lucide-react';
 import type { Order, DeliveryAgent, User, Product } from '../types';
 import type { HubId } from '../data/hubs';
 import { todayKey, formatDay } from '../data/dates';
+import { useDeliveryExtras } from '../data/deliveryExtras';
+import { milkTotals, sizeLabel, daysLeftLabel } from '../utils/deliverySummary';
 import {
   useDeliveries, generateDeliveries, ensureDeliveries, setDeliveryStatus, reassignDelivery, deliveryToOrder as toOrderRow, DB_STATUS,
 } from '../data/deliveries';
@@ -46,6 +48,7 @@ export default function TodaysDeliveriesPage({
   onNavigateTab,
 }: TodaysDeliveriesPageProps) {
   const [filterType, setFilterType] = useState<string>('all');
+  const [driverView, setDriverView] = useState<string>('all');
   const [statusView, setStatusView] = useState<StatusView>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedFulfillmentOrder, setSelectedFulfillmentOrder] = useState<Order | null>(null);
@@ -91,6 +94,29 @@ export default function TodaysDeliveriesPage({
     .slice()
     .sort((a, b) => (a.riderName ?? '~').localeCompare(b.riderName ?? '~') || a.stopSeq - b.stopSeq)
     .map(toOrderRow), [deliveriesQuery.data]);
+
+  const extras = useDeliveryExtras(hubId, deliveriesQuery.data);
+
+  // Milk actually going out: cancelled, skipped and failed drops are left out.
+  const milk = useMemo(() => milkTotals(
+    deliveriesQuery.data
+      .filter((d) => d.status !== 'cancelled' && d.status !== 'skipped' && d.status !== 'failed')
+      .flatMap((d) => d.items ?? [])
+  ), [deliveriesQuery.data]);
+  // 1 litre and half litre are always shown, even at zero.
+  const milkSizes = Array.from(new Set([1000, 500, ...milk.sizes.map((x) => x.ml)]))
+    .sort((a, b) => b - a)
+    .map((ml) => ({ ml, count: milk.sizes.find((x) => x.ml === ml)?.count ?? 0 }));
+
+  const detailsOf = (o: Order) => {
+    const plan = o.subscriptionId ? extras.plans[o.subscriptionId] : undefined;
+    return {
+      phone: String((o as any).customerPhone ?? ''),
+      email: extras.emails[o.userId as string],
+      plan,
+      left: plan ? daysLeftLabel(todayKey(), plan.endDate) : '',
+    };
+  };
 
   // Customer details travel on each delivery, so no customer list is loaded.
   const users = useMemo(() => {
@@ -168,19 +194,23 @@ export default function TodaysDeliveriesPage({
     return activeOrdersList.filter((o) => {
       if (statusView !== 'all' && statusGroup(o.status as string) !== statusView) return false;
       const u = users.find((usr) => usr.id === o.userId);
+      const { phone, email } = detailsOf(o);
       const matchesSearch =
+        phone.includes(searchQuery) ||
+        (email || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
         o.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
         (u?.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
         (o.address || '').toLowerCase().includes(searchQuery.toLowerCase());
       if (!matchesSearch) return false;
 
-      if (filterType === 'subscriptions') return o.isSubscriptionDelivery || o.orderType === 'subscription';
-      if (filterType === 'onetime') return !o.isSubscriptionDelivery && o.orderType !== 'subscription';
-      if (filterType === 'assigned') return !!o.deliveryAgentId;
-      if (filterType === 'unassigned') return !o.deliveryAgentId;
+      const isSubscription = o.isSubscriptionDelivery || o.orderType === 'subscription';
+      if (filterType === 'subscriptions' && !isSubscription) return false;
+      if (filterType === 'onetime' && isSubscription) return false;
+      if (driverView === 'assigned' && !o.deliveryAgentId) return false;
+      if (driverView === 'unassigned' && o.deliveryAgentId) return false;
       return true;
     });
-  }, [activeOrdersList, users, searchQuery, filterType, statusView]);
+  }, [activeOrdersList, users, searchQuery, filterType, driverView, statusView, extras]);
 
   const totalPages = Math.max(1, Math.ceil(filteredOrders.length / (pageSize === 9999 ? filteredOrders.length || 1 : pageSize)));
   
@@ -195,7 +225,7 @@ export default function TodaysDeliveriesPage({
       showToast('No orders to export.', 'info');
       return;
     }
-    const headers = ['Order ID', 'Customer Name', 'Delivery Address', 'Products', 'Order Type', 'Driver Assigned', 'Status', 'Amount'];
+    const headers = ['Order ID', 'Customer Name', 'Phone', 'Email', 'Start Date', 'End Date', 'Days Left', 'Delivery Address', 'Products', 'Order Type', 'Driver Assigned', 'Status', 'Amount'];
     const rows = filteredOrders.map((o) => {
       const u = users.find((usr) => usr.id === o.userId);
       const agent = deliveryAgents.find((a) => a.id === o.deliveryAgentId);
@@ -203,6 +233,11 @@ export default function TodaysDeliveriesPage({
       return [
         `"${o.id}"`,
         u ? `"${u.name}"` : '"Customer"',
+        `"${detailsOf(o).phone}"`,
+        `"${detailsOf(o).email ?? ''}"`,
+        `"${detailsOf(o).plan?.startDate ?? ''}"`,
+        `"${detailsOf(o).plan?.endDate ?? ''}"`,
+        `"${detailsOf(o).left}"`,
         `"${(o.address || u?.savedAddresses?.[0] || 'Hub Area').replace(/"/g, '""')}"`,
         `"${prods.replace(/"/g, '""')}"`,
         o.orderType || 'one-time',
@@ -269,7 +304,7 @@ export default function TodaysDeliveriesPage({
       <DataState loading={deliveriesQuery.loading} error={deliveriesQuery.error} onRetry={deliveriesQuery.retry} loadingLabel="Loading deliveries…">
 
       {/* Top 3 Summary Cards - COMPACT SLEEK SIZE */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
+      <div className="dl-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
         
         {/* Card 1: TODAY'S SCHEDULED DELIVERIES */}
         <div style={{
@@ -282,13 +317,13 @@ export default function TodaysDeliveriesPage({
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             {isToday ? "TODAY'S" : formatDay(date).toUpperCase()} SCHEDULED DELIVERIES
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: 'var(--text-main)', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {totalTodayCount}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Total deliveries scheduled for {dayLabel}
           </div>
         </div>
@@ -304,13 +339,13 @@ export default function TodaysDeliveriesPage({
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             SUBSCRIPTION SCHEDULED
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#0284C7', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {subScheduledCount}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Recurring subscription drops {dayLabel}
           </div>
         </div>
@@ -326,26 +361,52 @@ export default function TodaysDeliveriesPage({
           borderBottom: '1px solid var(--border-color)',
           boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
         }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             ONE-TIME SCHEDULED
           </div>
           <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#D97706', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {oneTimeScheduledCount}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
             Single custom order deliveries today
+          </div>
+        </div>
+
+        {/* Card 4: MILK GOING OUT */}
+        <div data-testid="milk-card" style={{
+          backgroundColor: 'var(--bg-card)',
+          borderRadius: '14px',
+          padding: '0.85rem 1.15rem',
+          borderLeft: '4px solid #7C3AED',
+          borderTop: '1px solid var(--border-color)',
+          borderRight: '1px solid var(--border-color)',
+          borderBottom: '1px solid var(--border-color)',
+          boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
+        }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            TOTAL MILK {isToday ? 'TODAY' : formatDay(date).toUpperCase()}
+          </div>
+          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#7C3AED', margin: '0.15rem 0 0.35rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
+            {Number(milk.litres.toFixed(2))} L
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', borderTop: '1px solid var(--border-color)', paddingTop: '0.35rem' }}>
+            {milkSizes.map((x) => (
+              <div key={x.ml} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', color: 'var(--text-main)' }}>
+                <span>{sizeLabel(x.ml)} bottles</span>
+                <strong>{x.count}</strong>
+              </div>
+            ))}
           </div>
         </div>
 
       </div>
 
       {/* Main Delivery Pipeline Card */}
-      <div className="card-panel" style={{ padding: 0, overflow: 'hidden' }}>
+      <div style={{ padding: 0 }}>
         
         {/* Header & Filter Bar */}
         <div style={{
-          padding: '1rem 1.25rem',
-          borderBottom: '1px solid var(--border-color)',
+          padding: '0.25rem 0 0.85rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -353,7 +414,8 @@ export default function TodaysDeliveriesPage({
           gap: '0.85rem'
         }}>
           <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            📱 Today's Delivery Pipeline
+            Delivery list
+            <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-muted)' }}>{filteredOrders.length} shown</span>
           </h3>
 
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -362,70 +424,65 @@ export default function TodaysDeliveriesPage({
               <Search size={14} style={{ position: 'absolute', left: '10px', color: 'var(--text-muted)' }} />
               <input
                 type="text"
-                placeholder="Search delivery address or customer..."
+                placeholder="Search name, phone, email or address"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
-                  padding: '0.38rem 0.75rem 0.38rem 28px',
+                  padding: '0.45rem 0.75rem 0.45rem 30px',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
                   backgroundColor: 'var(--bg-main)',
-                  fontSize: '0.78rem',
+                  fontSize: '0.84rem',
                   color: 'var(--text-main)',
                   outline: 'none',
-                  width: '200px',
+                  width: '250px',
+                  maxWidth: '100%',
                 }}
               />
             </div>
 
           {([
-            { id: 'all', label: `All Deliveries (${statusCounts.all})` },
-            { id: 'pending', label: `Pending (${statusCounts.pending})` },
-            { id: 'delivered', label: `Delivered (${statusCounts.delivered})` },
-            { id: 'cancelled', label: `Cancelled (${statusCounts.cancelled})` },
-          ] as { id: StatusView; label: string }[]).map((s) => (
-            <button
-              key={s.id}
-              onClick={() => { setStatusView(s.id); setCurrentPage(1); }}
+            {
+              id: 'status-filter', label: 'Status', value: statusView as string,
+              onChange: (v: string) => setStatusView(v as StatusView),
+              options: [
+                ['all', `All deliveries (${statusCounts.all})`],
+                ['pending', `Pending (${statusCounts.pending})`],
+                ['delivered', `Delivered (${statusCounts.delivered})`],
+                ['cancelled', `Cancelled (${statusCounts.cancelled})`],
+              ],
+            },
+            {
+              id: 'type-filter', label: 'Order type', value: filterType, onChange: (v: string) => setFilterType(v),
+              options: [['all', 'All types'], ['subscriptions', 'Subscriptions'], ['onetime', 'One-time']],
+            },
+            {
+              id: 'driver-filter', label: 'Driver', value: driverView, onChange: (v: string) => setDriverView(v),
+              options: [['all', 'All drivers'], ['assigned', 'Assigned'], ['unassigned', 'Not assigned']],
+            },
+          ]).map((f) => (
+            <select
+              key={f.id}
+              data-testid={f.id}
+              aria-label={f.label}
+              value={f.value}
+              onChange={(e) => { f.onChange(e.target.value); setCurrentPage(1); }}
               style={{
-                padding: '0.38rem 0.75rem',
+                padding: '0.42rem 0.6rem',
                 borderRadius: '8px',
-                border: statusView === s.id ? 'none' : '1px solid var(--border-color)',
-                backgroundColor: statusView === s.id ? '#047857' : 'var(--bg-main)',
-                color: statusView === s.id ? '#FFFFFF' : 'var(--text-main)',
+                border: f.value === 'all' ? '1px solid var(--border-color)' : '1px solid #047857',
+                backgroundColor: f.value === 'all' ? 'var(--bg-main)' : 'var(--nav-active-bg)',
+                color: 'var(--text-main)',
                 fontWeight: 600,
-                fontSize: '0.76rem',
+                fontSize: '0.84rem',
                 cursor: 'pointer',
               }}
             >
-              {s.label}
-            </button>
+              {f.options.map(([value, text]) => (
+                <option key={value} value={value}>{text}</option>
+              ))}
+            </select>
           ))}
-            <span style={{ width: 1, alignSelf: 'stretch', backgroundColor: 'var(--border-color)', margin: '0 0.25rem' }} />
-            {[
-              { id: 'all', label: 'All Types' },
-              { id: 'subscriptions', label: 'Subscriptions' },
-              { id: 'onetime', label: 'One-time' },
-              { id: 'assigned', label: 'Assigned' },
-              { id: 'unassigned', label: 'Not Assigned' },
-            ].map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setFilterType(f.id)}
-                style={{
-                  padding: '0.38rem 0.75rem',
-                  borderRadius: '8px',
-                  border: '1px solid var(--border-color)',
-                  backgroundColor: filterType === f.id ? '#047857' : 'var(--bg-main)',
-                  color: filterType === f.id ? '#FFFFFF' : 'var(--text-main)',
-                  fontWeight: 600,
-                  fontSize: '0.76rem',
-                  cursor: 'pointer',
-                }}
-              >
-                {f.label}
-              </button>
-            ))}
 
             {onOpenAddOrderModal && (
               <button
@@ -437,7 +494,7 @@ export default function TodaysDeliveriesPage({
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,
-                  fontSize: '0.76rem',
+                  fontSize: '0.82rem',
                   cursor: 'pointer',
                 }}
               >
@@ -457,7 +514,7 @@ export default function TodaysDeliveriesPage({
                 backgroundColor: 'var(--bg-main)',
                 color: 'var(--text-main)',
                 fontWeight: 600,
-                fontSize: '0.76rem',
+                fontSize: '0.82rem',
                 cursor: 'pointer',
               }}
             >
@@ -467,18 +524,16 @@ export default function TodaysDeliveriesPage({
         </div>
 
         {/* Table matching Screenshot 1 */}
-        <div className="table-container" style={{ border: 'none', borderRadius: 0, overflowX: 'auto' }}>
-          <table className="admin-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <div className="table-container dl-table-wrap" style={{ border: 'none', borderRadius: 0, overflowX: 'auto', backgroundColor: 'transparent' }}>
+          <table className="admin-table deliveries-table flat-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)' }}>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>ORDER ID</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>CUSTOMER NAME</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>DELIVERY ADDRESS</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>PRODUCTS</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>ORDER TYPE</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>DRIVER ASSIGNED</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>STATUS</th>
-                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>ACTIONS</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>CUSTOMER</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>ADDRESS</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>PRODUCTS</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>TYPE / NO.</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>DRIVER</th>
+                <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>STATUS</th>
               </tr>
             </thead>
             <tbody>
@@ -525,52 +580,66 @@ export default function TodaysDeliveriesPage({
                     style={{ borderBottom: '1px solid var(--border-color)', cursor: 'pointer' }}
                   >
                     {/* ORDER ID */}
-                    <td style={{ fontWeight: 700, fontSize: '0.8rem', color: 'var(--text-main)', verticalAlign: 'middle', padding: '0.85rem 0.85rem' }}>
-                      {o.id}
-                    </td>
-
                     {/* Customer Name */}
-                    <td style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-main)', verticalAlign: 'middle', padding: '0.85rem 0.85rem' }}>
+                    <td style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-main)', verticalAlign: 'top', padding: '0.85rem 0.85rem', minWidth: '190px' }}>
                       {customerName}
+                      {(() => {
+                        const { phone, email, plan, left } = detailsOf(o);
+                        const line = { fontSize: '0.76rem', fontWeight: 400, color: 'var(--text-muted)', marginTop: '3px', whiteSpace: 'nowrap' as const, display: 'flex', alignItems: 'center', gap: '6px' };
+                        const link = { color: 'var(--text-main)', textDecoration: 'none' };
+                        const endingSoon = /^(Ended|Ends today|[1-3] days? left)$/.test(left);
+                        const waiting = extras.loading ? '…' : '—';
+                        return (
+                          <>
+                            <div style={line}><Phone size={12} style={{ flexShrink: 0 }} />{phone ? <a href={`tel:${phone}`} onClick={(e) => e.stopPropagation()} style={link}>{phone}</a> : 'No phone'}</div>
+                            <div style={line}><Mail size={12} style={{ flexShrink: 0 }} />{email ? <a href={`mailto:${email}`} onClick={(e) => e.stopPropagation()} style={link}>{email}</a> : email === '' ? 'No email' : waiting}</div>
+                            {isSub && (
+                              <div style={{ ...line, marginTop: '6px' }}>
+                                <CalendarDays size={12} style={{ flexShrink: 0 }} />
+                                <span>Started {plan ? formatDay(plan.startDate) : waiting}</span>
+                                {plan && (
+                                  <span style={{ padding: '1px 8px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 600, backgroundColor: endingSoon ? '#FEF3C7' : '#ECFDF5', color: endingSoon ? '#92400E' : '#065F46' }}>
+                                    {left}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </>
+                        );
+                      })()}
                     </td>
 
                     {/* Delivery Address */}
-                    <td style={{ fontSize: '0.78rem', color: 'var(--text-main)', maxWidth: '320px', verticalAlign: 'middle', padding: '0.85rem 0.85rem', lineHeight: 1.4 }}>
+                    <td style={{ fontSize: '0.78rem', color: 'var(--text-main)', minWidth: '190px', maxWidth: '240px', verticalAlign: 'top', padding: '0.85rem 0.85rem', lineHeight: 1.5 }}>
                       {cleanAddress}
-                      {!hasGpsInText && (
-                        <div style={{ fontSize: '0.71rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                          Hub: {hubCodeName}
-                        </div>
-                      )}
                       {o.deliveryInstructions && (
-                        <div style={{ marginTop: '4px', fontSize: '0.71rem', fontWeight: 600, color: '#B45309', backgroundColor: '#FEF3C7', border: '1px solid #FDE68A', borderRadius: '6px', padding: '2px 6px', display: 'inline-block' }}>
-                          📝 Note: {o.deliveryInstructions}
+                        <div style={{ marginTop: '6px', fontSize: '0.76rem', fontWeight: 500, color: '#92400E', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '8px', padding: '4px 8px', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+                          <StickyNote size={12} style={{ flexShrink: 0, marginTop: '3px' }} />
+                          <span>{o.deliveryInstructions}</span>
                         </div>
                       )}
                     </td>
 
                     {/* Products Bulleted List */}
-                    <td style={{ verticalAlign: 'middle', padding: '0.85rem 0.85rem', fontSize: '0.8rem' }}>
+                    <td style={{ verticalAlign: 'top', padding: '0.85rem 0.85rem', fontSize: '0.8rem', minWidth: '140px' }}>
                       {o.items && o.items.length > 0 ? (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                          {o.items.map((it, idx) => {
-                            const unitVal = it.product?.unit || '500ml';
-                            return (
-                              <div key={idx} style={{ color: 'var(--text-main)', fontWeight: 600 }}>
-                                • {it.product?.name || 'Milk Product'} - <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{unitVal}</span> (x{it.quantity})
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                          {o.items.map((it, idx) => (
+                            <div key={idx}>
+                              <div style={{ color: 'var(--text-main)', fontWeight: 600 }}>{it.product?.name || 'Product'}</div>
+                              <div style={{ color: 'var(--text-muted)', fontSize: '0.76rem', marginTop: '2px' }}>
+                                {it.product?.unit ? `${it.product.unit} · ` : ''}<span style={{ whiteSpace: 'nowrap' }}>{`Qty ${it.quantity}`}</span>
                               </div>
-                            );
-                          })}
+                            </div>
+                          ))}
                         </div>
                       ) : (
-                        <div style={{ color: 'var(--text-main)', fontWeight: 600 }}>
-                          • Premium A2 Desi Cow Milk - 500ml (x2)<br />• Fresh Artisanal Paneer - 200g (x1)
-                        </div>
+                        <span style={{ color: 'var(--text-muted)' }}>—</span>
                       )}
                     </td>
 
                     {/* Order Type Badge */}
-                    <td style={{ verticalAlign: 'middle', padding: '0.85rem 0.85rem' }}>
+                    <td style={{ verticalAlign: 'top', padding: '0.85rem 0.85rem' }}>
                       <span
                         style={{
                           backgroundColor: isSub ? '#ECFDF5' : '#FEF3C7',
@@ -578,7 +647,7 @@ export default function TodaysDeliveriesPage({
                           border: isSub ? '1px solid #A7F3D0' : '1px solid #FDE68A',
                           padding: '3px 9px',
                           borderRadius: '8px',
-                          fontSize: '0.72rem',
+                          fontSize: '0.78rem',
                           fontWeight: 700,
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -586,10 +655,13 @@ export default function TodaysDeliveriesPage({
                       >
                         {isSub ? 'Subscription' : 'One-Time'}
                       </span>
+                      <div className="dl-order-no" title={o.id} style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '3px', whiteSpace: 'nowrap' }}>
+                        {o.id.replace(/^\d{4}-\d{2}-\d{2}_/, '')}
+                      </div>
                     </td>
 
                     {/* Driver Assigned Dropdown */}
-                    <td style={{ verticalAlign: 'middle', padding: '0.85rem 0.85rem' }} onClick={(e) => e.stopPropagation()}>
+                    <td style={{ verticalAlign: 'top', padding: '0.85rem 0.85rem' }} onClick={(e) => e.stopPropagation()}>
                       <select
                         value={o.deliveryAgentId || ''}
                         onChange={(e) => {
@@ -601,10 +673,11 @@ export default function TodaysDeliveriesPage({
                           border: '1px solid var(--border-color)',
                           backgroundColor: 'var(--bg-main)',
                           color: 'var(--text-main)',
-                          fontSize: '0.76rem',
+                          fontSize: '0.82rem',
                           fontWeight: 600,
                           outline: 'none',
                           cursor: 'pointer',
+                          maxWidth: '200px',
                         }}
                       >
                         <option value="">-- Assign Driver --</option>
@@ -617,27 +690,25 @@ export default function TodaysDeliveriesPage({
                     </td>
 
                     {/* STATUS IS READ-ONLY IN MAIN TABLE (Pill Badge matching Screenshot 1) */}
-                    <td style={{ verticalAlign: 'middle', padding: '0.85rem 0.85rem' }}>
+                    <td style={{ verticalAlign: 'top', padding: '0.85rem 0.85rem' }}>
                       <span
                         style={{
-                          backgroundColor: o.status === 'delivered' ? '#ECFDF5' : o.status === 'outForDelivery' ? '#FEF3C7' : '#EFF6FF',
-                          color: o.status === 'delivered' ? '#047857' : o.status === 'outForDelivery' ? '#D97706' : '#2563EB',
-                          border: o.status === 'delivered' ? '1px solid #A7F3D0' : o.status === 'outForDelivery' ? '1px solid #FDE68A' : '1px solid #BFDBFE',
+                          backgroundColor: o.status === 'delivered' ? '#ECFDF5' : o.status === 'outForDelivery' ? '#FFFBEB' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '#FEF2F2' : '#EFF6FF',
+                          color: o.status === 'delivered' ? '#065F46' : o.status === 'outForDelivery' ? '#92400E' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '#991B1B' : '#1E40AF',
+                          border: o.status === 'delivered' ? '1px solid #A7F3D0' : o.status === 'outForDelivery' ? '1px solid #FDE68A' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '1px solid #FECACA' : '1px solid #BFDBFE',
+                          whiteSpace: 'nowrap',
                           padding: '4px 10px',
                           borderRadius: '12px',
-                          fontSize: '0.74rem',
+                          fontSize: '0.8rem',
                           fontWeight: 700,
                           display: 'inline-block',
                           textTransform: 'capitalize',
                         }}
                       >
-                        {o.status === 'outForDelivery' ? 'Out For Delivery' : o.status}
+                        {({ pending: 'Pending', outForDelivery: 'Out for delivery', delivered: 'Delivered', cancelled: 'Cancelled', skipped: 'Skipped', failed: 'Failed' } as Record<string, string>)[o.status as string] ?? o.status}
                       </span>
-                    </td>
-
-                    {/* View Details Action Button */}
-                    <td style={{ verticalAlign: 'middle', padding: '0.85rem 0.85rem' }} onClick={(e) => e.stopPropagation()}>
-                      <button
+                      <div style={{ marginTop: '8px' }} onClick={(e) => e.stopPropagation()}>
+                        <button
                         onClick={() => setSelectedFulfillmentOrder(o)}
                         style={{
                           padding: '0.35rem 0.65rem',
@@ -645,22 +716,25 @@ export default function TodaysDeliveriesPage({
                           border: '1px solid var(--border-color)',
                           backgroundColor: 'var(--bg-main)',
                           color: 'var(--text-main)',
-                          fontSize: '0.74rem',
+                          fontSize: '0.8rem',
                           fontWeight: 600,
                           cursor: 'pointer',
                           whiteSpace: 'nowrap'
                         }}
                       >
-                        View Details
+                        View
                       </button>
+                      </div>
                     </td>
+
+
 
                   </tr>
                 );
               })}
               {isLoading ? (
                 <tr>
-                  <td colSpan={8} style={{ textAlign: 'center', padding: '3.5rem 1.5rem' }}>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '3.5rem 1.5rem' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
                       <div style={{
                         width: '38px',
@@ -679,7 +753,7 @@ export default function TodaysDeliveriesPage({
                 </tr>
               ) : paginatedOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={8} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)' }}>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)' }}>
                     No delivery records for {dayLabel} matching the filters. If none were generated yet, press "Generate deliveries" above.
                   </td>
                 </tr>
@@ -690,7 +764,7 @@ export default function TodaysDeliveriesPage({
 
         {/* Pagination & Display Range Footer Bar */}
         <div style={{
-          padding: '0.85rem 1.25rem',
+          padding: '0.85rem 0',
           borderTop: '1px solid var(--border-color)',
           display: 'flex',
           justifyContent: 'space-between',
@@ -700,11 +774,11 @@ export default function TodaysDeliveriesPage({
         }}>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
               Showing {filteredOrders.length > 0 ? (currentPage - 1) * (pageSize === 9999 ? filteredOrders.length : pageSize) + 1 : 0} to {Math.min(currentPage * (pageSize === 9999 ? filteredOrders.length : pageSize), filteredOrders.length)} of {filteredOrders.length} entries
             </span>
             
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
               <span>Show</span>
               <select
                 value={pageSize}
@@ -718,7 +792,7 @@ export default function TodaysDeliveriesPage({
                   border: '1px solid var(--border-color)',
                   backgroundColor: 'var(--bg-main)',
                   color: 'var(--text-main)',
-                  fontSize: '0.76rem',
+                  fontSize: '0.82rem',
                   fontWeight: 600,
                   outline: 'none'
                 }}
@@ -749,7 +823,7 @@ export default function TodaysDeliveriesPage({
             >
               <ChevronLeft size={16} />
             </button>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main)' }}>
               Page {currentPage} of {totalPages}
             </span>
             <button

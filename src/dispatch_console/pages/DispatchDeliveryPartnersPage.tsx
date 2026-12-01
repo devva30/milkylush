@@ -84,7 +84,7 @@ export default function DispatchDeliveryPartnersPage({
         <div className="table-container" style={{ border: 'none' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.72rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
                 <th style={{ padding: '0.85rem 1.25rem' }}>PARTNER NAME</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>MOBILE PHONE</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>EMAIL ADDRESS</th>
@@ -123,7 +123,7 @@ export default function DispatchDeliveryPartnersPage({
 
                     <td style={{ padding: '0.85rem 1.25rem' }}>
                       <span style={{
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         fontWeight: 700,
                         padding: '3px 10px',
                         borderRadius: '12px',
@@ -146,7 +146,7 @@ export default function DispatchDeliveryPartnersPage({
                           backgroundColor: '#044E35',
                           color: '#FFFFFF',
                           fontWeight: 600,
-                          fontSize: '0.75rem',
+                          fontSize: '0.8rem',
                           border: 'none',
                           cursor: 'pointer'
                         }}

@@ -147,7 +147,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
                 >
                   <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#1E293B', marginBottom: '4px' }}>{prod.name}</div>
                   <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#166534' }}>₹{prod.price}</div>
-                  <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '2px' }}>{prod.unit || '—'}</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px' }}>{prod.unit || '—'}</div>
                 </div>
               ))}
             </div>
@@ -171,7 +171,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
                     <div key={item.product.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.6rem', borderRadius: '10px', backgroundColor: '#F8FAFC' }}>
                       <div>
                         <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#1E293B' }}>{item.product.name}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#64748B' }}>₹{item.product.price} x {item.qty}</div>
+                        <div style={{ fontSize: '0.8rem', color: '#64748B' }}>₹{item.product.price} x {item.qty}</div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <span style={{ fontWeight: 700, color: '#166534', fontSize: '0.9rem' }}>₹{(item.product.price * item.qty).toFixed(2)}</span>
@@ -185,7 +185,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
 
                 <div style={{ borderTop: '2px solid #E2E8F0', paddingTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div>
-                    <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Customer Phone (Optional)</label>
+                    <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Customer Phone (Optional)</label>
                     <input
                       type="text"
                       placeholder="Enter customer 10-digit phone..."
@@ -296,7 +296,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#166534' }}>{r.bottles}</td>
                   <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{r.crates}</td>
                   <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
-                    <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '4px 8px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700 }}>
+                    <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '4px 8px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700 }}>
                       {r.status}
                     </span>
                   </td>

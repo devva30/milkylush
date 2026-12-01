@@ -220,7 +220,7 @@ export default function DispatchPartnerDetailPage({
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
                   {partnerName}
                 </h3>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#044E35', padding: '2px 8px', borderRadius: '6px', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#044E35', padding: '2px 8px', borderRadius: '6px', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0' }}>
                   {riderId}
                 </span>
               </div>
@@ -233,7 +233,7 @@ export default function DispatchPartnerDetailPage({
           {/* Account Status Switch & Duty Status Badge */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
             <div>
-              <div style={{ fontSize: '0.65rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>ACCOUNT STATUS</div>
+              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>ACCOUNT STATUS</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: 600, color: isActive ? '#059669' : '#EF4444' }}>
                   {isActive ? 'Active' : 'Suspended'}
@@ -248,9 +248,9 @@ export default function DispatchPartnerDetailPage({
             </div>
 
             <div>
-              <div style={{ fontSize: '0.65rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>DUTY STATUS</div>
+              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>DUTY STATUS</div>
               <span style={{
-                fontSize: '0.75rem',
+                fontSize: '0.8rem',
                 fontWeight: 700,
                 padding: '3px 10px',
                 borderRadius: '12px',
@@ -293,22 +293,22 @@ export default function DispatchPartnerDetailPage({
       {/* 4 Performance Stat Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0', borderLeft: '4px solid #044E35' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>ASSIGNED JOBS</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>ASSIGNED JOBS</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#1E293B', marginTop: '4px' }}>{assignedJobsCount}</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0', borderLeft: '4px solid #059669' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>COMPLETED DROPS</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>COMPLETED DROPS</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#059669', marginTop: '4px' }}>{completedDropsCount}</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0', borderLeft: '4px solid #EF4444' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>CANCELLED DROPS</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>CANCELLED DROPS</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#EF4444', marginTop: '4px' }}>{cancelledDropsCount}</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0', borderLeft: '4px solid #8B5CF6' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>SUCCESS RATE</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>SUCCESS RATE</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#8B5CF6', marginTop: '4px' }}>{successRate}%</div>
         </div>
       </div>
@@ -320,7 +320,7 @@ export default function DispatchPartnerDetailPage({
             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
               Assigned Deliveries & Shift History
             </h3>
-            <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px' }}>
+            <div style={{ fontSize: '0.84rem', color: '#64748B', marginTop: '2px' }}>
               Live dispatch jobs & historical doorstep dropoff records for {partnerName}
             </div>
           </div>
@@ -336,7 +336,7 @@ export default function DispatchPartnerDetailPage({
                   border: '1px solid #E2E8F0',
                   backgroundColor: dateFilter === d ? '#044E35' : '#FFFFFF',
                   color: dateFilter === d ? '#FFFFFF' : '#475569',
-                  fontSize: '0.78rem',
+                  fontSize: '0.84rem',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
@@ -374,7 +374,7 @@ export default function DispatchPartnerDetailPage({
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>
                         <div style={{ fontWeight: 600, color: '#1E293B' }}>{o.customerName || 'Customer'}</div>
-                        <div style={{ fontSize: '0.74rem', color: '#64748B', marginTop: '2px', maxWidth: '280px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px', maxWidth: '280px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           📍 {o.deliveryAddress || o.address || 'Hosur Central'}
                         </div>
                       </td>
@@ -382,7 +382,7 @@ export default function DispatchPartnerDetailPage({
                         <span style={{
                           padding: '3px 8px',
                           borderRadius: '6px',
-                          fontSize: '0.72rem',
+                          fontSize: '0.78rem',
                           fontWeight: 600,
                           backgroundColor: o.isSubscriptionDelivery || o.orderType === 'subscription' ? '#FEF3C7' : '#EFF6FF',
                           color: o.isSubscriptionDelivery || o.orderType === 'subscription' ? '#B45309' : '#1D4ED8',
@@ -398,7 +398,7 @@ export default function DispatchPartnerDetailPage({
                         <span style={{
                           padding: '4px 10px',
                           borderRadius: '12px',
-                          fontSize: '0.75rem',
+                          fontSize: '0.8rem',
                           fontWeight: 700,
                           backgroundColor: isDel ? '#DCFCE7' : isCanc ? '#FEE2E2' : o.status === 'outForDelivery' ? '#DBEAFE' : '#FEF3C7',
                           color: isDel ? '#047857' : isCanc ? '#DC2626' : o.status === 'outForDelivery' ? '#1E40AF' : '#B45309',
@@ -409,15 +409,15 @@ export default function DispatchPartnerDetailPage({
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>
                         {isDel ? (
-                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 8px', borderRadius: '8px', color: '#047857', fontSize: '0.74rem', fontWeight: 600 }}>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 8px', borderRadius: '8px', color: '#047857', fontSize: '0.8rem', fontWeight: 600 }}>
                             <Camera size={13} /> Photo Verified ✓
                           </div>
                         ) : isCanc ? (
-                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', padding: '3px 8px', borderRadius: '8px', color: '#991B1B', fontSize: '0.74rem', fontWeight: 600 }}>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', padding: '3px 8px', borderRadius: '8px', color: '#991B1B', fontSize: '0.8rem', fontWeight: 600 }}>
                             <AlertTriangle size={13} /> {reasonNote || 'Gate Locked'}
                           </div>
                         ) : (
-                          <span style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Pending Dropoff</span>
+                          <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Pending Dropoff</span>
                         )}
                       </td>
                       <td style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>
@@ -430,7 +430,7 @@ export default function DispatchPartnerDetailPage({
                             color: '#FFFFFF',
                             border: 'none',
                             fontWeight: 600,
-                            fontSize: '0.76rem',
+                            fontSize: '0.82rem',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',

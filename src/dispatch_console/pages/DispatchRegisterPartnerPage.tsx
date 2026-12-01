@@ -371,7 +371,7 @@ export default function DispatchRegisterPartnerPage({
 
             {/* Credentials Card Preview */}
             <div style={{ backgroundColor: '#F8FAFC', border: '1px dashed #047857', borderRadius: '12px', padding: '1.15rem', margin: '1rem 0' }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 🆔 RIDER LOG-IN CREDENTIALS
               </div>
               <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1E293B', marginTop: '8px' }}>

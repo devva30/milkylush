@@ -276,7 +276,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
         <div className="table-container" style={{ border: 'none', borderRadius: '0' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.72rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER NAME</th>
                 <th style={{ padding: '0.85rem 1rem' }}>MOBILE NUMBER</th>
                 <th style={{ padding: '0.85rem 1rem' }}>EMAIL ADDRESS</th>
@@ -292,7 +292,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
                   <tr key={u.id} style={{ borderBottom: '1px solid #F3F4F6' }}>
                     <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#111827', fontSize: '0.88rem' }}>
                       {u.name}
-                      {u.customerId && <div style={{ fontSize: '0.72rem', color: '#6B7280', fontWeight: 600 }}>{u.customerId}</div>}
+                      {u.customerId && <div style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 600 }}>{u.customerId}</div>}
                     </td>
 
                     <td style={{ padding: '0.85rem 1rem', fontSize: '0.85rem', color: '#374151' }}>
@@ -303,13 +303,13 @@ export default function UserControlPage(_props: UserControlPageProps) {
                       {u.email || '—'}
                     </td>
 
-                    <td style={{ padding: '0.85rem 1rem', maxWidth: '340px', fontSize: '0.78rem', color: '#4B5563', lineHeight: '1.35' }}>
+                    <td style={{ padding: '0.85rem 1rem', maxWidth: '340px', fontSize: '0.84rem', color: '#4B5563', lineHeight: '1.35' }}>
                       {u.defaultAddressText || '—'}
                     </td>
 
                     <td style={{ padding: '0.85rem 1rem' }}>
                       <span style={{
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         fontWeight: 600,
                         color: isSubUser ? '#059669' : '#B45309',
                         backgroundColor: isSubUser ? '#DCFCE7' : '#FEF3C7',
@@ -326,7 +326,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
                           disabled={busyId === u.id} onClick={() => handleEdit(u)} title="Edit name / email"
                           style={{
                             padding: '0.35rem 0.55rem',
-                            fontSize: '0.78rem',
+                            fontSize: '0.84rem',
                             borderRadius: '6px',
                             backgroundColor: '#FFFFFF',
                             color: '#374151',
@@ -341,7 +341,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
                           disabled={busyId === u.id} onClick={() => handleBlock(u)} title={u.blocked ? 'Unblock customer' : 'Block customer'}
                           style={{
                             padding: '0.35rem 0.55rem',
-                            fontSize: '0.78rem',
+                            fontSize: '0.84rem',
                             borderRadius: '6px',
                             backgroundColor: '#FEE2E2',
                             color: '#DC2626',
@@ -380,9 +380,9 @@ export default function UserControlPage(_props: UserControlPageProps) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <button style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', color: '#374151', cursor: 'pointer', fontSize: '0.78rem' }}>Prev</button>
+            <button style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', color: '#374151', cursor: 'pointer', fontSize: '0.84rem' }}>Prev</button>
             <span style={{ fontWeight: 600, color: '#111827' }}>Page 1 of 1</span>
-            <button style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', color: '#374151', cursor: 'pointer', fontSize: '0.78rem' }}>Next</button>
+            <button style={{ padding: '4px 10px', borderRadius: '6px', border: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', color: '#374151', cursor: 'pointer', fontSize: '0.84rem' }}>Next</button>
           </div>
         </div>
       </div>
@@ -419,15 +419,15 @@ export default function UserControlPage(_props: UserControlPageProps) {
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', textAlign: 'left' }}>
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6B7280' }}>FULL NAME</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>FULL NAME</label>
                 <input type="text" placeholder="e.g. Ramesh Kumar" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6B7280' }}>MOBILE NUMBER</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>MOBILE NUMBER</label>
                 <input type="text" placeholder="+91 98765 43210" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6B7280' }}>DELIVERY ADDRESS &amp; FLAT</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>DELIVERY ADDRESS &amp; FLAT</label>
                 <input type="text" placeholder="Flat 204, Green Heights, Hosur" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div style={{ display: 'flex', gap: '0.85rem', marginTop: '1rem' }}>

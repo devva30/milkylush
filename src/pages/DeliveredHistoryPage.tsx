@@ -22,14 +22,14 @@ function ProofPhotoTableCell({ order, onSelect }: { order: Order; onSelect: (o: 
     return (
       <div onClick={() => onSelect(order)} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
         <img src={url} alt="Proof" style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #047857' }} />
-        <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#047857' }}>View Photo ✓</span>
+        <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>View Photo ✓</span>
       </div>
     );
   }
 
   if (isCancelled) {
     return (
-      <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#DC2626' }}>
+      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#DC2626' }}>
         {cancelReason ? `✕ ${cancelReason}` : '✕ Cancelled'}
       </span>
     );
@@ -38,7 +38,7 @@ function ProofPhotoTableCell({ order, onSelect }: { order: Order; onSelect: (o: 
   return (
     <div onClick={() => onSelect(order)} style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
       <Camera size={15} style={{ color: '#047857' }} />
-      <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#047857' }}>View Details</span>
+      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#047857' }}>View Details</span>
     </div>
   );
 }
@@ -339,7 +339,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                     onZoom={setZoomPhoto}
                   />
                   
-                  <div style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '0.65rem' }}>
+                  <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '0.65rem' }}>
                     Captured {formatDateWithTime(o.orderDate)} by {agent?.name || 'rider'}
                   </div>
                 </div>
@@ -406,7 +406,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                         <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#111827' }}>
                           {item.product?.name || 'Item'}
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '2px' }}>
                           {item.quantity} x {item.product?.unit || ''}
                         </div>
                       </div>
@@ -470,7 +470,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                       backgroundColor: '#ECFDF5',
                       color: '#047857',
                       border: '1px solid #A7F3D0',
-                      fontSize: '0.74rem',
+                      fontSize: '0.8rem',
                       fontWeight: 600,
                       cursor: 'pointer'
                     }}
@@ -512,7 +512,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
 
                 return (
                   <div style={{ borderTop: '1px solid var(--border-color, #E2E8F0)', paddingTop: '0.9rem', marginTop: '0.9rem' }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#047857', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
                       DELIVERY ADDRESS DETAILS
                     </div>
                     
@@ -520,43 +520,43 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.75rem', fontSize: '0.82rem', marginBottom: '0.85rem' }}>
                       {formattedAddrObj.doorNo && (
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Door no.</span>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Door no.</span>
                           <span style={{ fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>{formattedAddrObj.doorNo}</span>
                         </div>
                       )}
                       {formattedAddrObj.street && (
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Street / road</span>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Street / road</span>
                           <span style={{ fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>{formattedAddrObj.street}</span>
                         </div>
                       )}
                       {formattedAddrObj.building && (
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Building</span>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Building</span>
                           <span style={{ fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>{formattedAddrObj.building}</span>
                         </div>
                       )}
                       {formattedAddrObj.floor && (
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Floor</span>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Floor</span>
                           <span style={{ fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>{formattedAddrObj.floor}</span>
                         </div>
                       )}
                       {formattedAddrObj.area && (
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Area / locality</span>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Area / locality</span>
                           <span style={{ fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>{formattedAddrObj.area}</span>
                         </div>
                       )}
                       {formattedAddrObj.landmark && (
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Landmark</span>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>Landmark</span>
                           <span style={{ fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>{formattedAddrObj.landmark}</span>
                         </div>
                       )}
                       {(formattedAddrObj.city || formattedAddrObj.pincode) && (
                         <div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>City / PIN</span>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', display: 'block', fontWeight: 600 }}>City / PIN</span>
                           <span style={{ fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>
                             {[formattedAddrObj.city, formattedAddrObj.pincode].filter(Boolean).join(' · ')}
                           </span>
@@ -626,7 +626,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-main, #0F172A)' }}>
                     {agent?.name || 'Rider'}
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', marginTop: '1px' }}>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--text-muted, #64748B)', marginTop: '1px' }}>
                     Rider ID: {(agent as any)?.staffCode || '—'} · {(o as any).hubId === 'bengaluru' ? 'Bengaluru Hub' : 'Hosur Hub'}
                   </div>
                 </div>
@@ -722,7 +722,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                         backgroundColor: log.bg,
                         color: log.color,
                         fontWeight: 600,
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         border: `1px solid ${log.border}`,
                         marginTop: '1px',
                         whiteSpace: 'nowrap'
@@ -733,7 +733,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                         <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-main, #0F172A)' }}>
                           {log.title}
                         </div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted, #64748B)', marginTop: '1px' }}>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #64748B)', marginTop: '1px' }}>
                           {log.subtitle}
                         </div>
                       </div>
@@ -863,7 +863,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
           
           {/* Status Filter */}
           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-muted, #64748B)' }}>Status:</span>
+            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted, #64748B)' }}>Status:</span>
             {[
               { id: 'all', label: 'All Statuses' },
               { id: 'delivered', label: 'Delivered' },
@@ -879,7 +879,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   backgroundColor: statusFilter === st.id ? (st.id === 'cancelled' ? '#DC2626' : '#047857') : 'var(--bg-card, #FFFFFF)',
                   color: statusFilter === st.id ? '#FFFFFF' : 'var(--text-main, #475569)',
                   fontWeight: 600,
-                  fontSize: '0.76rem',
+                  fontSize: '0.82rem',
                   cursor: 'pointer'
                 }}
               >
@@ -890,7 +890,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
 
           {/* Type Filter */}
           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-muted, #64748B)' }}>Type:</span>
+            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted, #64748B)' }}>Type:</span>
             {[
               { id: 'all', label: 'All Types' },
               { id: 'one-time', label: 'One-Time' },
@@ -906,7 +906,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   backgroundColor: filterType === t.id ? '#047857' : 'var(--bg-card, #FFFFFF)',
                   color: filterType === t.id ? '#FFFFFF' : 'var(--text-main, #475569)',
                   fontWeight: 600,
-                  fontSize: '0.76rem',
+                  fontSize: '0.82rem',
                   cursor: 'pointer'
                 }}
               >
@@ -917,7 +917,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
 
           {/* Date Presets & Custom Date Picker */}
           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-muted, #64748B)' }}>Date:</span>
+            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted, #64748B)' }}>Date:</span>
             {[
               { id: 'all', label: 'All Dates' },
               { id: 'today', label: 'Today' },
@@ -935,7 +935,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   backgroundColor: timePreset === p.id && !customDate ? '#0284C7' : 'var(--bg-card, #FFFFFF)',
                   color: timePreset === p.id && !customDate ? '#FFFFFF' : 'var(--text-main, #475569)',
                   fontWeight: 600,
-                  fontSize: '0.76rem',
+                  fontSize: '0.82rem',
                   cursor: 'pointer'
                 }}
               >
@@ -954,7 +954,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                 backgroundColor: customDate ? '#ECFDF5' : 'var(--bg-card, #FFFFFF)',
                 color: customDate ? '#047857' : 'var(--text-main, #475569)',
                 fontWeight: 600,
-                fontSize: '0.76rem',
+                fontSize: '0.82rem',
                 outline: 'none',
                 cursor: 'pointer'
               }}
@@ -970,7 +970,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
         <div className="table-container" style={{ border: 'none' }}>
           <table>
             <thead>
-              <tr style={{ backgroundColor: 'var(--bg-main, #F8FAFC)', textTransform: 'uppercase', fontSize: '0.72rem', color: 'var(--text-muted, #64748B)' }}>
+              <tr style={{ backgroundColor: 'var(--bg-main, #F8FAFC)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted, #64748B)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>ORDER ID</th>
                 <th style={{ padding: '0.85rem 1rem' }}>STATUS</th>
                 <th style={{ padding: '0.85rem 1rem' }}>PHOTO PROOF</th>
@@ -1016,7 +1016,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                         <span style={{
                           padding: '3px 8px',
                           borderRadius: '6px',
-                          fontSize: '0.72rem',
+                          fontSize: '0.78rem',
                           fontWeight: 600,
                           backgroundColor: isCancelled ? '#FEE2E2' : '#ECFDF5',
                           color: isCancelled ? '#DC2626' : '#047857',
@@ -1043,7 +1043,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                           onClick={() => setSelectedOrder(o)}
                           style={{
                             padding: '0.35rem 0.75rem',
-                            fontSize: '0.76rem',
+                            fontSize: '0.82rem',
                             fontWeight: 600,
                             backgroundColor: '#047857',
                             color: '#FFFFFF',

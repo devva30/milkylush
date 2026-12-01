@@ -187,24 +187,24 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
             
             {/* Performance KPI Grid */}
             <div className="card-panel" style={{ padding: '1.25rem' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span>Executive Partner Key Metrics</span>
                 <ShieldCheck size={16} style={{ color: 'var(--primary)' }} />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem' }}>
                 <div style={{ backgroundColor: 'var(--bg-main)', padding: '0.85rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>TODAY'S DELIVERIES</div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>TODAY'S DELIVERIES</div>
                   <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>{todayDrops.data.filter(d => d.riderUid === selectedAgent.id).length} Doorsteps</div>
                 </div>
 
                 <div style={{ backgroundColor: 'var(--bg-main)', padding: '0.85rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>LIFETIME DELIVERIES</div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>LIFETIME DELIVERIES</div>
                   <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '4px' }}>{lifetimeDrops === null ? '…' : lifetimeDrops.toLocaleString('en-IN')} Doorsteps</div>
                 </div>
 
                 <div style={{ backgroundColor: '#ECFDF5', padding: '0.85rem', borderRadius: '12px', border: '1px solid #A7F3D0' }}>
-                  <div style={{ fontSize: '0.7rem', color: '#047857', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <div style={{ fontSize: '0.76rem', color: '#047857', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <Star size={13} fill="#047857" /> RATING SCORE
                   </div>
                   <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>No ratings yet</div>
@@ -214,7 +214,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
 
             {/* Morning Route Manifest Table */}
             <div className="card-panel" style={{ padding: '1.25rem' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span>Today's Assigned Route Stops (05:30 AM - 07:30 AM)</span>
                 <Truck size={16} style={{ color: 'var(--primary)' }} />
               </div>
@@ -232,7 +232,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                       <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: d.status === 'delivered' ? '#D1FAE5' : '#FEF3C7', color: d.status === 'delivered' ? '#047857' : '#D97706', fontWeight: 700, fontSize: '0.8rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</div>
                       <div>
                         <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)' }}>{d.customerName}</div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{d.addressText.slice(0, 40)} • {d.items.map(it => `${it.qty}x ${it.name}`).join(', ')}</div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{d.addressText.slice(0, 40)} • {d.items.map(it => `${it.qty}x ${it.name}`).join(', ')}</div>
                       </div>
                     </div>
                     {d.status === 'delivered' ? (
@@ -258,7 +258,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
             
             {/* Card: Vehicle & License Details */}
             <div className="card-panel" style={{ padding: '1.25rem' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.85rem' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.85rem' }}>
                 Vehicle &amp; Driving License Info
               </div>
 
@@ -280,7 +280,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
 
             {/* Card: Live GPS Rider Tracking Map */}
             <div className="card-panel" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span>Live Rider GPS Tracking</span>
                 <Navigation size={15} style={{ color: 'var(--primary)' }} />
               </div>
@@ -323,7 +323,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
             <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
               Active Delivery Fleet
             </h2>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 10px', borderRadius: '12px' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 10px', borderRadius: '12px' }}>
               Total Fleet: {totalFleetCount} | Online: {activeAgentsCount}
             </span>
           </div>
@@ -348,7 +348,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
             <Truck size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>ON-DUTY FLEET</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>ON-DUTY FLEET</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: 'var(--text-main)' }}>{activeAgentsCount} Executive Partners</div>
           </div>
         </div>
@@ -358,7 +358,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
             <Clock size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TRANSIT DISPATCH</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TRANSIT DISPATCH</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#B45309' }}>{outForDeliveryOrders} Orders On Route</div>
           </div>
         </div>
@@ -368,7 +368,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
             <CheckCircle size={24} />
           </div>
           <div>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DELIVERED TODAY</div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DELIVERED TODAY</div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857' }}>{deliveredOrders} Doorsteps Fulfilled</div>
           </div>
         </div>
@@ -408,7 +408,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                       </div>
                       <div>
                         <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{agent.name}</div>
-                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>ID: {agent.id}</div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>ID: {agent.id}</div>
                       </div>
                     </div>
                   </td>
@@ -438,14 +438,14 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                       <button 
                         onClick={() => setSelectedAgent(agent)}
                         className="btn-secondary" 
-                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: 'var(--primary)', color: '#FFFFFF', border: 'none' }}
+                        style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: 'var(--primary)', color: '#FFFFFF', border: 'none' }}
                       >
                         View Profile
                       </button>
                       <button 
                         onClick={() => showToast(`Pinging live location for ${agent.name}...`, "info")}
                         className="btn-secondary" 
-                        style={{ padding: '0.35rem 0.65rem', fontSize: '0.75rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                        style={{ padding: '0.35rem 0.65rem', fontSize: '0.8rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}
                       >
                         <Navigation size={13} /> Live Location
                       </button>

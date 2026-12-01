@@ -352,7 +352,7 @@ export default function FulfillmentSheetView({
                 border: 'none',
                 borderRadius: '8px',
                 padding: '5px 11px',
-                fontSize: '0.78rem',
+                fontSize: '0.84rem',
                 fontWeight: 600,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
@@ -368,7 +368,7 @@ export default function FulfillmentSheetView({
                 border: 'none',
                 borderRadius: '8px',
                 padding: '5px 11px',
-                fontSize: '0.78rem',
+                fontSize: '0.84rem',
                 fontWeight: 600,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
@@ -384,7 +384,7 @@ export default function FulfillmentSheetView({
                 border: 'none',
                 borderRadius: '8px',
                 padding: '5px 11px',
-                fontSize: '0.78rem',
+                fontSize: '0.84rem',
                 fontWeight: 600,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
@@ -399,7 +399,7 @@ export default function FulfillmentSheetView({
             padding: '6px 14px',
             borderRadius: '9999px',
             fontWeight: 600,
-            fontSize: '0.78rem',
+            fontSize: '0.84rem',
             backgroundColor: isFreeSample ? '#FEF3C7' : isSubscription ? '#ECFDF5' : '#F1F5F9',
             color: isFreeSample ? '#D97706' : isSubscription ? '#047857' : '#475569',
             border: isFreeSample ? '1px solid #FDE68A' : isSubscription ? '1px solid #A7F3D0' : '1px solid #E2E8F0',
@@ -413,7 +413,7 @@ export default function FulfillmentSheetView({
             padding: '6px 14px',
             borderRadius: '9999px',
             fontWeight: 600,
-            fontSize: '0.78rem',
+            fontSize: '0.84rem',
             backgroundColor: isDelivered ? '#ECFDF5' : isCancelled ? '#FEE2E2' : o.status === 'outForDelivery' ? '#FEF3C7' : '#FEF3C7',
             color: isDelivered ? '#047857' : isCancelled ? '#991B1B' : o.status === 'outForDelivery' ? '#B45309' : '#B45309',
             border: isDelivered ? '1px solid #A7F3D0' : isCancelled ? '1px solid #FCA5A5' : o.status === 'outForDelivery' ? '1px solid #FDE68A' : '1px solid #FDE68A',
@@ -480,7 +480,7 @@ export default function FulfillmentSheetView({
             {/* Top Drop Type Header & Manage Plan Button */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
               <span style={{
-                fontSize: '0.72rem',
+                fontSize: '0.78rem',
                 fontWeight: 700,
                 color: isSubscription ? '#047857' : '#64748B',
                 letterSpacing: '0.06em',
@@ -501,7 +501,7 @@ export default function FulfillmentSheetView({
                     backgroundColor: '#ECFDF5',
                     color: '#047857',
                     border: '1px solid #A7F3D0',
-                    fontSize: '0.74rem',
+                    fontSize: '0.8rem',
                     fontWeight: 600,
                     cursor: 'pointer'
                   }}
@@ -535,7 +535,7 @@ export default function FulfillmentSheetView({
                           <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main, #0F172A)' }}>
                             {prodDisplayName}
                           </div>
-                          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', marginTop: '2px' }}>
+                          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted, #64748B)', marginTop: '2px' }}>
                             {item.quantity || 1} x {displayUnit}
                           </div>
                         </div>
@@ -594,7 +594,7 @@ export default function FulfillmentSheetView({
                   border: '1px solid #E2E8F0',
                   borderRadius: '10px',
                   padding: '0.6rem 0.85rem',
-                  fontSize: '0.78rem',
+                  fontSize: '0.84rem',
                   color: '#64748B',
                   fontWeight: 600
                 }}>
@@ -628,7 +628,7 @@ export default function FulfillmentSheetView({
                   <span style={{
                     padding: '4px 10px',
                     borderRadius: '9999px',
-                    fontSize: '0.74rem',
+                    fontSize: '0.8rem',
                     fontWeight: 700,
                     backgroundColor: '#ECFDF5',
                     color: '#047857',
@@ -664,7 +664,7 @@ export default function FulfillmentSheetView({
                     <div style={{
                       position: 'absolute', bottom: '8px', left: '8px', right: '8px',
                       backgroundColor: 'rgba(15, 23, 42, 0.85)', backdropFilter: 'blur(4px)',
-                      color: '#FFFFFF', padding: '6px 12px', borderRadius: '8px', fontSize: '0.75rem',
+                      color: '#FFFFFF', padding: '6px 12px', borderRadius: '8px', fontSize: '0.8rem',
                       display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                     }}>
                       <span>🔍 Click to Expand Photo</span>
@@ -692,7 +692,7 @@ export default function FulfillmentSheetView({
                       backgroundColor: '#047857',
                       color: '#FFFFFF',
                       borderRadius: '8px',
-                      fontSize: '0.76rem',
+                      fontSize: '0.82rem',
                       fontWeight: 600,
                       cursor: 'pointer'
                     }}>
@@ -721,7 +721,7 @@ export default function FulfillmentSheetView({
                     <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#7F1D1D', marginTop: '3px' }}>
                       "{cancelReason || 'Customer unreachable / delivery issue'}"
                     </div>
-                    <div style={{ fontSize: '0.74rem', color: '#B91C1C', marginTop: '3px' }}>
+                    <div style={{ fontSize: '0.8rem', color: '#B91C1C', marginTop: '3px' }}>
                       Rider: {assignedRiderName}
                     </div>
                   </div>
@@ -764,7 +764,7 @@ export default function FulfillmentSheetView({
             }}>
               Fulfillment action panel
             </h3>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', marginBottom: '1rem' }}>
+            <div style={{ fontSize: '0.84rem', color: 'var(--text-muted, #64748B)', marginBottom: '1rem' }}>
               Update delivery stage and assign logistics personnel.
             </div>
 
@@ -772,7 +772,7 @@ export default function FulfillmentSheetView({
               
               {/* Field 1: Transition delivery status */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.35rem', color: 'var(--text-main, #0F172A)' }}>
+                <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '0.35rem', color: 'var(--text-main, #0F172A)' }}>
                   Transition delivery status
                 </label>
                 <select
@@ -810,7 +810,7 @@ export default function FulfillmentSheetView({
 
               {/* Field 2: Logistics driver assigned */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.35rem', color: 'var(--text-main, #0F172A)' }}>
+                <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '0.35rem', color: 'var(--text-main, #0F172A)' }}>
                   Logistics driver assigned
                 </label>
                 <select
@@ -851,7 +851,7 @@ export default function FulfillmentSheetView({
 
               {/* Field 3: Cancel job order */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.35rem', color: '#EF4444' }}>
+                <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '0.35rem', color: '#EF4444' }}>
                   Cancel job order
                 </label>
                 <div style={{ display: 'flex', gap: '8px' }}>
@@ -941,7 +941,7 @@ export default function FulfillmentSheetView({
                     backgroundColor: '#047857',
                     color: '#FFFFFF',
                     border: 'none',
-                    fontSize: '0.76rem',
+                    fontSize: '0.82rem',
                     fontWeight: 600,
                     cursor: 'pointer'
                   }}
@@ -962,11 +962,11 @@ export default function FulfillmentSheetView({
               gap: '0.85rem'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   DELIVERY ADDRESS
                 </span>
                 <span style={{
-                  fontSize: '0.72rem',
+                  fontSize: '0.78rem',
                   fontWeight: 600,
                   color: '#047857',
                   backgroundColor: '#ECFDF5',
@@ -982,7 +982,7 @@ export default function FulfillmentSheetView({
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.85rem' }}>
                 {formattedAddr.doorNo && (
                   <div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Door no.</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Door no.</div>
                     <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>
                       {formattedAddr.doorNo}
                     </div>
@@ -991,7 +991,7 @@ export default function FulfillmentSheetView({
 
                 {formattedAddr.street && (
                   <div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Street / road</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Street / road</div>
                     <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>
                       {formattedAddr.street}
                     </div>
@@ -1000,7 +1000,7 @@ export default function FulfillmentSheetView({
 
                 {formattedAddr.building && (
                   <div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Building</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Building</div>
                     <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>
                       {formattedAddr.building}
                     </div>
@@ -1009,7 +1009,7 @@ export default function FulfillmentSheetView({
 
                 {formattedAddr.floor && (
                   <div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Floor</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Floor</div>
                     <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>
                       {formattedAddr.floor}
                     </div>
@@ -1018,7 +1018,7 @@ export default function FulfillmentSheetView({
 
                 {formattedAddr.area && (
                   <div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Area / locality</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Area / locality</div>
                     <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>
                       {formattedAddr.area}
                     </div>
@@ -1027,7 +1027,7 @@ export default function FulfillmentSheetView({
 
                 {formattedAddr.landmark && (
                   <div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Landmark</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>Landmark</div>
                     <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>
                       {formattedAddr.landmark}
                     </div>
@@ -1036,7 +1036,7 @@ export default function FulfillmentSheetView({
 
                 {(formattedAddr.city || formattedAddr.pincode) && (
                   <div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>City / PIN</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #64748B)', fontWeight: 600 }}>City / PIN</div>
                     <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #0F172A)' }}>
                       {[formattedAddr.city, formattedAddr.pincode].filter(Boolean).join(' · ')}
                     </div>
@@ -1101,7 +1101,7 @@ export default function FulfillmentSheetView({
               border: '1px solid #A7F3D0',
               color: '#047857'
             }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', marginBottom: '4px' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', marginBottom: '4px' }}>
                 Customer note (checkout)
               </div>
               <div style={{ fontSize: '0.84rem', fontWeight: 600, lineHeight: 1.45 }}>
@@ -1219,7 +1219,7 @@ export default function FulfillmentSheetView({
                       backgroundColor: log.bg,
                       color: log.color,
                       fontWeight: 600,
-                      fontSize: '0.72rem',
+                      fontSize: '0.78rem',
                       border: `1px solid ${log.border}`,
                       marginTop: '1px',
                       whiteSpace: 'nowrap'
@@ -1230,7 +1230,7 @@ export default function FulfillmentSheetView({
                       <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-main, #0F172A)' }}>
                         {log.title}
                       </div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted, #64748B)', marginTop: '1px' }}>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #64748B)', marginTop: '1px' }}>
                         {log.subtitle}
                       </div>
                     </div>

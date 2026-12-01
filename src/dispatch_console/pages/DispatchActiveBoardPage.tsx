@@ -128,7 +128,7 @@ export default function DispatchActiveBoardPage({
 
           {/* Date Filter Pills */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <Calendar size={14} /> Date Range:
             </span>
             {(['today', 'week', 'all'] as const).map(d => (
@@ -142,7 +142,7 @@ export default function DispatchActiveBoardPage({
                   backgroundColor: dateFilter === d ? '#044E35' : '#FFFFFF',
                   color: dateFilter === d ? '#FFFFFF' : '#475569',
                   fontWeight: dateFilter === d ? 700 : 500,
-                  fontSize: '0.78rem',
+                  fontSize: '0.84rem',
                   cursor: 'pointer',
                   textTransform: 'capitalize'
                 }}
@@ -159,7 +159,7 @@ export default function DispatchActiveBoardPage({
           
           {/* Order Type Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#64748B' }}>Order Type:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#64748B' }}>Order Type:</span>
             {(['all', 'one-time', 'subscription'] as const).map(type => (
               <button
                 key={type}
@@ -171,7 +171,7 @@ export default function DispatchActiveBoardPage({
                   backgroundColor: typeFilter === type ? '#ECFDF5' : '#FFFFFF',
                   color: typeFilter === type ? '#047857' : '#475569',
                   fontWeight: typeFilter === type ? 700 : 500,
-                  fontSize: '0.76rem',
+                  fontSize: '0.82rem',
                   cursor: 'pointer',
                   textTransform: 'capitalize'
                 }}
@@ -183,7 +183,7 @@ export default function DispatchActiveBoardPage({
 
           {/* Status Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#64748B' }}>Status:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#64748B' }}>Status:</span>
             {(['all', 'packed', 'outForDelivery', 'delivered', 'cancelled'] as const).map(st => (
               <button
                 key={st}
@@ -195,7 +195,7 @@ export default function DispatchActiveBoardPage({
                   backgroundColor: statusFilter === st ? (st === 'cancelled' ? '#DC2626' : '#047857') : '#FFFFFF',
                   color: statusFilter === st ? '#FFFFFF' : '#475569',
                   fontWeight: statusFilter === st ? 700 : 500,
-                  fontSize: '0.76rem',
+                  fontSize: '0.82rem',
                   cursor: 'pointer',
                   textTransform: 'capitalize'
                 }}
@@ -220,7 +220,7 @@ export default function DispatchActiveBoardPage({
         <div className="table-container" style={{ border: 'none' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.72rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
                 <th style={{ padding: '0.85rem 1.25rem' }}>ORDER ID</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>CUSTOMER DETAILS</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>TYPE</th>
@@ -267,12 +267,12 @@ export default function DispatchActiveBoardPage({
 
                       <td style={{ padding: '0.85rem 1.25rem' }}>
                         <div style={{ fontWeight: 600, color: '#1E293B', fontSize: '0.85rem' }}>{customerName}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#64748B' }}>📞 {customerPhone}</div>
+                        <div style={{ fontSize: '0.8rem', color: '#64748B' }}>📞 {customerPhone}</div>
                       </td>
 
                       <td style={{ padding: '0.85rem 1.25rem' }}>
                         <span style={{
-                          fontSize: '0.72rem',
+                          fontSize: '0.78rem',
                           fontWeight: 700,
                           padding: '3px 8px',
                           borderRadius: '6px',
@@ -290,7 +290,7 @@ export default function DispatchActiveBoardPage({
 
                       <td style={{ padding: '0.85rem 1.25rem' }}>
                         <span style={{
-                          fontSize: '0.72rem',
+                          fontSize: '0.78rem',
                           fontWeight: 700,
                           padding: '3px 10px',
                           borderRadius: '12px',
@@ -313,14 +313,14 @@ export default function DispatchActiveBoardPage({
                               alt="Proof"
                               style={{ width: '46px', height: '46px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #047857' }}
                             />
-                            <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#047857' }}>View Photo ✓</span>
+                            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>View Photo ✓</span>
                           </div>
                         ) : isCancelled ? (
-                          <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#DC2626' }}>
+                          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#DC2626' }}>
                             {cancelReason ? `✕ ${cancelReason}` : '✕ Cancelled'}
                           </span>
                         ) : (
-                          <span style={{ fontSize: '0.74rem', color: '#94A3B8' }}>📷 Pending Photo</span>
+                          <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>📷 Pending Photo</span>
                         )}
                       </td>
 
@@ -333,7 +333,7 @@ export default function DispatchActiveBoardPage({
                             padding: '0.4rem 0.8rem',
                             borderRadius: '6px',
                             cursor: 'pointer',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8rem',
                             fontWeight: 600,
                             color: '#FFFFFF',
                             display: 'inline-flex',

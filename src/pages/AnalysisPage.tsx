@@ -101,7 +101,7 @@ export default function AnalysisPage({
                 color: timeRange === r ? '#FFFFFF' : 'var(--text-main)',
                 border: timeRange === r ? '1px solid var(--primary)' : '1px solid var(--border-color)',
                 fontWeight: 600,
-                fontSize: '0.78rem',
+                fontSize: '0.84rem',
                 cursor: 'pointer',
               }}
             >
@@ -201,7 +201,7 @@ export default function AnalysisPage({
                 Live products &amp; category breakdown for {isHosur ? 'Hosur' : 'Bangalore'}
               </p>
             </div>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '12px' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '12px' }}>
               {totalProducts} {totalProducts === 1 ? 'Product' : 'Products'} Live
             </span>
           </div>
@@ -213,7 +213,7 @@ export default function AnalysisPage({
                 <span
                   key={cat}
                   style={{
-                    fontSize: '0.72rem',
+                    fontSize: '0.78rem',
                     fontWeight: 600,
                     padding: '3px 8px',
                     borderRadius: '8px',
@@ -262,7 +262,7 @@ export default function AnalysisPage({
                       <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {p.name}
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                         {p.category || 'General'} · {p.stockStatus === 'limited_stock' ? 'Limited' : p.inStock ? 'In Stock' : 'Out of Stock'}
                       </div>
                     </div>
@@ -287,7 +287,7 @@ export default function AnalysisPage({
             <h4 style={{ fontFamily: 'var(--font-title)', fontSize: '1.05rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
               🎁 Prepaid Subscription Packages (Customer App Checkout)
             </h4>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
+            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
               Offered in Customer Mobile App Checkout across all Hubs
             </p>
           </div>
@@ -296,9 +296,9 @@ export default function AnalysisPage({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)' }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)' }}>15 Days Pack</div>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{plan15Count} Subscriptions Active · Standard Plan</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{plan15Count} Subscriptions Active · Standard Plan</div>
               </div>
-              <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748B', backgroundColor: '#F1F5F9', padding: '3px 8px', borderRadius: '8px' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748B', backgroundColor: '#F1F5F9', padding: '3px 8px', borderRadius: '8px' }}>
                 0% OFF
               </span>
             </div>
@@ -306,9 +306,9 @@ export default function AnalysisPage({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #A7F3D0', backgroundColor: '#ECFDF5' }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#047857' }}>30 Days Gold Plan ⭐</div>
-                <div style={{ fontSize: '0.74rem', color: '#059669' }}>{plan30Count} Subscriptions Active · Most Popular App Selection</div>
+                <div style={{ fontSize: '0.8rem', color: '#059669' }}>{plan30Count} Subscriptions Active · Most Popular App Selection</div>
               </div>
-              <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#047857', padding: '3px 8px', borderRadius: '8px' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#047857', padding: '3px 8px', borderRadius: '8px' }}>
                 10% OFF
               </span>
             </div>
@@ -316,9 +316,9 @@ export default function AnalysisPage({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #BFDBFE', backgroundColor: '#EFF6FF' }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1E40AF' }}>90 Days Elite Plan 🚀</div>
-                <div style={{ fontSize: '0.74rem', color: '#2563EB' }}>{plan90Count} Subscriptions Active · Maximum Savings Pack</div>
+                <div style={{ fontSize: '0.8rem', color: '#2563EB' }}>{plan90Count} Subscriptions Active · Maximum Savings Pack</div>
               </div>
-              <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#2563EB', padding: '3px 8px', borderRadius: '8px' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#2563EB', padding: '3px 8px', borderRadius: '8px' }}>
                 15% OFF
               </span>
             </div>
@@ -331,7 +331,7 @@ export default function AnalysisPage({
             <h4 style={{ fontFamily: 'var(--font-title)', fontSize: '1.05rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
               📈 Subscription Renewal Projection (Real-Time)
             </h4>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
+            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
               Forecasted recurring renewals &amp; upfront cashflow inflow
             </p>
           </div>
