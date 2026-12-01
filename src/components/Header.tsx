@@ -48,6 +48,7 @@ export default function Header({
       case 'all-deliveries': return 'All Deliveries';
       case 'analysis': return 'Analytics & Reports';
       case 'orders': return 'Orders';
+      case 'one-time-orders': return 'One-Time Orders';
       case 'subscriptions': return 'Subscriptions';
       case 'customers': return 'Customers';
       case 'service-area': return 'Service Areas & Map';

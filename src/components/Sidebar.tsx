@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Users, ShoppingBag, Truck, Calendar, BarChart2, ShieldCheck,
   CreditCard, Smartphone, Gift, Ticket, Clock, Lock, Grid, Wine, MapPin,
-  PackageCheck, ClipboardList, Package, Repeat, Layers, FlaskConical, UserPlus, Bike, Cog,
+  PackageCheck, ClipboardList, Receipt, Package, Repeat, Layers, FlaskConical, UserPlus, Bike, Cog,
 } from 'lucide-react';
 import SideNav, { type NavGroup } from './SideNav';
 
@@ -23,6 +23,7 @@ const GROUPS: NavGroup[] = [
       { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { id: 'todays-deliveries', label: "Today's Deliveries", icon: Truck },
       { id: 'orders', label: 'Orders', icon: ShoppingBag },
+      { id: 'one-time-orders', label: 'One-Time Orders', icon: Receipt },
       { id: 'subscriptions', label: 'Subscriptions', icon: Repeat },
       { id: 'customers', label: 'Customers', icon: Users },
     ],

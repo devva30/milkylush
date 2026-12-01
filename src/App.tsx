@@ -28,6 +28,7 @@ const TodaysDeliveriesPage = lazy(() => import('./pages/TodaysDeliveriesPage'));
 const AllDeliveriesPage = lazy(() => import('./pages/AllDeliveriesPage'));
 const AnalysisPage = lazy(() => import('./pages/AnalysisPage'));
 const OrdersPage = lazy(() => import('./pages/OrdersPage'));
+const OneTimeOrdersPage = lazy(() => import('./pages/OneTimeOrdersPage'));
 const SubscriptionsPage = lazy(() => import('./pages/SubscriptionsPage'));
 const CustomersPage = lazy(() => import('./pages/CustomersPage'));
 const ServiceAreasPage = lazy(() => import('./pages/ServiceAreasPage'));
@@ -304,6 +305,14 @@ function AppContent() {
 
               {activeTab === 'analysis' && (
                 <AnalysisPage selectedHubId={selectedHubId} />
+              )}
+
+              {activeTab === 'one-time-orders' && (
+                <OneTimeOrdersPage
+                  selectedHubId={selectedHubId}
+                  showToast={showToast}
+                  onNavigateTab={handleNavigateTab}
+                />
               )}
 
               {activeTab === 'orders' && (

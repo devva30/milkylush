@@ -74,3 +74,29 @@ export function useCustomerEmails(uids: string[]): { loading: boolean; emails: R
 
   return state;
 }
+
+export interface OrderDrop {
+  status: string;
+  riderName: string;
+}
+
+/** The delivery made for each one-time order: it has the live status and the driver. */
+export function useOrderDrops(hubId: HubId, dropIds: string[]): { loading: boolean; drops: Record<string, OrderDrop> } {
+  const key = Array.from(new Set(dropIds)).sort().join(',');
+  const [state, setState] = useState<{ loading: boolean; drops: Record<string, OrderDrop> }>({ loading: false, drops: {} });
+
+  useEffect(() => {
+    let current = true;
+    setState((s) => ({ ...s, loading: true }));
+    const drops: Record<string, OrderDrop> = {};
+    Promise.all(key.split(',').filter(Boolean).map(async (id) => {
+      try {
+        const drop = (await getDoc(hubDoc(hubId, 'deliveries', id))).data();
+        if (drop) drops[id] = { status: String(drop.status ?? ''), riderName: String(drop.riderName ?? '') };
+      } catch { /* left out: the order's own status is shown */ }
+    })).then(() => { if (current) setState({ loading: false, drops }); });
+    return () => { current = false; };
+  }, [hubId, key]);
+
+  return state;
+}

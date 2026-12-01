@@ -1935,3 +1935,6 @@ img, svg, video { max-width: 100%; }
   .subs-table td:last-child { margin-left: auto; }
   .subs-table tr:hover td { background: transparent; }
 }
+
+/* One-Time Orders on a phone: the milk card takes the full width */
+@media (max-width: 640px) { [data-testid="orders-milk-card"] { grid-column: 1 / -1; } }
