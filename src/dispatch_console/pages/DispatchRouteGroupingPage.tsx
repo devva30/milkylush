@@ -159,10 +159,10 @@ export default function DispatchRouteGroupingPage({
       {/* Page Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Layers size={24} style={{ color: '#047857' }} /> Delivery Route Grouping & Sequence Manager
+          <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Layers size={24} style={{ color: '#00502A' }} /> Delivery Route Grouping & Sequence Manager
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
             Customer-level stop grouping (#1, #2, #3...). Each customer is listed once with a "View Items" pop-up for products.
           </p>
         </div>
@@ -172,7 +172,7 @@ export default function DispatchRouteGroupingPage({
             onClick={handleSaveSequence}
             disabled={isSaving}
             style={{
-              backgroundColor: '#047857',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               fontWeight: 700,
               fontSize: '0.84rem',
@@ -183,7 +183,7 @@ export default function DispatchRouteGroupingPage({
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              boxShadow: '0 4px 12px rgba(4, 120, 87, 0.25)'
+              boxShadow: '0 4px 12px rgba(0, 80, 42, 0.25)'
             }}
           >
             <Save size={16} /> {isSaving ? 'Saving Sequence...' : 'Save & Sync Sequence to Mobile App'}
@@ -196,13 +196,13 @@ export default function DispatchRouteGroupingPage({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
           <div>
             <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Truck size={18} style={{ color: '#047857' }} /> Active Delivery Partners & Assigned Customer Counts
+              <Truck size={18} style={{ color: '#00502A' }} /> Active Delivery Partners & Assigned Customer Counts
             </h3>
-            <p style={{ fontSize: '0.84rem', color: '#64748B', margin: '2px 0 0 0' }}>
+            <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
               Click "Manage Sequence" to view and arrange customer stop sequence for any delivery person.
             </p>
           </div>
-          <span style={{ fontSize: '0.84rem', fontWeight: 600, backgroundColor: '#ECFDF5', color: '#047857', padding: '4px 12px', borderRadius: '20px', border: '1px solid #A7F3D0' }}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 600, backgroundColor: '#ECFDF5', color: '#00502A', padding: '4px 12px', borderRadius: '20px', border: '1px solid #A7F3D0' }}>
             {hubDeliveryAgents.length} Active Fleet Riders
           </span>
         </div>
@@ -210,7 +210,7 @@ export default function DispatchRouteGroupingPage({
         <div style={{ overflowX: 'auto' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem' }}>DELIVERY PERSON</th>
                 <th style={{ padding: '0.75rem 1rem' }}>ROUTE ZONE</th>
                 <th style={{ padding: '0.75rem 1rem' }}>CONTACT PHONE</th>
@@ -237,7 +237,7 @@ export default function DispatchRouteGroupingPage({
                           width: '36px',
                           height: '36px',
                           borderRadius: '50%',
-                          backgroundColor: isSelected ? '#047857' : '#E2E8F0',
+                          backgroundColor: isSelected ? '#00502A' : '#E2E8F0',
                           color: isSelected ? '#FFFFFF' : '#334155',
                           fontWeight: 700,
                           fontSize: '0.9rem',
@@ -249,9 +249,9 @@ export default function DispatchRouteGroupingPage({
                         </div>
                         <div>
                           <div style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.88rem' }}>
-                            🚴 {agent.name} {isSelected && <span style={{ fontSize: '0.78rem', backgroundColor: '#DCFCE7', color: '#15803D', padding: '2px 6px', borderRadius: '6px', marginLeft: '6px' }}>Active</span>}
+                            {agent.name} {isSelected && <span style={{ fontSize: '0.78rem', backgroundColor: '#DCFCE7', color: '#15803D', padding: '2px 6px', borderRadius: '6px', marginLeft: '6px' }}>Active</span>}
                           </div>
-                          <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
+                          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                             ID: {agent.id}
                           </div>
                         </div>
@@ -265,14 +265,14 @@ export default function DispatchRouteGroupingPage({
 
                     {/* Phone */}
                     <td style={{ padding: '0.85rem 1rem', fontSize: '0.82rem', color: '#334155' }}>
-                      📞 {agent.phone || '—'}
+                      {agent.phone || '—'}
                     </td>
 
                     {/* Customer Count */}
                     <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
                       <div style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
                         <span style={{
-                          backgroundColor: totalCount > 0 ? '#047857' : '#94A3B8',
+                          backgroundColor: totalCount > 0 ? '#00502A' : '#94A3B8',
                           color: '#FFFFFF',
                           fontWeight: 700,
                           fontSize: '0.82rem',
@@ -281,7 +281,7 @@ export default function DispatchRouteGroupingPage({
                         }}>
                           {totalCount} Active Items
                         </span>
-                        <span style={{ fontSize: '0.78rem', color: '#64748B' }}>
+                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                           ({subsCount} Subs, {ordersCount} Orders)
                         </span>
                       </div>
@@ -292,9 +292,9 @@ export default function DispatchRouteGroupingPage({
                       <button
                         onClick={() => setSelectedAgentId(agent.id)}
                         style={{
-                          backgroundColor: isSelected ? '#047857' : '#FFFFFF',
-                          color: isSelected ? '#FFFFFF' : '#047857',
-                          border: '1px solid #047857',
+                          backgroundColor: isSelected ? '#00502A' : '#FFFFFF',
+                          color: isSelected ? '#FFFFFF' : '#00502A',
+                          border: '1px solid #00502A',
                           fontWeight: 600,
                           fontSize: '0.84rem',
                           padding: '0.4rem 0.85rem',
@@ -324,11 +324,11 @@ export default function DispatchRouteGroupingPage({
         {/* Banner Controls */}
         <div style={{ backgroundColor: '#F8FAFC', padding: '1.1rem 1.35rem', borderBottom: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#00502A', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
               CUSTOMER-LEVEL RE-ORDER SEQUENCE BUILDER
             </div>
             <div style={{ fontSize: '1.15rem', fontWeight: 700, color: '#1E293B', display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-              🚴 {selectedAgent?.name || 'Rider'} · {selectedAgent?.assignedZone || 'Hosur Route'} ({customerStops.length} Unique Customer Stops)
+              {selectedAgent?.name || 'Rider'} · {selectedAgent?.assignedZone || 'Hosur Route'} ({customerStops.length} Unique Customer Stops)
             </div>
           </div>
 
@@ -375,7 +375,7 @@ export default function DispatchRouteGroupingPage({
         {/* Simplified Table: STOP #, CUSTOMER NAME & PHONE, DELIVERY ADDRESS, ITEMS ACTION BUTTON, MOVE SEQUENCE */}
         <table className="admin-table" style={{ width: '100%' }}>
           <thead>
-            <tr style={{ backgroundColor: '#FFFFFF', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B', borderBottom: '1px solid #E2E8F0' }}>
+            <tr style={{ backgroundColor: '#FFFFFF', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)', borderBottom: '1px solid #E2E8F0' }}>
               <th style={{ padding: '0.85rem 1.25rem', width: '90px' }}>STOP #</th>
               <th style={{ padding: '0.85rem 1.25rem' }}>CUSTOMER NAME & PHONE</th>
               <th style={{ padding: '0.85rem 1.25rem' }}>DELIVERY ADDRESS</th>
@@ -386,7 +386,7 @@ export default function DispatchRouteGroupingPage({
           <tbody>
             {customerStops.length === 0 ? (
               <tr>
-                <td colSpan={5} style={{ textAlign: 'center', padding: '3.5rem', color: '#94A3B8' }}>
+                <td colSpan={5} style={{ textAlign: 'center', padding: '3.5rem', color: '#5B6475' }}>
                   No active customer stops currently assigned to {selectedAgent ? selectedAgent.name : 'this rider'}.
                 </td>
               </tr>
@@ -398,7 +398,7 @@ export default function DispatchRouteGroupingPage({
                   <td style={{ padding: '0.85rem 1.25rem' }}>
                     <div style={{
                       backgroundColor: '#ECFDF5',
-                      color: '#047857',
+                      color: '#00502A',
                       border: '1px solid #A7F3D0',
                       borderRadius: '8px',
                       padding: '4px 10px',
@@ -415,15 +415,15 @@ export default function DispatchRouteGroupingPage({
                     <div style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.88rem' }}>
                       {stop.customerName}
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: '#64748B', marginTop: '2px' }}>
-                      📞 {stop.customerPhone}
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                      {stop.customerPhone}
                     </div>
                   </td>
 
                   {/* Address */}
                   <td style={{ padding: '0.85rem 1.25rem', fontSize: '0.82rem', color: '#334155' }}>
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '4px' }}>
-                      <MapPin size={14} style={{ color: '#047857', flexShrink: 0, marginTop: '2px' }} />
+                      <MapPin size={14} style={{ color: '#00502A', flexShrink: 0, marginTop: '2px' }} />
                       <span>{stop.address}</span>
                     </div>
                   </td>
@@ -434,7 +434,7 @@ export default function DispatchRouteGroupingPage({
                       onClick={() => setSelectedItemsModal(stop)}
                       style={{
                         backgroundColor: '#ECFDF5',
-                        color: '#047857',
+                        color: '#00502A',
                         border: '1px solid #A7F3D0',
                         fontWeight: 600,
                         fontSize: '0.84rem',
@@ -459,7 +459,7 @@ export default function DispatchRouteGroupingPage({
                         title="Move Stop Up"
                         style={{
                           backgroundColor: idx === 0 ? '#F1F5F9' : '#FFFFFF',
-                          color: idx === 0 ? '#94A3B8' : '#047857',
+                          color: idx === 0 ? '#94A3B8' : '#00502A',
                           border: '1px solid #CBD5E1',
                           borderRadius: '6px',
                           padding: '4px 8px',
@@ -475,7 +475,7 @@ export default function DispatchRouteGroupingPage({
                         title="Move Stop Down"
                         style={{
                           backgroundColor: idx === customerStops.length - 1 ? '#F1F5F9' : '#FFFFFF',
-                          color: idx === customerStops.length - 1 ? '#94A3B8' : '#047857',
+                          color: idx === customerStops.length - 1 ? '#94A3B8' : '#00502A',
                           border: '1px solid #CBD5E1',
                           borderRadius: '6px',
                           padding: '4px 8px',
@@ -526,9 +526,9 @@ export default function DispatchRouteGroupingPage({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <div>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Package size={20} style={{ color: '#047857' }} /> Assigned Products ({selectedItemsModal.allDocItems.length} Total)
+                  <Package size={20} style={{ color: '#00502A' }} /> Assigned Products ({selectedItemsModal.allDocItems.length} Total)
                 </h3>
-                <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '4px 0 0 0' }}>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
                   Customer: <strong>{selectedItemsModal.customerName}</strong> · 📞 {selectedItemsModal.customerPhone}
                 </p>
               </div>
@@ -544,7 +544,7 @@ export default function DispatchRouteGroupingPage({
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: '#64748B'
+                  color: 'var(--text-muted)'
                 }}
               >
                 <X size={18} />
@@ -553,7 +553,7 @@ export default function DispatchRouteGroupingPage({
 
             {/* Address */}
             <div style={{ backgroundColor: '#F8FAFC', padding: '0.75rem 1rem', borderRadius: '10px', fontSize: '0.8rem', color: '#334155', display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-              <MapPin size={15} style={{ color: '#047857', flexShrink: 0, marginTop: '2px' }} />
+              <MapPin size={15} style={{ color: '#00502A', flexShrink: 0, marginTop: '2px' }} />
               <span>{selectedItemsModal.address}</span>
             </div>
 
@@ -573,7 +573,7 @@ export default function DispatchRouteGroupingPage({
                     <div style={{ fontWeight: 600, color: '#1E293B', fontSize: '0.88rem' }}>
                       #{idx + 1} {item.itemsSummary}
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                       Doc ID: {item.id}
                     </div>
                   </div>
@@ -595,7 +595,7 @@ export default function DispatchRouteGroupingPage({
             <button
               onClick={() => setSelectedItemsModal(null)}
               style={{
-                backgroundColor: '#047857',
+                backgroundColor: '#00502A',
                 color: '#FFFFFF',
                 fontWeight: 700,
                 fontSize: '0.85rem',

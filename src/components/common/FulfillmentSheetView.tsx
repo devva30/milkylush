@@ -156,15 +156,15 @@ export default function FulfillmentSheetView({
       {/* PRINT-ONLY OFFICIAL TAX INVOICE & DELIVERY BILL (Visible only when user exports/prints) */}
       <div className="print-only-bill">
         {/* Header Section */}
-        <div style={{ borderBottom: '2px solid #047857', paddingBottom: '10px', marginBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div style={{ borderBottom: '2px solid #00502A', paddingBottom: '10px', marginBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
-            <div style={{ fontSize: '18px', fontWeight: 700, color: '#047857', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '18px', fontWeight: 700, color: '#00502A', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
               MILKYLUSH
             </div>
             <div style={{ fontSize: '10px', color: '#334155', marginTop: '2px', fontWeight: 600 }}>
               100% Pure A2 Buffalo &amp; Cow Milk · Farm Fresh Daily Delivery{fssai}
             </div>
-            <div style={{ fontSize: '10px', color: '#475569', marginTop: '2px' }}>
+            <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
               Hub: {hubCodeName} · Phone: +91 9658686686 · Email: support@milkylush.com
             </div>
           </div>
@@ -172,10 +172,10 @@ export default function FulfillmentSheetView({
             <div style={{ fontSize: '14px', fontWeight: 700, color: '#0F172A', textTransform: 'uppercase' }}>
               TAX INVOICE &amp; DELIVERY BILL
             </div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#047857', marginTop: '2px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, color: '#00502A', marginTop: '2px' }}>
               Bill #: {o.orderNumber || o.id}
             </div>
-            <div style={{ fontSize: '10px', color: '#64748B', marginTop: '2px' }}>
+            <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
               Date: {formattedCreatedDate}
             </div>
           </div>
@@ -184,16 +184,16 @@ export default function FulfillmentSheetView({
         {/* Customer & Delivery Address Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
           <div style={{ border: '1px solid #CBD5E1', borderRadius: '8px', padding: '10px', backgroundColor: '#F8FAFC' }}>
-            <div style={{ fontSize: '10px', fontWeight: 700, color: '#047857', textTransform: 'uppercase', marginBottom: '4px' }}>
+            <div style={{ fontSize: '10px', fontWeight: 700, color: '#00502A', textTransform: 'uppercase', marginBottom: '4px' }}>
               CUSTOMER DETAILS
             </div>
             <div style={{ fontSize: '12px', fontWeight: 700, color: '#0F172A' }}>{customerName}</div>
             <div style={{ fontSize: '11px', fontWeight: 600, color: '#334155', marginTop: '2px' }}>Phone: {customerPhone}</div>
-            <div style={{ fontSize: '10px', color: '#64748B', marginTop: '2px' }}>User ID: {o.userId || u?.id || 'N/A'}</div>
+            <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>User ID: {o.userId || u?.id || 'N/A'}</div>
           </div>
 
           <div style={{ border: '1px solid #CBD5E1', borderRadius: '8px', padding: '10px', backgroundColor: '#F8FAFC' }}>
-            <div style={{ fontSize: '10px', fontWeight: 700, color: '#047857', textTransform: 'uppercase', marginBottom: '4px' }}>
+            <div style={{ fontSize: '10px', fontWeight: 700, color: '#00502A', textTransform: 'uppercase', marginBottom: '4px' }}>
               DELIVERY ADDRESS &amp; INSTRUCTIONS
             </div>
             <div style={{ fontSize: '10px', color: '#0F172A', lineHeight: '1.4' }}>
@@ -203,7 +203,7 @@ export default function FulfillmentSheetView({
               {formattedAddr.city && <span>City: <strong>{formattedAddr.city} {formattedAddr.pincode || ''}</strong><br/></span>}
               {formattedAddr.landmark && <span>Landmark: <strong>{formattedAddr.landmark}</strong></span>}
             </div>
-            <div style={{ fontSize: '10px', color: '#047857', fontWeight: 600, marginTop: '4px', borderTop: '1px dashed #CBD5E1', paddingTop: '4px' }}>
+            <div style={{ fontSize: '10px', color: '#00502A', fontWeight: 600, marginTop: '4px', borderTop: '1px dashed #CBD5E1', paddingTop: '4px' }}>
               Note: {o.deliveryInstructions || 'Standard doorstep dropoff. Ring doorbell.'}
             </div>
           </div>
@@ -213,7 +213,7 @@ export default function FulfillmentSheetView({
         <div style={{ marginBottom: '12px' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px' }}>
             <thead>
-              <tr style={{ backgroundColor: '#047857', color: '#FFFFFF', textAlign: 'left', fontWeight: 700 }}>
+              <tr style={{ backgroundColor: '#00502A', color: '#FFFFFF', textAlign: 'left', fontWeight: 700 }}>
                 <th style={{ padding: '6px 8px' }}>#</th>
                 <th style={{ padding: '6px 8px' }}>ITEM DESCRIPTION</th>
                 <th style={{ padding: '6px 8px' }}>PACK SIZE</th>
@@ -226,16 +226,16 @@ export default function FulfillmentSheetView({
               {o.items && o.items.length > 0 ? (
                 o.items.map((item, idx) => (
                   <tr key={idx} style={{ borderBottom: '1px solid #E2E8F0' }}>
-                    <td style={{ padding: '6px 8px', color: '#64748B' }}>{idx + 1}</td>
+                    <td style={{ padding: '6px 8px', color: 'var(--text-muted)' }}>{idx + 1}</td>
                     <td style={{ padding: '6px 8px', fontWeight: 600 }}>{item.product?.name || 'Item'}</td>
-                    <td style={{ padding: '6px 8px', color: '#475569' }}>{item.product?.unit || ''}</td>
+                    <td style={{ padding: '6px 8px', color: 'var(--text-muted)' }}>{item.product?.unit || ''}</td>
                     <td style={{ padding: '6px 8px', textAlign: 'center', fontWeight: 600 }}>{item.quantity || 1}</td>
                     <td style={{ padding: '6px 8px', textAlign: 'right' }}>₹{item.product?.price ?? 0}</td>
                     <td style={{ padding: '6px 8px', textAlign: 'right', fontWeight: 700 }}>₹{(item.quantity || 1) * (item.product?.price ?? 0)}</td>
                   </tr>
                 ))
               ) : (
-                <tr><td colSpan={6} style={{ padding: '6px 8px', color: '#64748B' }}>No items recorded</td></tr>
+                <tr><td colSpan={6} style={{ padding: '6px 8px', color: 'var(--text-muted)' }}>No items recorded</td></tr>
               )}
             </tbody>
           </table>
@@ -243,7 +243,7 @@ export default function FulfillmentSheetView({
 
         {/* Bill Summary & Payment Info */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
-          <div style={{ fontSize: '10px', color: '#475569', maxWidth: '60%' }}>
+          <div style={{ fontSize: '10px', color: 'var(--text-muted)', maxWidth: '60%' }}>
             <div style={{ fontWeight: 700, color: '#0F172A', marginBottom: '2px' }}>PLAN &amp; LOGISTICS SUMMARY:</div>
             {isSubscription ? (
               <div>Prepaid Subscription Plan ({subscriptionId || '—'}). Drop value ₹{dropValue} deducted per schedule.</div>
@@ -255,16 +255,16 @@ export default function FulfillmentSheetView({
             <div style={{ marginTop: '3px' }}>Assigned Rider: {assignedRiderName} | Delivery Status: {o.status?.toUpperCase()}</div>
           </div>
 
-          <div style={{ width: '220px', border: '1px solid #047857', borderRadius: '6px', padding: '8px', backgroundColor: '#ECFDF5' }}>
+          <div style={{ width: '220px', border: '1px solid #00502A', borderRadius: '6px', padding: '8px', backgroundColor: '#ECFDF5' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', marginBottom: '3px' }}>
               <span>This Drop Value:</span>
               <span style={{ fontWeight: 600 }}>₹{dropValue}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', marginBottom: '3px', color: '#047857' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', marginBottom: '3px', color: '#00502A' }}>
               <span>Delivery Charge:</span>
               <span style={{ fontWeight: 700 }}>FREE</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 700, color: '#047857', borderTop: '1.5px solid #047857', paddingTop: '4px', marginTop: '4px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 700, color: '#00502A', borderTop: '1.5px solid #00502A', paddingTop: '4px', marginTop: '4px' }}>
               <span>TOTAL AMOUNT:</span>
               <span>₹{dropValue}</span>
             </div>
@@ -272,9 +272,9 @@ export default function FulfillmentSheetView({
         </div>
 
         {/* Bill Footer */}
-        <div style={{ borderTop: '2px solid #047857', paddingTop: '10px', marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '10px' }}>
-          <div style={{ color: '#047857', fontWeight: 700 }}>
-            💚 Thank you for choosing MilkyLush Organic Dairy! Pure &amp; Fresh Everyday.
+        <div style={{ borderTop: '2px solid #00502A', paddingTop: '10px', marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '10px' }}>
+          <div style={{ color: '#00502A', fontWeight: 700 }}>
+            Thank you for choosing MilkyLush Organic Dairy! Pure &amp; Fresh Everyday.
           </div>
           <div style={{ textAlign: 'right', color: '#334155' }}>
             <div style={{ height: '24px' }}></div>
@@ -347,7 +347,7 @@ export default function FulfillmentSheetView({
             <button
               onClick={() => setViewMode('admin')}
               style={{
-                backgroundColor: viewMode === 'admin' ? '#047857' : 'transparent',
+                backgroundColor: viewMode === 'admin' ? '#00502A' : 'transparent',
                 color: viewMode === 'admin' ? '#FFFFFF' : '#475569',
                 border: 'none',
                 borderRadius: '8px',
@@ -363,7 +363,7 @@ export default function FulfillmentSheetView({
             <button
               onClick={() => setViewMode('customer')}
               style={{
-                backgroundColor: viewMode === 'customer' ? '#047857' : 'transparent',
+                backgroundColor: viewMode === 'customer' ? '#00502A' : 'transparent',
                 color: viewMode === 'customer' ? '#FFFFFF' : '#475569',
                 border: 'none',
                 borderRadius: '8px',
@@ -379,7 +379,7 @@ export default function FulfillmentSheetView({
             <button
               onClick={() => setViewMode('rider')}
               style={{
-                backgroundColor: viewMode === 'rider' ? '#047857' : 'transparent',
+                backgroundColor: viewMode === 'rider' ? '#00502A' : 'transparent',
                 color: viewMode === 'rider' ? '#FFFFFF' : '#475569',
                 border: 'none',
                 borderRadius: '8px',
@@ -401,7 +401,7 @@ export default function FulfillmentSheetView({
             fontWeight: 600,
             fontSize: '0.84rem',
             backgroundColor: isFreeSample ? '#FEF3C7' : isSubscription ? '#ECFDF5' : '#F1F5F9',
-            color: isFreeSample ? '#D97706' : isSubscription ? '#047857' : '#475569',
+            color: isFreeSample ? '#D97706' : isSubscription ? '#00502A' : '#475569',
             border: isFreeSample ? '1px solid #FDE68A' : isSubscription ? '1px solid #A7F3D0' : '1px solid #E2E8F0',
             whiteSpace: 'nowrap'
           }}>
@@ -415,7 +415,7 @@ export default function FulfillmentSheetView({
             fontWeight: 600,
             fontSize: '0.84rem',
             backgroundColor: isDelivered ? '#ECFDF5' : isCancelled ? '#FEE2E2' : o.status === 'outForDelivery' ? '#FEF3C7' : '#FEF3C7',
-            color: isDelivered ? '#047857' : isCancelled ? '#991B1B' : o.status === 'outForDelivery' ? '#B45309' : '#B45309',
+            color: isDelivered ? '#00502A' : isCancelled ? '#991B1B' : o.status === 'outForDelivery' ? '#B45309' : '#B45309',
             border: isDelivered ? '1px solid #A7F3D0' : isCancelled ? '1px solid #FCA5A5' : o.status === 'outForDelivery' ? '1px solid #FDE68A' : '1px solid #FDE68A',
             whiteSpace: 'nowrap'
           }}>
@@ -431,8 +431,8 @@ export default function FulfillmentSheetView({
               gap: '6px',
               padding: '6px 14px',
               borderRadius: '10px',
-              border: '1px solid #047857',
-              backgroundColor: '#047857',
+              border: '1px solid #00502A',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               fontSize: '0.8rem',
               fontWeight: 600,
@@ -447,14 +447,14 @@ export default function FulfillmentSheetView({
 
       {/* View Mode Context Banners */}
       {viewMode === 'customer' && (
-        <div style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', padding: '0.85rem 1.25rem', borderRadius: '14px', color: '#1E40AF', fontSize: '0.85rem', fontWeight: 600 }}>
-          👤 Customer Receipt View Mode: Displaying digital tax invoice & doorstep delivery receipt formatted for <strong>{customerName}</strong>.
+        <div style={{ backgroundColor: '#F1F5F9', border: '1px solid #E2E8F0', padding: '0.85rem 1.25rem', borderRadius: '14px', color: '#334155', fontSize: '0.85rem', fontWeight: 600 }}>
+          Customer Receipt View Mode: Displaying digital tax invoice & doorstep delivery receipt formatted for <strong>{customerName}</strong>.
         </div>
       )}
 
       {viewMode === 'rider' && (
-        <div style={{ backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '0.85rem 1.25rem', borderRadius: '14px', color: '#047857', fontSize: '0.85rem', fontWeight: 600 }}>
-          🛵 Delivery Person View Mode: Displaying rider dropoff sheet & doorstep verification proof for <strong>{assignedRiderName}</strong>.
+        <div style={{ backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '0.85rem 1.25rem', borderRadius: '14px', color: '#00502A', fontSize: '0.85rem', fontWeight: 600 }}>
+          Delivery Person View Mode: Displaying rider dropoff sheet & doorstep verification proof for <strong>{assignedRiderName}</strong>.
         </div>
       )}
 
@@ -482,7 +482,7 @@ export default function FulfillmentSheetView({
               <span style={{
                 fontSize: '0.78rem',
                 fontWeight: 700,
-                color: isSubscription ? '#047857' : '#64748B',
+                color: isSubscription ? '#00502A' : '#64748B',
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase'
               }}>
@@ -499,7 +499,7 @@ export default function FulfillmentSheetView({
                     padding: '4px 10px',
                     borderRadius: '8px',
                     backgroundColor: '#ECFDF5',
-                    color: '#047857',
+                    color: '#00502A',
                     border: '1px solid #A7F3D0',
                     fontSize: '0.8rem',
                     fontWeight: 600,
@@ -566,7 +566,7 @@ export default function FulfillmentSheetView({
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted, #64748B)' }}>
                   <span>Sunrise delivery charge</span>
-                  <span style={{ color: '#047857', fontWeight: 700 }}>Free</span>
+                  <span style={{ color: '#00502A', fontWeight: 700 }}>Free</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-main, #0F172A)', fontWeight: 700, fontSize: '0.92rem', paddingTop: '0.4rem', borderTop: '1px solid #F1F5F9' }}>
                   <span>{isSubscription ? 'Charged for this drop' : 'Grand total paid'}</span>
@@ -577,12 +577,12 @@ export default function FulfillmentSheetView({
               {/* Subtext Pill Card */}
               {isSubscription ? (
                 <div style={{
-                  backgroundColor: '#E0F2FE',
-                  border: '1px solid #BAE6FD',
+                  backgroundColor: '#F1F5F9',
+                  border: '1px solid #E2E8F0',
                   borderRadius: '12px',
                   padding: '0.85rem 1rem',
                   fontSize: '0.82rem',
-                  color: '#0369A1',
+                  color: '#00502A',
                   fontWeight: 600,
                   lineHeight: 1.45
                 }}>
@@ -595,7 +595,7 @@ export default function FulfillmentSheetView({
                   borderRadius: '10px',
                   padding: '0.6rem 0.85rem',
                   fontSize: '0.84rem',
-                  color: '#64748B',
+                  color: 'var(--text-muted)',
                   fontWeight: 600
                 }}>
                   single transaction · not linked to a plan
@@ -631,7 +631,7 @@ export default function FulfillmentSheetView({
                     fontSize: '0.8rem',
                     fontWeight: 700,
                     backgroundColor: '#ECFDF5',
-                    color: '#047857',
+                    color: '#00502A',
                     border: '1px solid #A7F3D0'
                   }}>
                     {gpsMetres != null ? `gps: ${gpsMetres} m from pin` : 'no gps reading'}
@@ -667,7 +667,7 @@ export default function FulfillmentSheetView({
                       color: '#FFFFFF', padding: '6px 12px', borderRadius: '8px', fontSize: '0.8rem',
                       display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                     }}>
-                      <span>🔍 Click to Expand Photo</span>
+                      <span>Click to Expand Photo</span>
                       <span>{gpsMetres != null ? `GPS · ${gpsMetres} m from pin` : ''}</span>
                     </div>
                   </div>
@@ -689,7 +689,7 @@ export default function FulfillmentSheetView({
                     </div>
                     <label style={{
                       padding: '0.4rem 0.9rem',
-                      backgroundColor: '#047857',
+                      backgroundColor: '#00502A',
                       color: '#FFFFFF',
                       borderRadius: '8px',
                       fontSize: '0.82rem',
@@ -938,7 +938,7 @@ export default function FulfillmentSheetView({
                     gap: '5px',
                     padding: '5px 12px',
                     borderRadius: '8px',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     border: 'none',
                     fontSize: '0.82rem',
@@ -968,7 +968,7 @@ export default function FulfillmentSheetView({
                 <span style={{
                   fontSize: '0.78rem',
                   fontWeight: 600,
-                  color: '#047857',
+                  color: '#00502A',
                   backgroundColor: '#ECFDF5',
                   padding: '2px 8px',
                   borderRadius: '6px',
@@ -1061,7 +1061,7 @@ export default function FulfillmentSheetView({
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  backgroundColor: '#047857',
+                  backgroundColor: '#00502A',
                   color: '#FFFFFF',
                   padding: '0.65rem 1rem',
                   borderRadius: '10px',
@@ -1099,9 +1099,9 @@ export default function FulfillmentSheetView({
               borderRadius: '14px',
               backgroundColor: '#ECFDF5',
               border: '1px solid #A7F3D0',
-              color: '#047857'
+              color: '#00502A'
             }}>
-              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', marginBottom: '4px' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#00502A', marginBottom: '4px' }}>
                 Customer note (checkout)
               </div>
               <div style={{ fontSize: '0.84rem', fontWeight: 600, lineHeight: 1.45 }}>
@@ -1138,7 +1138,7 @@ export default function FulfillmentSheetView({
                   title: 'Order Registered & Hub Queued',
                   subtitle: `Logged ${formattedCreatedDate} · Customer: ${customerName}`,
                   bg: '#ECFDF5',
-                  color: '#047857',
+                  color: '#00502A',
                   border: '#A7F3D0'
                 });
 
@@ -1173,7 +1173,7 @@ export default function FulfillmentSheetView({
                     title: `Delivered by Rider (${assignedRiderName})`,
                     subtitle: `Doorstep photo & GPS verified`,
                     bg: '#ECFDF5',
-                    color: '#047857',
+                    color: '#00502A',
                     border: '#A7F3D0'
                   });
                 } else if (isCancelled) {
@@ -1190,9 +1190,9 @@ export default function FulfillmentSheetView({
                     tag: 'ready',
                     title: 'Ready for Rider Pickup',
                     subtitle: `Packed at hub, waiting for rider assignment`,
-                    bg: '#EFF6FF',
-                    color: '#1D4ED8',
-                    border: '#BFDBFE'
+                    bg: '#F1F5F9',
+                    color: '#334155',
+                    border: '#E2E8F0'
                   });
                 }
 

@@ -156,10 +156,10 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+          <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
             Admin Access Control &amp; Security Roles
           </h2>
-          <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '2px' }}>
+          <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Manage administrator accounts, multi-hub permissions, and security credentials.
           </p>
         </div>
@@ -170,7 +170,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            backgroundColor: '#047857',
+            backgroundColor: '#00502A',
             color: '#FFFFFF',
             fontWeight: 600,
             fontSize: '0.85rem',
@@ -196,7 +196,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
         <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>ADMIN NAME &amp; EMAIL</th>
                 <th style={{ padding: '0.85rem 1rem' }}>SECURITY ROLE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>HUB SCOPE</th>
@@ -209,16 +209,16 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                 <tr key={adm.id} style={{ borderBottom: '1px solid #F3F4F6' }}>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <div style={{ fontWeight: 700, color: '#111827', fontSize: '0.88rem' }}>{adm.name}</div>
-                    <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '1px' }}>{adm.email}</div>
+                    <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '1px' }}>{adm.email}</div>
                   </td>
                   
                   <td style={{ padding: '0.85rem 1rem' }}>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '10px' }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '10px' }}>
                       {adm.role}
                     </span>
                   </td>
 
-                  <td style={{ padding: '0.85rem 1rem', fontSize: '0.82rem', color: '#4B5563', fontWeight: 500 }}>
+                  <td style={{ padding: '0.85rem 1rem', fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                     {adm.hubAccess}
                   </td>
 
@@ -226,7 +226,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                     <span style={{
                       fontSize: '0.78rem',
                       fontWeight: 700,
-                      color: adm.status === 'Active' ? '#059669' : '#DC2626',
+                      color: adm.status === 'Active' ? '#0A6B3C' : '#DC2626',
                       backgroundColor: adm.status === 'Active' ? '#DCFCE7' : '#FEE2E2',
                       padding: '3px 10px',
                       borderRadius: '12px'
@@ -391,7 +391,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                 </button>
                 <button
                   type="submit" disabled={saving}
-                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Save Admin
                 </button>
@@ -439,7 +439,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                   type="text"
                   disabled
                   value={`${editingAdmin.name} (${editingAdmin.email})`}
-                  style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: '#F9FAFB', fontSize: '0.85rem', color: '#6B7280' }}
+                  style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: '#F8FAFC', fontSize: '0.85rem', color: 'var(--text-muted)' }}
                 />
               </div>
 
@@ -478,7 +478,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                 <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
                   Granular Module Permissions
                 </label>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', backgroundColor: '#F9FAFB', padding: '0.85rem', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', backgroundColor: '#F8FAFC', padding: '0.85rem', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
                   {[
                     { id: 'orders', label: 'Orders & Delivery Dispatch' },
                     { id: 'subscriptions', label: 'Subscriptions Management' },
@@ -491,7 +491,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                         type="checkbox"
                         checked={editingAdmin.permissions.includes(p.id)}
                         onChange={() => togglePermission(p.id)}
-                        style={{ accentColor: '#047857', width: '16px', height: '16px' }}
+                        style={{ accentColor: '#00502A', width: '16px', height: '16px' }}
                       />
                       {p.label}
                     </label>
@@ -510,7 +510,7 @@ export default function AdminAccessPage({ showToast, selectedHubId }: AdminAcces
                 <button
                   type="button"
                   onClick={handleSavePermissions} disabled={saving}
-                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Save Security Changes
                 </button>

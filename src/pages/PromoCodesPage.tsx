@@ -145,10 +145,10 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
       
       {/* Page Header */}
       <div>
-        <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-          🎟️ Promo Codes &amp; Coupons Management
+        <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          Promo Codes &amp; Coupons Management
         </h2>
-        <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '2px' }}>
+        <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
           Generate custom promo codes, set discount rules, cart thresholds, usage limits, and view real-time redemption logs.
         </p>
       </div>
@@ -157,9 +157,9 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
       <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.15rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Ticket size={20} style={{ color: '#047857' }} /> Create New Promo Code / Coupon
+            <Ticket size={20} style={{ color: '#00502A' }} /> Create New Promo Code / Coupon
           </h3>
-          <span style={{ fontSize: '0.84rem', color: '#6B7280', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)', fontWeight: 600 }}>
             Syncs live with Mobile App &amp; Web Checkout
           </span>
         </div>
@@ -177,7 +177,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                 placeholder="e.g. WELCOME100, MILK50" 
                 value={newCodeName}
                 onChange={(e) => setNewCodeName(e.target.value)}
-                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.88rem', fontWeight: 600, outline: 'none', backgroundColor: '#F9FAFB' }}
+                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.88rem', fontWeight: 600, outline: 'none', backgroundColor: '#F8FAFC' }}
               />
             </div>
 
@@ -204,7 +204,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                 placeholder={newDiscountType === 'flat' ? 'e.g. 50' : 'e.g. 15'}
                 value={newValue}
                 onChange={(e) => setNewValue(e.target.value)}
-                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.88rem', fontWeight: 600, outline: 'none', color: '#047857' }}
+                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.88rem', fontWeight: 600, outline: 'none', color: '#00502A' }}
               />
             </div>
 
@@ -254,18 +254,18 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             </div>
 
             <div>
-              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '4px' }}>
-                🎯 TARGET SPECIFIC PRODUCT
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#00502A', display: 'block', marginBottom: '4px' }}>
+                TARGET SPECIFIC PRODUCT
               </label>
               <select 
                 value={newTargetProductId}
                 onChange={(e) => setNewTargetProductId(e.target.value)}
-                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #A7F3D0', backgroundColor: '#ECFDF5', fontSize: '0.85rem', outline: 'none', fontWeight: 600, color: '#047857' }}
+                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #A7F3D0', backgroundColor: '#ECFDF5', fontSize: '0.85rem', outline: 'none', fontWeight: 600, color: '#00502A' }}
               >
-                <option value="all">📦 All Catalog Products (Default)</option>
+                <option value="all">All Catalog Products (Default)</option>
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
-                    🥛 {p.name} ({p.unit || 'unit'}) - ₹{p.price}
+                    {p.name} ({p.unit || 'unit'}) - ₹{p.price}
                   </option>
                 ))}
               </select>
@@ -306,7 +306,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                 padding: '0.75rem 1.75rem',
                 borderRadius: '10px',
                 border: 'none',
-                backgroundColor: '#047857',
+                backgroundColor: '#00502A',
                 color: '#FFFFFF',
                 fontSize: '0.88rem',
                 fontWeight: 700,
@@ -314,7 +314,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 2px 4px rgba(4, 120, 87, 0.2)'
+                boxShadow: '0 2px 4px rgba(0, 80, 42, 0.2)'
               }}
             >
               <Plus size={18} /> Generate &amp; Publish Promo Code
@@ -328,14 +328,14 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
       <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-            🎟️ Active Promo Codes Registry ({promoCodes.length})
+            Active Promo Codes Registry ({promoCodes.length})
           </h3>
         </div>
 
         <div className="table-container" style={{ border: '1px solid #E5E7EB', borderRadius: '12px' }}>
           <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>PROMO CODE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>DISCOUNT OFFER</th>
                 <th style={{ padding: '0.85rem 1rem' }}>MIN CART</th>
@@ -349,7 +349,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
             <tbody>
               {promoCodes.map((item) => (
                 <tr key={item.code} style={{ borderBottom: '1px solid #F3F4F6' }}>
-                  <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#047857' }}>
+                  <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#00502A' }}>
                     {item.code}
                   </td>
                   <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#111827' }}>
@@ -358,25 +358,25 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                   <td style={{ padding: '0.85rem 1rem', color: '#374151', fontWeight: 600 }}>
                     ₹{item.minCart}
                   </td>
-                  <td style={{ padding: '0.85rem 1rem', color: '#4B5563', fontSize: '0.8rem', textTransform: 'capitalize' }}>
+                  <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)', fontSize: '0.8rem', textTransform: 'capitalize' }}>
                     {item.purchaseType === 'all' ? 'All Purchases' : item.purchaseType === 'onetime' ? 'One-Time Only' : 'Subscriptions Only'}
                   </td>
-                  <td style={{ padding: '0.85rem 1rem', color: '#4B5563', fontSize: '0.8rem' }}>
+                  <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
                     {item.expiryDate ? `Expires ${item.expiryDate}` : item.validityDays ? `${item.validityDays} Days` : 'No Expiry'}
                   </td>
-                  <td style={{ padding: '0.85rem 1rem', color: '#6B7280' }}>
+                  <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)' }}>
                     <strong>{item.uses || 0}</strong> / {item.maxUsageLimit || 100} (Max {item.perUserLimit || 1}/user)
                   </td>
                   <td style={{ padding: '0.85rem 1rem' }}>
                     <span style={{
                       fontSize: '0.78rem',
                       fontWeight: 600,
-                      color: item.status === 'active' ? '#059669' : '#6B7280',
+                      color: item.status === 'active' ? '#0A6B3C' : '#6B7280',
                       backgroundColor: item.status === 'active' ? '#DCFCE7' : '#F3F4F6',
                       padding: '3px 10px',
                       borderRadius: '12px'
                     }}>
-                      {item.status === 'active' ? '🟢 Active' : '⚪ Paused'}
+                      {item.status === 'active' ? 'Active' : 'Paused'}
                     </span>
                   </td>
                   <td style={{ padding: '0.85rem 1rem' }}>
@@ -389,7 +389,7 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                           fontWeight: 600,
                           borderRadius: '8px',
                           backgroundColor: '#ECFDF5',
-                          color: '#047857',
+                          color: '#00502A',
                           border: '1px solid #A7F3D0',
                           cursor: 'pointer',
                           display: 'inline-flex',
@@ -451,14 +451,14 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
       <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-            📜 Customer Code Redemptions &amp; Usage Audit Log ({redemptionLogs.length})
+            Customer Code Redemptions &amp; Usage Audit Log ({redemptionLogs.length})
           </h3>
         </div>
 
         <div className="table-container" style={{ border: '1px solid #E5E7EB', borderRadius: '12px' }}>
           <table className="admin-table" style={{ width: '100%', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER NAME &amp; CONTACT</th>
                 <th style={{ padding: '0.85rem 1rem' }}>APPLIED PROMO / REFERRAL CODE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>DISCOUNT SAVED (₹)</th>
@@ -472,16 +472,16 @@ export default function PromoCodesPage(_props: PromoCodesPageProps) {
                   <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#111827' }}>
                     {log.customerName} ({log.contact})
                   </td>
-                  <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#047857' }}>
+                  <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#00502A' }}>
                     {log.appliedCode}
                   </td>
-                  <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#059669' }}>
+                  <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#0A6B3C' }}>
                     ₹{log.discountSaved}
                   </td>
-                  <td style={{ padding: '0.85rem 1rem', color: '#4B5563', fontSize: '0.8rem' }}>
+                  <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
                     {log.hub}
                   </td>
-                  <td style={{ padding: '0.85rem 1rem', color: '#6B7280', fontSize: '0.8rem' }}>
+                  <td style={{ padding: '0.85rem 1rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
                     {log.dateTime}
                   </td>
                 </tr>

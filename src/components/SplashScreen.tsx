@@ -112,8 +112,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
 
         {/* Location indicators preview */}
         <div className="splash-locations-preview">
-          <span className="splash-loc-chip">📍 Hosur Hub</span>
-          <span className="splash-loc-chip">📍 Bangalore Hub</span>
+          <span className="splash-loc-chip">Hosur Hub</span>
+          <span className="splash-loc-chip">Bangalore Hub</span>
         </div>
       </div>
     </div>

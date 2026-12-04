@@ -144,9 +144,9 @@ export default function DispatchSystemControlsPage({
           {/* Card Title */}
           <div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              ⚙️ App Operational Hours &amp; Status
+              App Operational Hours &amp; Status
             </h3>
-            <p style={{ fontSize: '0.8rem', color: '#64748B', margin: '4px 0 0 0', lineHeight: 1.45 }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '4px 0 0 0', lineHeight: 1.45 }}>
               Configure default operating hours and manual overrides. Toggling the app status to closed locks all rider dashboard screens in real-time.
             </p>
           </div>
@@ -164,8 +164,8 @@ export default function DispatchSystemControlsPage({
                 style={{
                   padding: '0.75rem 0.6rem',
                   borderRadius: '12px',
-                  border: statusMode === 'auto' ? '2px solid #044E35' : '1px solid #CBD5E1',
-                  backgroundColor: statusMode === 'auto' ? '#044E35' : '#FFFFFF',
+                  border: statusMode === 'auto' ? '2px solid #003A1E' : '1px solid #CBD5E1',
+                  backgroundColor: statusMode === 'auto' ? '#003A1E' : '#FFFFFF',
                   color: statusMode === 'auto' ? '#FFFFFF' : '#334155',
                   fontWeight: 700,
                   fontSize: '0.82rem',
@@ -177,7 +177,7 @@ export default function DispatchSystemControlsPage({
                   boxShadow: statusMode === 'auto' ? '0 4px 12px rgba(4,78,53,0.18)' : 'none'
                 }}
               >
-                ⏰ Auto (Scheduled)
+                Auto (Scheduled)
               </button>
 
               <button
@@ -186,9 +186,9 @@ export default function DispatchSystemControlsPage({
                 style={{
                   padding: '0.75rem 0.6rem',
                   borderRadius: '12px',
-                  border: statusMode === 'force-open' ? '2px solid #059669' : '1px solid #CBD5E1',
+                  border: statusMode === 'force-open' ? '2px solid #0A6B3C' : '1px solid #CBD5E1',
                   backgroundColor: statusMode === 'force-open' ? '#ECFDF5' : '#FFFFFF',
-                  color: statusMode === 'force-open' ? '#047857' : '#334155',
+                  color: statusMode === 'force-open' ? '#00502A' : '#334155',
                   fontWeight: 700,
                   fontSize: '0.82rem',
                   cursor: 'pointer',
@@ -198,7 +198,7 @@ export default function DispatchSystemControlsPage({
                   gap: '6px'
                 }}
               >
-                🟢 Force Open
+                Force Open
               </button>
 
               <button
@@ -219,7 +219,7 @@ export default function DispatchSystemControlsPage({
                   gap: '6px'
                 }}
               >
-                🔴 Force Closed
+                Force Closed
               </button>
 
             </div>
@@ -249,7 +249,7 @@ export default function DispatchSystemControlsPage({
                     backgroundColor: '#F8FAFC'
                   }}
                 />
-                <Clock size={16} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#64748B' }} />
+                <Clock size={16} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
               </div>
             </div>
 
@@ -275,7 +275,7 @@ export default function DispatchSystemControlsPage({
                     backgroundColor: '#F8FAFC'
                   }}
                 />
-                <Clock size={16} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#64748B' }} />
+                <Clock size={16} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
               </div>
             </div>
           </div>
@@ -303,13 +303,13 @@ export default function DispatchSystemControlsPage({
                 resize: 'none'
               }}
             />
-            <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '4px' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
               This notice is displayed to all riders immediately when the app status is closed.
             </div>
 
             {/* Template Suggestions Chips */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '10px' }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>Use Template Suggestions:</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>Use Template Suggestions:</span>
               
               <button
                 type="button"
@@ -325,7 +325,7 @@ export default function DispatchSystemControlsPage({
                   cursor: 'pointer'
                 }}
               >
-                🥛 Morning Over
+                Morning Over
               </button>
 
               <button
@@ -342,7 +342,7 @@ export default function DispatchSystemControlsPage({
                   cursor: 'pointer'
                 }}
               >
-                🔍 Stock Audit
+                Stock Audit
               </button>
 
               <button
@@ -359,7 +359,7 @@ export default function DispatchSystemControlsPage({
                   cursor: 'pointer'
                 }}
               >
-                ⛈ Bad Weather
+                Bad Weather
               </button>
             </div>
           </div>
@@ -369,9 +369,9 @@ export default function DispatchSystemControlsPage({
           {/* Custom Access Override (Rider Exceptions) */}
           <div>
             <h4 style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
-              👤 Custom Access Override (Rider Exceptions)
+              Custom Access Override (Rider Exceptions)
             </h4>
-            <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '3px 0 10px 0' }}>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '3px 0 10px 0' }}>
               Grant specific riders complete access to use the mobile application even when the system is closed.
             </p>
 
@@ -397,7 +397,7 @@ export default function DispatchSystemControlsPage({
               <option value="">-- Select Rider to Grant Access --</option>
               {deliveryAgents.map(a => (
                 <option key={a.id} value={a.id}>
-                  🚴 {a.name} ({a.phone || a.assignedZone || 'Rider'})
+                  {a.name} ({a.phone || a.assignedZone || 'Rider'})
                 </option>
               ))}
             </select>
@@ -405,7 +405,7 @@ export default function DispatchSystemControlsPage({
             {/* Granted Riders List */}
             <div style={{ marginTop: '10px' }}>
               {allowedRiders.length === 0 ? (
-                <div style={{ fontSize: '0.84rem', color: '#94A3B8', fontStyle: 'italic' }}>
+                <div style={{ fontSize: '0.84rem', color: '#5B6475', fontStyle: 'italic' }}>
                   No rider exceptions added yet.
                 </div>
               ) : (
@@ -420,7 +420,7 @@ export default function DispatchSystemControlsPage({
                           borderRadius: '20px',
                           backgroundColor: '#ECFDF5',
                           border: '1px solid #A7F3D0',
-                          color: '#047857',
+                          color: '#00502A',
                           fontSize: '0.84rem',
                           fontWeight: 600,
                           display: 'inline-flex',
@@ -432,7 +432,7 @@ export default function DispatchSystemControlsPage({
                         <button
                           type="button"
                           onClick={() => handleRemoveAccess(riderId)}
-                          style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#047857', padding: 0, display: 'flex' }}
+                          style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#00502A', padding: 0, display: 'flex' }}
                         >
                           <X size={14} />
                         </button>
@@ -450,7 +450,7 @@ export default function DispatchSystemControlsPage({
             onClick={handleSaveConfig}
             disabled={isSaving}
             style={{
-              backgroundColor: '#044E35',
+              backgroundColor: '#003A1E',
               color: '#FFFFFF',
               fontWeight: 700,
               fontSize: '0.92rem',
@@ -476,9 +476,9 @@ export default function DispatchSystemControlsPage({
           
           <div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              🔔 Send In-App Notification (Rider Alert)
+              Send In-App Notification (Rider Alert)
             </h3>
-            <p style={{ fontSize: '0.8rem', color: '#64748B', margin: '4px 0 0 0', lineHeight: 1.45 }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '4px 0 0 0', lineHeight: 1.45 }}>
               Broadcast an instant push notice banner to the top of all active rider mobile screens. Useful for storm warnings, traffic alerts, or urgent announcements.
             </p>
           </div>

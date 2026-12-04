@@ -273,14 +273,14 @@ export default function AllDeliveriesPage({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', textAlign: 'left' }}>
       
       {/* Summary Cards Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         
         {/* Card 1: Total Un-delivered */}
         <div style={{
           backgroundColor: 'var(--bg-card)',
           borderRadius: '14px',
           padding: '0.85rem 1.15rem',
-          borderLeft: '4px solid #047857',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid var(--border-color)',
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)',
@@ -302,7 +302,7 @@ export default function AllDeliveriesPage({
           backgroundColor: 'var(--bg-card)',
           borderRadius: '14px',
           padding: '0.85rem 1.15rem',
-          borderLeft: '4px solid #059669',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid var(--border-color)',
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)',
@@ -311,7 +311,7 @@ export default function AllDeliveriesPage({
           <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             SUBSCRIPTION DELIVERIES
           </div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
+          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#00502A', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {subCount}
           </div>
           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
@@ -324,7 +324,7 @@ export default function AllDeliveriesPage({
           backgroundColor: 'var(--bg-card)',
           borderRadius: '14px',
           padding: '0.85rem 1.15rem',
-          borderLeft: '4px solid #3B82F6',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid var(--border-color)',
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)',
@@ -333,7 +333,7 @@ export default function AllDeliveriesPage({
           <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             ONE-TIME ORDERS
           </div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#2563EB', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
+          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#00502A', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {oneTimeCount}
           </div>
           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
@@ -346,7 +346,7 @@ export default function AllDeliveriesPage({
           backgroundColor: 'var(--bg-card)',
           borderRadius: '14px',
           padding: '0.85rem 1.15rem',
-          borderLeft: '4px solid #F59E0B',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid var(--border-color)',
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)',
@@ -398,7 +398,7 @@ export default function AllDeliveriesPage({
                   borderRadius: '8px',
                   border: dateFilter === d.key ? 'none' : '1px solid var(--border-color)',
                   backgroundColor: dateFilter === d.key ? '#ECFDF5' : 'var(--bg-main)',
-                  color: dateFilter === d.key ? '#047857' : 'var(--text-main)',
+                  color: dateFilter === d.key ? '#00502A' : 'var(--text-main)',
                   fontWeight: 600,
                   fontSize: '0.8rem',
                   cursor: 'pointer'
@@ -417,7 +417,7 @@ export default function AllDeliveriesPage({
               borderRadius: '8px',
               border: '1px solid #A7F3D0',
               backgroundColor: '#ECFDF5',
-              color: '#047857',
+              color: '#00502A',
               fontSize: '0.8rem',
               fontWeight: 600,
               cursor: 'pointer',
@@ -467,8 +467,8 @@ export default function AllDeliveriesPage({
                 style={{
                   padding: '0.35rem 0.75rem',
                   borderRadius: '20px',
-                  border: typeFilter === t.key ? '1px solid #047857' : '1px solid var(--border-color)',
-                  backgroundColor: typeFilter === t.key ? '#047857' : 'var(--bg-main)',
+                  border: typeFilter === t.key ? '1px solid #00502A' : '1px solid var(--border-color)',
+                  backgroundColor: typeFilter === t.key ? '#00502A' : 'var(--bg-main)',
                   color: typeFilter === t.key ? '#FFFFFF' : 'var(--text-main)',
                   fontWeight: 600,
                   fontSize: '0.84rem',
@@ -559,19 +559,19 @@ export default function AllDeliveriesPage({
 
                     {/* Customer */}
                     <td style={{ fontWeight: 600, fontSize: '0.82rem', padding: '0.75rem 0.85rem', verticalAlign: 'middle' }}>
-                      <div style={{ color: '#047857' }}>{item.customerName}</div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '1px' }}>📞 {item.phone}</div>
+                      <div style={{ color: '#00502A' }}>{item.customerName}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '1px' }}>{item.phone}</div>
                     </td>
 
                     {/* Address */}
                     <td style={{ fontSize: '0.84rem', color: 'var(--text-main)', maxWidth: '240px', padding: '0.75rem 0.85rem', verticalAlign: 'middle', lineHeight: 1.3 }}>
                       {item.address}
                       <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                        📍 {hubCodeName}
+                        {hubCodeName}
                       </div>
                       {(item.deliveryInstructions || item.rawObject?.deliveryInstructions) && (
                         <div style={{ marginTop: '4px', fontSize: '0.78rem', fontWeight: 600, color: '#B45309', backgroundColor: '#FEF3C7', border: '1px solid #FDE68A', borderRadius: '6px', padding: '2px 6px', display: 'inline-block' }}>
-                          📝 Note: {item.deliveryInstructions || item.rawObject?.deliveryInstructions}
+                          Note: {item.deliveryInstructions || item.rawObject?.deliveryInstructions}
                         </div>
                       )}
                     </td>
@@ -584,9 +584,9 @@ export default function AllDeliveriesPage({
                     {/* Order Type */}
                     <td style={{ padding: '0.75rem 0.85rem', verticalAlign: 'middle' }}>
                       <span style={{
-                        backgroundColor: item.orderType === 'Subscription' ? '#ECFDF5' : '#EFF6FF',
-                        color: item.orderType === 'Subscription' ? '#047857' : '#2563EB',
-                        border: item.orderType === 'Subscription' ? '1px solid #A7F3D0' : '1px solid #BFDBFE',
+                        backgroundColor: item.orderType === 'Subscription' ? '#ECFDF5' : '#F1F5F9',
+                        color: item.orderType === 'Subscription' ? '#00502A' : '#00502A',
+                        border: item.orderType === 'Subscription' ? '1px solid #A7F3D0' : '1px solid #E2E8F0',
                         padding: '3px 9px',
                         borderRadius: '12px',
                         fontSize: '0.78rem',
@@ -601,7 +601,7 @@ export default function AllDeliveriesPage({
                     <td style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-main)', padding: '0.75rem 0.85rem', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                       <div>{formatDateTimeString(item.rawDate, item.rawObject?.timing)}</div>
                       <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                        📅 Slot: {item.rawObject?.timing === 'evening' ? 'Evening (5-7 PM)' : 'Morning (6-8 AM)'}
+                        Slot: {item.rawObject?.timing === 'evening' ? 'Evening (5-7 PM)' : 'Morning (6-8 AM)'}
                       </div>
                     </td>
 
@@ -630,7 +630,7 @@ export default function AllDeliveriesPage({
                         <option value="">-- Assign Driver --</option>
                         {deliveryAgents.map((agent) => (
                           <option key={agent.id} value={agent.id}>
-                            🛵 {agent.name}
+                            {agent.name}
                           </option>
                         ))}
                       </select>
@@ -640,7 +640,7 @@ export default function AllDeliveriesPage({
                     <td style={{ padding: '0.75rem 0.85rem', verticalAlign: 'middle' }}>
                       <span style={{
                         backgroundColor: item.status === 'outForDelivery' ? '#FEF3C7' : '#ECFDF5',
-                        color: item.status === 'outForDelivery' ? '#D97706' : '#047857',
+                        color: item.status === 'outForDelivery' ? '#D97706' : '#00502A',
                         border: item.status === 'outForDelivery' ? '1px solid #FDE68A' : '1px solid #A7F3D0',
                         padding: '3px 9px',
                         borderRadius: '12px',

@@ -105,10 +105,10 @@ export default function DispatchDeliveryPhotosPage({ selectedHubId, showToast }:
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', textAlign: 'left' }}>
       <div>
-        <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Camera size={22} style={{ color: '#044E35' }} /> Delivery Photos
+        <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <Camera size={22} style={{ color: '#003A1E' }} /> Delivery Photos
         </h2>
-        <p style={{ fontSize: '0.85rem', color: '#64748B', margin: '6px 0 0 0' }}>
+        <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '6px 0 0 0' }}>
           Doorstep photos taken by riders. Kept {PROOF_PHOTO_DAYS} days, then deleted automatically to save database space.
           Only admins and the rider can see them — never the customer.
         </p>
@@ -116,17 +116,17 @@ export default function DispatchDeliveryPhotosPage({ selectedHubId, showToast }:
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <div style={card}>
-          <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#64748B' }}>PHOTOS STORED</div>
+          <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-muted)' }}>PHOTOS STORED</div>
           <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#111827' }}>{stats.count}</div>
-          <div style={{ fontSize: '0.84rem', color: '#64748B' }}>about {Math.round(stats.count * 12 / 1024 * 10) / 10} MB</div>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>about {Math.round(stats.count * 12 / 1024 * 10) / 10} MB</div>
         </div>
         <div style={card}>
-          <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#64748B' }}>OLDEST PHOTO</div>
+          <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-muted)' }}>OLDEST PHOTO</div>
           <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#111827' }}>{stats.oldest ?? '—'}</div>
-          <div style={{ fontSize: '0.84rem', color: '#64748B' }}>auto-delete after {addDays(todayKey(), -PROOF_PHOTO_DAYS)}</div>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>auto-delete after {addDays(todayKey(), -PROOF_PHOTO_DAYS)}</div>
         </div>
         <div style={card}>
-          <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#64748B', marginBottom: 8 }}>DELETE OLDER PHOTOS</div>
+          <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8 }}>DELETE OLDER PHOTOS</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             <input type="date" value={olderThan} max={todayKey()} onChange={(e) => setOlderThan(e.target.value)}
               style={{ padding: '0.5rem', borderRadius: 10, border: '1px solid #CBD5E1' }} />
@@ -151,9 +151,9 @@ export default function DispatchDeliveryPhotosPage({ selectedHubId, showToast }:
         </div>
 
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748B' }}>Loading photos…</div>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading photos…</div>
         ) : photos.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748B' }}>No delivery photos for {date}.</div>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>No delivery photos for {date}.</div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: '0.9rem' }}>
             {photos.map((p) => (
@@ -162,7 +162,7 @@ export default function DispatchDeliveryPhotosPage({ selectedHubId, showToast }:
                   style={{ width: '100%', height: 140, objectFit: 'cover', cursor: 'zoom-in', display: 'block' }} />
                 <div style={{ padding: '0.55rem 0.65rem' }}>
                   <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#111827', wordBreak: 'break-all' }}>{p.id.replace(`${p.date}_`, '')}</div>
-                  <div style={{ fontSize: '0.76rem', color: '#64748B' }}>{p.source} • {p.sizeKb} KB</div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>{p.source} • {p.sizeKb} KB</div>
                   <button type="button" disabled={busy} onClick={() => deleteOne(p)} style={{ ...btn(true), marginTop: 6, padding: '0.35rem 0.6rem', fontSize: '0.8rem' }}>
                     <Trash2 size={12} /> Delete
                   </button>

@@ -21,8 +21,8 @@ function ProofPhotoTableCell({ order, onSelect }: { order: Order; onSelect: (o: 
   if (url) {
     return (
       <div onClick={() => onSelect(order)} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-        <img src={url} alt="Proof" style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #047857' }} />
-        <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>View Photo ✓</span>
+        <img src={url} alt="Proof" style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #00502A' }} />
+        <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#00502A' }}>View Photo ✓</span>
       </div>
     );
   }
@@ -37,8 +37,8 @@ function ProofPhotoTableCell({ order, onSelect }: { order: Order; onSelect: (o: 
 
   return (
     <div onClick={() => onSelect(order)} style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
-      <Camera size={15} style={{ color: '#047857' }} />
-      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#047857' }}>View Details</span>
+      <Camera size={15} style={{ color: '#00502A' }} />
+      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#00502A' }}>View Details</span>
     </div>
   );
 }
@@ -245,7 +245,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
               <h2 style={{ fontSize: '1.35rem', fontWeight: 700, margin: 0, color: '#111827' }}>
                 Delivery receipt &amp; proof #{o.id}
               </h2>
-              <div style={{ fontSize: '0.82rem', color: '#6B7280', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                 Delivered {formatDateWithTime(o.orderDate)} · {isSubOrder ? 'Subscription drop' : 'One-time order'}
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   padding: '0.45rem 0.9rem',
                   borderRadius: '8px',
                   backgroundColor: '#ECFDF5',
-                  color: '#047857',
+                  color: '#00502A',
                   border: '1px solid #A7F3D0',
                   fontWeight: 600,
                   fontSize: '0.8rem',
@@ -339,7 +339,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                     onZoom={setZoomPhoto}
                   />
                   
-                  <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '0.65rem' }}>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.65rem' }}>
                     Captured {formatDateWithTime(o.orderDate)} by {agent?.name || 'rider'}
                   </div>
                 </div>
@@ -352,7 +352,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                 <h3 style={{ fontSize: '1.05rem', fontWeight: 600, margin: '0 0 2px 0', color: '#111827' }}>
                   Empty glass bottles returned
                 </h3>
-                <div style={{ fontSize: '0.82rem', color: '#6B7280' }}>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                   {o.bottlesReturned || 1} of {o.bottlesReturned || 1} expected · fully reconciled
                 </div>
               </div>
@@ -406,7 +406,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                         <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#111827' }}>
                           {item.product?.name || 'Item'}
                         </div>
-                        <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                           {item.quantity} x {item.product?.unit || ''}
                         </div>
                       </div>
@@ -417,7 +417,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   </div>
                 ))
               ) : (
-                <div style={{ fontSize: '0.85rem', color: '#6B7280', marginBottom: '1rem' }}>No items recorded for this drop.</div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>No items recorded for this drop.</div>
               )}
 
               <div style={{ borderTop: '1px solid #F3F4F6', paddingTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.85rem' }}>
@@ -433,10 +433,10 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
 
               <div style={{
                 marginTop: '0.85rem',
-                backgroundColor: '#EFF6FF',
+                backgroundColor: '#F1F5F9',
                 borderRadius: '10px',
                 padding: '0.75rem 1rem',
-                color: '#1E40AF',
+                color: '#334155',
                 fontSize: '0.8rem',
                 fontWeight: 600
               }}>
@@ -468,7 +468,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                       padding: '4px 10px',
                       borderRadius: '6px',
                       backgroundColor: '#ECFDF5',
-                      color: '#047857',
+                      color: '#00502A',
                       border: '1px solid #A7F3D0',
                       fontSize: '0.8rem',
                       fontWeight: 600,
@@ -500,7 +500,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#111827' }}>
                     {customerName}
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#6B7280', marginTop: '1px' }}>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '1px' }}>
                     {customerPhone}
                   </div>
                 </div>
@@ -512,7 +512,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
 
                 return (
                   <div style={{ borderTop: '1px solid var(--border-color, #E2E8F0)', paddingTop: '0.9rem', marginTop: '0.9rem' }}>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#00502A', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
                       DELIVERY ADDRESS DETAILS
                     </div>
                     
@@ -578,7 +578,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                         width: '100%',
                         padding: '0.65rem 1rem',
                         borderRadius: '10px',
-                        backgroundColor: '#047857',
+                        backgroundColor: '#00502A',
                         color: '#FFFFFF',
                         fontSize: '0.82rem',
                         fontWeight: 700,
@@ -611,7 +611,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   height: '42px',
                   borderRadius: '50%',
                   backgroundColor: '#ECFDF5',
-                  color: '#047857',
+                  color: '#00502A',
                   border: '1px solid #A7F3D0',
                   display: 'flex',
                   alignItems: 'center',
@@ -655,7 +655,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                     title: 'Order Registered & Hub Queued',
                     subtitle: `Logged ${formatDateWithTime(o.orderDate)} · Customer: ${customerName}`,
                     bg: '#ECFDF5',
-                    color: '#047857',
+                    color: '#00502A',
                     border: '#A7F3D0'
                   });
 
@@ -695,7 +695,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                         ? `Reason: "${(o as any).cancellationReason || 'Customer unreachable / Delivery issue'}"` 
                         : 'Completed dropoff',
                     bg: isDelivered ? '#ECFDF5' : isCancelled ? '#FEE2E2' : '#F1F5F9',
-                    color: isDelivered ? '#047857' : isCancelled ? '#DC2626' : '#64748B',
+                    color: isDelivered ? '#00502A' : isCancelled ? '#DC2626' : '#64748B',
                     border: isDelivered ? '#A7F3D0' : isCancelled ? '#FCA5A5' : '#E2E8F0'
                   });
 
@@ -815,10 +815,10 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
       {/* Top Action Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main, #0F172A)', margin: 0 }}>
-            📜 Complete Delivery Log History
+          <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main, #0F172A)', margin: 0 }}>
+            Complete Delivery Log History
           </h2>
-          <p style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748B)', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748B)', margin: '2px 0 0 0' }}>
             Full chronological log of all delivered orders in hub.
           </p>
         </div>
@@ -829,7 +829,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            backgroundColor: '#047857',
+            backgroundColor: '#00502A',
             color: '#FFFFFF',
             fontWeight: 600,
             fontSize: '0.82rem',
@@ -848,7 +848,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
         
         {/* Search */}
         <div style={{ position: 'relative', width: '100%', maxWidth: '280px' }}>
-          <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+          <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
           <input 
             type="text"
             placeholder="Search order ID, customer, address..."
@@ -876,7 +876,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   padding: '0.38rem 0.75rem',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color, #CBD5E1)',
-                  backgroundColor: statusFilter === st.id ? (st.id === 'cancelled' ? '#DC2626' : '#047857') : 'var(--bg-card, #FFFFFF)',
+                  backgroundColor: statusFilter === st.id ? (st.id === 'cancelled' ? '#DC2626' : '#00502A') : 'var(--bg-card, #FFFFFF)',
                   color: statusFilter === st.id ? '#FFFFFF' : 'var(--text-main, #475569)',
                   fontWeight: 600,
                   fontSize: '0.82rem',
@@ -903,7 +903,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   padding: '0.38rem 0.75rem',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color, #CBD5E1)',
-                  backgroundColor: filterType === t.id ? '#047857' : 'var(--bg-card, #FFFFFF)',
+                  backgroundColor: filterType === t.id ? '#00502A' : 'var(--bg-card, #FFFFFF)',
                   color: filterType === t.id ? '#FFFFFF' : 'var(--text-main, #475569)',
                   fontWeight: 600,
                   fontSize: '0.82rem',
@@ -932,7 +932,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                   padding: '0.38rem 0.65rem',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color, #CBD5E1)',
-                  backgroundColor: timePreset === p.id && !customDate ? '#0284C7' : 'var(--bg-card, #FFFFFF)',
+                  backgroundColor: timePreset === p.id && !customDate ? '#00502A' : 'var(--bg-card, #FFFFFF)',
                   color: timePreset === p.id && !customDate ? '#FFFFFF' : 'var(--text-main, #475569)',
                   fontWeight: 600,
                   fontSize: '0.82rem',
@@ -952,7 +952,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                 borderRadius: '8px',
                 border: '1px solid var(--border-color, #CBD5E1)',
                 backgroundColor: customDate ? '#ECFDF5' : 'var(--bg-card, #FFFFFF)',
-                color: customDate ? '#047857' : 'var(--text-main, #475569)',
+                color: customDate ? '#00502A' : 'var(--text-main, #475569)',
                 fontWeight: 600,
                 fontSize: '0.82rem',
                 outline: 'none',
@@ -1011,7 +1011,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
 
                   return (
                     <tr key={o.id} style={{ borderBottom: '1px solid var(--border-color, #F1F5F9)' }}>
-                      <td style={{ fontWeight: 700, color: '#047857', padding: '0.85rem 1rem', fontSize: '0.85rem' }}>{o.id}</td>
+                      <td style={{ fontWeight: 700, color: '#00502A', padding: '0.85rem 1rem', fontSize: '0.85rem' }}>{o.id}</td>
                       <td style={{ padding: '0.85rem 1rem' }}>
                         <span style={{
                           padding: '3px 8px',
@@ -1019,7 +1019,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                           fontSize: '0.78rem',
                           fontWeight: 600,
                           backgroundColor: isCancelled ? '#FEE2E2' : '#ECFDF5',
-                          color: isCancelled ? '#DC2626' : '#047857',
+                          color: isCancelled ? '#DC2626' : '#00502A',
                           border: `1px solid ${isCancelled ? '#FCA5A5' : '#A7F3D0'}`
                         }}>
                           {isCancelled ? 'Cancelled' : 'Delivered'}
@@ -1045,7 +1045,7 @@ export default function DeliveredHistoryPage({ orders, users, deliveryAgents, on
                             padding: '0.35rem 0.75rem',
                             fontSize: '0.82rem',
                             fontWeight: 600,
-                            backgroundColor: '#047857',
+                            backgroundColor: '#00502A',
                             color: '#FFFFFF',
                             border: 'none',
                             borderRadius: '8px',

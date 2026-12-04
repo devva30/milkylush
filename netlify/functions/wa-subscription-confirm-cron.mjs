@@ -3,10 +3,10 @@
 // Runs often rather than daily: a confirmation is only reassuring if it arrives
 // while the customer still remembers subscribing.
 
-// Subscriptions live under each hub (hubs/{hubId}/subscriptions), not in one
-// top-level collection, so this reads the collection group: every subscription
-// in every hub, without needing to know which hubs exist.
+// Subscriptions live under each hub (hubs/{hubId}/subscriptions). Only recently
+// created ones are read, hub by hub.
 import { connect, getAutomations } from '../lib/firestore.mjs';
+import { recentSince, hubRefs, usersById, customerIdOf } from '../lib/records.mjs';
 import { templateSpec, sendTemplate, normalizePhone, apiKey, campaignId } from '../lib/getgabs.mjs';
 
 // A scheduled function is stopped after 30 seconds and one send to Getgabs takes
@@ -55,12 +55,12 @@ export default async () => {
   const db = await connect();
   const settingsRef = db.collection(SETTINGS_PATH[0]).doc(SETTINGS_PATH[1]);
   const settings = await settingsRef.get();
-  const subs = await db.collectionGroup('subscriptions').get();
 
   // First ever run: every subscription that already exists predates this
   // feature and must not be confirmed retrospectively. Marking them is what
   // stops one run messaging the entire customer base.
   if (!settings.exists || settings.data()?.initialized !== true) {
+    const subs = await db.collectionGroup('subscriptions').get(); // the one time all are read
     let marked = 0;
     for (const snap of subs.docs) {
       const sub = snap.data();
@@ -82,15 +82,17 @@ export default async () => {
     return;
   }
 
-  const pending = subs.docs.filter((snap) => readyToConfirm(snap.data())).slice(0, MAX_PER_RUN);
+  const since = recentSince();
+  const perHub = await Promise.all(
+    (await hubRefs(db)).map((hub) => hub.collection('subscriptions').where('createdAt', '>=', since).get())
+  );
+  const pending = perHub.flatMap((q) => q.docs).filter((snap) => readyToConfirm(snap.data())).slice(0, MAX_PER_RUN);
   if (pending.length === 0) {
     console.log('no new subscriptions to confirm');
     return;
   }
 
-  const users = await db.collection('users').get();
-  const userById = new Map();
-  users.forEach((u) => userById.set(u.id, u.data()));
+  const userById = await usersById(db, pending.map((snap) => customerIdOf(snap.data())));
 
   let spec;
   try {
@@ -102,14 +104,14 @@ export default async () => {
 
   for (const snap of pending) {
     const sub = snap.data();
-    const user = userById.get(sub.userId);
+    const user = userById.get(customerIdOf(sub));
     const phone = normalizePhone(user?.phone || user?.phoneNumber || user?.mobile || sub.customerPhone);
     const name = user?.name || sub.customerName || 'Valued Customer';
 
     if (!phone) {
       // Some subscriptions point at a userId with no matching customer record.
       await snap.ref.set( { confirmationWhatsappStatus: 'no_phone' }, { merge: true });
-      console.warn(`skipping ${snap.id}: no phone for user ${sub.userId}`);
+      console.warn(`skipping ${snap.id}: no phone for user ${customerIdOf(sub)}`);
       continue;
     }
 
@@ -155,4 +157,4 @@ export default async () => {
   }
 };
 
-export const config = { schedule: '*/5 * * * *' };
+export const config = { schedule: '*/10 * * * *' };

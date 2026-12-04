@@ -4,10 +4,10 @@
 // calendar day, not to the minute, and sending it at a civil hour matters more
 // than sending it promptly. 03:30 UTC is 09:00 IST.
 
-// Subscriptions live under each hub (hubs/{hubId}/subscriptions), not in one
-// top-level collection, so this reads the collection group: every subscription
-// in every hub, without needing to know which hubs exist.
+// Subscriptions live under each hub (hubs/{hubId}/subscriptions). Only active
+// ones are read, hub by hub, and then only the customers who are due.
 import { connect, getAutomations } from '../lib/firestore.mjs';
+import { hubRefs, usersById, customerIdOf } from '../lib/records.mjs';
 import { templateSpec, sendTemplate, normalizePhone, apiKey, campaignId } from '../lib/getgabs.mjs';
 
 // A scheduled function is stopped after 30 seconds and one send to Getgabs takes
@@ -39,20 +39,11 @@ export default async () => {
   const today = startOfDay(new Date());
   const daysBefore = Number(rule.daysBefore) || 1;
 
-  const [subs, users] = await Promise.all([
-    db.collectionGroup('subscriptions').get(),
-    db.collection('users').get(),
-  ]);
+  const perHub = await Promise.all(
+    (await hubRefs(db)).map((hub) => hub.collection('subscriptions').where('status', '==', 'active').get())
+  );
 
-  const phoneOf = new Map();
-  const nameOf = new Map();
-  users.forEach((u) => {
-    const d = u.data();
-    phoneOf.set(u.id, d.phone || d.phoneNumber || d.mobile || '');
-    nameOf.set(u.id, d.name || 'Valued Customer');
-  });
-
-  const due = subs.docs.filter((snap) => {
+  const due = perHub.flatMap((q) => q.docs).filter((snap) => {
     const s = snap.data();
     if (s.status !== 'active') return false;
 
@@ -78,13 +69,17 @@ export default async () => {
     return;
   }
 
-  for (const snap of due.slice(0, MAX_PER_RUN)) {
+  const batch = due.slice(0, MAX_PER_RUN);
+  const userById = await usersById(db, batch.map((snap) => customerIdOf(snap.data())));
+
+  for (const snap of batch) {
     const sub = snap.data();
-    const phone = normalizePhone(phoneOf.get(sub.userId) || sub.customerPhone);
+    const user = userById.get(customerIdOf(sub));
+    const phone = normalizePhone(user?.phone || user?.phoneNumber || user?.mobile || sub.customerPhone);
 
     if (!phone) {
       // 12 of these subscriptions point at a userId with no customer record.
-      console.warn(`skipping ${snap.id}: no phone for user ${sub.userId}`);
+      console.warn(`skipping ${snap.id}: no phone for user ${customerIdOf(sub)}`);
       continue;
     }
 
@@ -98,7 +93,7 @@ export default async () => {
     });
     if (!claimed) continue;
 
-    const name = nameOf.get(sub.userId) || sub.customerName;
+    const name = user?.name || sub.customerName || 'Valued Customer';
 
     // The template carries one body variable, which Getgabs' own example fills
     // with a number of days.

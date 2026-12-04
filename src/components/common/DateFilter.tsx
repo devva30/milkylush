@@ -34,7 +34,7 @@ const pill = (active: boolean): React.CSSProperties => ({
   padding: '0.38rem 0.65rem',
   borderRadius: '8px',
   border: '1px solid var(--border-color)',
-  backgroundColor: active ? '#0284C7' : 'var(--bg-main)',
+  backgroundColor: active ? '#00502A' : 'var(--bg-main)',
   color: active ? '#FFFFFF' : 'var(--text-main)',
   fontWeight: 600,
   fontSize: '0.84rem',
@@ -46,7 +46,7 @@ const dateInput = (active: boolean): React.CSSProperties => ({
   borderRadius: '8px',
   border: '1px solid var(--border-color)',
   backgroundColor: active ? '#ECFDF5' : 'var(--bg-main)',
-  color: active ? '#047857' : 'var(--text-main)',
+  color: active ? '#00502A' : 'var(--text-main)',
   fontWeight: 600,
   fontSize: '0.84rem',
   outline: 'none',
@@ -60,10 +60,12 @@ interface DateFilterProps {
   presets?: Preset[];
   /** Show from/to inputs (range) instead of one date input. */
   allowRange?: boolean;
+  /** Offer the quick choices as one dropdown instead of a row of buttons. */
+  asDropdown?: boolean;
 }
 
 export function DateFilter({
-  value, onChange, presets = ['yesterday', 'today', 'tomorrow'], allowRange = false,
+  value, onChange, presets = ['yesterday', 'today', 'tomorrow'], allowRange = false, asDropdown = false,
 }: DateFilterProps) {
   const activePreset = presets.find((p) => {
     const r = presetRange(p);
@@ -72,7 +74,17 @@ export function DateFilter({
 
   return (
     <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
-      {presets.map((p) => (
+      {asDropdown ? (
+        <select
+          aria-label="Dates"
+          value={activePreset ?? ''}
+          onChange={(e) => e.target.value && onChange(presetRange(e.target.value as Preset))}
+          style={dateInput(false)}
+        >
+          {!activePreset && <option value="">Chosen dates</option>}
+          {presets.map((p) => <option key={p} value={p}>{LABELS[p]}</option>)}
+        </select>
+      ) : presets.map((p) => (
         <button key={p} type="button" style={pill(activePreset === p)} onClick={() => onChange(presetRange(p))}>
           {LABELS[p]}
         </button>

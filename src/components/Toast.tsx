@@ -14,7 +14,7 @@ export const Toast: React.FC<ToastProps> = ({ toast, onClose }) => {
       case 'error':
         return '#EF4444';
       case 'info':
-        return '#3B82F6';
+        return '#0A6B3C';
       case 'success':
       default:
         return '#10B981';

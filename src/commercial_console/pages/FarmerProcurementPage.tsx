@@ -199,7 +199,7 @@ export default function FarmerProcurementPage({
       {/* Top Banner Header */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #166534 0%, #047857 100%)',
+          background: 'linear-gradient(135deg, #166534 0%, #00502A 100%)',
           borderRadius: '20px',
           padding: '1.5rem 2rem',
           color: '#FFFFFF',
@@ -277,7 +277,7 @@ export default function FarmerProcurementPage({
               <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1E293B' }}>
                 Partner Farmers &amp; Dairy Sellers Directory ({displayFarmers.length} Registered)
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Realtime Firestore collection: farmers</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Realtime Firestore collection: farmers</div>
             </div>
 
             <button
@@ -292,7 +292,7 @@ export default function FarmerProcurementPage({
 
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: '#475569' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>FARMER CODE</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>FARMER NAME</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>PHONE NUMBER</th>
@@ -306,8 +306,8 @@ export default function FarmerProcurementPage({
                 <tr key={f.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#166534' }}>{f.code}</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#1E293B' }}>{f.name}</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{f.phone}</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#475569' }}>{f.village}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{f.phone}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{f.village}</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#166534' }}>{f.dailySupplyLiters} Liters / day</td>
                   <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                     <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '4px 10px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: 700 }}>
@@ -328,9 +328,9 @@ export default function FarmerProcurementPage({
           </div>
 
           <form onSubmit={handleSaveMilkPurchase}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+            <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Select Farmer</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Select Farmer</label>
                 <select
                   value={selectedFarmerId}
                   onChange={(e) => setSelectedFarmerId(e.target.value)}
@@ -343,7 +343,7 @@ export default function FarmerProcurementPage({
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Quantity (Liters)</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Quantity (Liters)</label>
                 <input
                   type="number"
                   value={milkLiters}
@@ -353,7 +353,7 @@ export default function FarmerProcurementPage({
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Fat %</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Fat %</label>
                 <input
                   type="number"
                   step="0.1"
@@ -364,7 +364,7 @@ export default function FarmerProcurementPage({
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>SNF %</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>SNF %</label>
                 <input
                   type="number"
                   step="0.1"
@@ -378,14 +378,14 @@ export default function FarmerProcurementPage({
             {/* Calculated Realtime Payout Box */}
             <div style={{ backgroundColor: '#ECFDF5', padding: '1.25rem', borderRadius: '14px', border: '1px solid #A7F3D0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857' }}>QUALITY CALCULATED RATE</div>
+                <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#00502A' }}>QUALITY CALCULATED RATE</div>
                 <div style={{ fontSize: '1.4rem', fontWeight: 700, color: '#166534' }}>
                   ₹{currentRate.toFixed(2)} / Liter
                 </div>
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857' }}>TOTAL FARMER PAYOUT</div>
+                <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#00502A' }}>TOTAL FARMER PAYOUT</div>
                 <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#166534' }}>
                   ₹{currentTotalPayout.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                 </div>
@@ -410,7 +410,7 @@ export default function FarmerProcurementPage({
 
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: '#475569' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>DATE</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>FARMER</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>QUANTITY (L)</th>
@@ -422,10 +422,10 @@ export default function FarmerProcurementPage({
             <tbody>
               {displayProcurements.map((p) => (
                 <tr key={p.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '0.75rem 1rem', color: '#64748B', fontWeight: 600 }}>{formatDay(p.date)}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>{formatDay(p.date)}</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#1E293B' }}>{p.farmerName} ({p.farmerCode})</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#166534' }}>{p.quantityLiters} L</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#475569' }}>Fat {p.fatPercent}% | SNF {p.snfPercent}%</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>Fat {p.fatPercent}% | SNF {p.snfPercent}%</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600 }}>₹{p.ratePerLiter}</td>
                   <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#166534' }}>₹{p.totalPayout.toLocaleString()}</td>
                 </tr>
@@ -445,7 +445,7 @@ export default function FarmerProcurementPage({
 
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: '#475569' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>STAFF NAME</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>ASSIGNED ROUTE</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>PHONE NUMBER</th>
@@ -454,14 +454,14 @@ export default function FarmerProcurementPage({
             </thead>
             <tbody>
               {collectors.length === 0 && (
-                <tr><td colSpan={4} style={{ padding: '1rem', textAlign: 'center', color: '#64748B' }}>No milk purchases logged yet.</td></tr>
+                <tr><td colSpan={4} style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>No milk purchases logged yet.</td></tr>
               )}
               {[...collectors
 ].map((c) => (
                 <tr key={c.name} style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#1E293B' }}>{c.name}</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{c.route}</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#475569' }}>{c.phone}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{c.route}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{c.phone}</td>
                   <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#166534' }}>{c.qty}</td>
                 </tr>
               ))}
@@ -478,7 +478,7 @@ export default function FarmerProcurementPage({
 
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', textAlign: 'center' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', color: '#475569' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem', fontWeight: 700, textAlign: 'left' }}>FAT % \ SNF %</th>
                 <th style={{ padding: '0.75rem', fontWeight: 700 }}>8.0% SNF</th>
                 <th style={{ padding: '0.75rem', fontWeight: 700 }}>8.3% SNF</th>
@@ -497,7 +497,7 @@ export default function FarmerProcurementPage({
                   <td style={{ padding: '0.75rem', fontWeight: 700, color: '#166534', textAlign: 'left' }}>{row.fat}</td>
                   <td style={{ padding: '0.75rem', fontWeight: 600 }}>₹{row.r1.toFixed(1)}</td>
                   <td style={{ padding: '0.75rem', fontWeight: 600 }}>₹{row.r2.toFixed(1)}</td>
-                  <td style={{ padding: '0.75rem', fontWeight: 700, color: '#059669', backgroundColor: '#ECFDF5' }}>₹{row.r3.toFixed(1)}</td>
+                  <td style={{ padding: '0.75rem', fontWeight: 700, color: '#0A6B3C', backgroundColor: '#ECFDF5' }}>₹{row.r3.toFixed(1)}</td>
                   <td style={{ padding: '0.75rem', fontWeight: 600 }}>₹{row.r4.toFixed(1)}</td>
                 </tr>
               ))}
@@ -514,7 +514,7 @@ export default function FarmerProcurementPage({
 
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: '#475569' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>TRANSACTION ID</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>FARMER</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>PAYMENT METHOD</th>
@@ -527,7 +527,7 @@ export default function FarmerProcurementPage({
                 <tr key={`due-${f.id}`} style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#D97706' }}>{dues[f.id].count} unpaid purchase(s)</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#1E293B' }}>{f.name} ({f.code})</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{f.bankAccount ? `A/c ${f.bankAccount}` : '—'}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{f.bankAccount ? `A/c ${f.bankAccount}` : '—'}</td>
                   <td style={{ padding: '0.75rem 1rem' }}>
                     <button type="button" disabled={busy} onClick={() => handlePayFarmer(f.id, f.name)}
                       style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem', border: '1px solid #FDE68A', cursor: 'pointer' }}>
@@ -541,7 +541,7 @@ export default function FarmerProcurementPage({
                 <tr key={p.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#166534' }}>{p.paidAt ? formatDateTime(p.paidAt) : '—'}</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#1E293B' }}>{p.farmerName} ({p.farmerId})</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{p.method}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{p.method}</td>
                   <td style={{ padding: '0.75rem 1rem' }}>
                     <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem' }}>SETTLED</span>
                   </td>
@@ -549,7 +549,7 @@ export default function FarmerProcurementPage({
                 </tr>
               ))}
               {payments.data.length === 0 && Object.keys(dues).length === 0 && (
-                <tr><td colSpan={5} style={{ padding: '1rem', textAlign: 'center', color: '#64748B' }}>No farmer dues or payouts yet.</td></tr>
+                <tr><td colSpan={5} style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>No farmer dues or payouts yet.</td></tr>
               )}
             </tbody>
           </table>
@@ -562,34 +562,34 @@ export default function FarmerProcurementPage({
           <div style={{ backgroundColor: '#FFFFFF', borderRadius: '20px', padding: '1.75rem', width: '100%', maxWidth: '480px', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #E2E8F0', paddingBottom: '0.75rem' }}>
               <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#166534' }}>Register New Partner Farmer</div>
-              <button type="button" onClick={() => setIsAddFarmerModalOpen(false)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#64748B' }}>
+              <button type="button" onClick={() => setIsAddFarmerModalOpen(false)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}>
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleSaveFarmer} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Farmer Code</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Farmer Code</label>
                 <input type="text" value={farmerCode} readOnly onChange={(e) => setFarmerCode(e.target.value)} style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }} />
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Farmer Full Name</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Farmer Full Name</label>
                 <input type="text" placeholder="e.g. Ramesh Gowda" value={farmerName} onChange={(e) => setFarmerName(e.target.value)} style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }} />
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Phone Number</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Phone Number</label>
                 <input type="text" placeholder="10-digit mobile number" value={farmerPhone} onChange={(e) => setFarmerPhone(e.target.value)} style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }} />
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Village / Center</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Village / Center</label>
                 <input type="text" value={farmerVillage} onChange={(e) => setFarmerVillage(e.target.value)} style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }} />
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Expected Daily Supply (Liters)</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Expected Daily Supply (Liters)</label>
                 <input type="number" value={dailySupply} onChange={(e) => setDailySupply(e.target.value)} style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }} />
               </div>
 

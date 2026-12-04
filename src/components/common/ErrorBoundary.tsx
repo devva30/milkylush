@@ -60,7 +60,7 @@ export class ErrorBoundary extends Component<Props, State> {
             {this.props.fallbackTitle || 'Component Render Issue'}
           </h3>
           
-          <p style={{ fontSize: '0.84rem', color: '#64748B', margin: '0 0 1.25rem 0', lineHeight: 1.4 }}>
+          <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '0 0 1.25rem 0', lineHeight: 1.4 }}>
             {this.state.error?.message || 'An unexpected rendering error occurred. Click below to reload this section.'}
           </p>
 
@@ -72,7 +72,7 @@ export class ErrorBoundary extends Component<Props, State> {
               gap: '6px',
               padding: '0.55rem 1.15rem',
               borderRadius: '10px',
-              backgroundColor: '#047857',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               fontWeight: 600,
               fontSize: '0.82rem',

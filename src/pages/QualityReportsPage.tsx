@@ -135,10 +135,10 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
       {/* Top Action Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main, #0F172A)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShieldCheck size={24} style={{ color: '#047857' }} /> Milk Quality & Lab Audit Reports
+          <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main, #0F172A)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <ShieldCheck size={24} style={{ color: '#00502A' }} /> Milk Quality & Lab Audit Reports
           </h2>
-          <p style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748B)', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted, #64748B)', margin: '2px 0 0 0' }}>
             Publish lab purity certificates, Fat %, SNF %, and antibiotic-free test audits for mobile app customers.
           </p>
         </div>
@@ -149,7 +149,7 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            backgroundColor: '#047857',
+            backgroundColor: '#00502A',
             color: '#FFFFFF',
             fontWeight: 600,
             fontSize: '0.82rem',
@@ -166,7 +166,7 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
       {/* Filter & Search Bar */}
       <div style={{ backgroundColor: 'var(--bg-card, #FFFFFF)', borderRadius: '16px', padding: '1rem', border: '1px solid var(--border-color, #E2E8F0)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <div style={{ position: 'relative', width: '100%', maxWidth: '320px' }}>
-          <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+          <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
           <input
             type="text"
             placeholder="Search report title, lab name..."
@@ -207,7 +207,7 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
                     fontSize: '0.78rem',
                     fontWeight: 700,
                     backgroundColor: r.active ? '#ECFDF5' : '#F1F5F9',
-                    color: r.active ? '#047857' : '#64748B',
+                    color: r.active ? '#00502A' : '#64748B',
                     border: r.active ? '1px solid #A7F3D0' : '1px solid #E2E8F0'
                   }}>
                     {r.active ? 'ACTIVE ON MOBILE APP' : 'INACTIVE'}
@@ -238,8 +238,8 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
                 {/* Key Metrics */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', marginBottom: '1rem' }}>
                   <div style={{ backgroundColor: '#ECFDF5', borderRadius: '8px', padding: '6px', textAlign: 'center' }}>
-                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#047857' }}>FAT</div>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#047857' }}>{r.fat}</div>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#00502A' }}>FAT</div>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#00502A' }}>{r.fat}</div>
                   </div>
                   <div style={{ backgroundColor: '#FEF3C7', borderRadius: '8px', padding: '6px', textAlign: 'center' }}>
                     <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#B45309' }}>SNF</div>
@@ -263,7 +263,7 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
                     gap: '6px',
                     fontSize: '0.82rem',
                     fontWeight: 600,
-                    color: '#047857',
+                    color: '#00502A',
                     textDecoration: 'underline'
                   }}
                 >
@@ -379,7 +379,7 @@ export default function QualityReportsPage({ selectedHubId, showToast }: Quality
               </button>
               <button
                 onClick={handleSaveReport}
-                style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
+                style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
               >
                 Save Report
               </button>

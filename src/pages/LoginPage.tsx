@@ -59,7 +59,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
     <div style={{
       minHeight: '100vh',
       width: '100%',
-      background: 'linear-gradient(135deg, #ECFDF5 0%, #F4F8F5 45%, #FFFFFF 100%)',
+      background: 'var(--bg-main)',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -102,7 +102,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
         </h2>
         <p style={{
           fontSize: '0.88rem',
-          color: '#6B7280',
+          color: 'var(--text-muted)',
           margin: '0 0 1.5rem 0',
           lineHeight: '1.4',
           fontWeight: 500
@@ -123,7 +123,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
             fontWeight: 600,
             textAlign: 'left'
           }}>
-            ⚠️ {errorMessage}
+            {errorMessage}
           </div>
         )}
 
@@ -133,7 +133,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
           {/* Step 1: Select Location Branch */}
           <div style={{ width: '100%' }}>
             <label style={{
-              color: '#047857',
+              color: '#00502A',
               fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.06em',
@@ -154,12 +154,12 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                 style={{
                   padding: '0.95rem 0.85rem',
                   borderRadius: '16px',
-                  border: isHosur ? '2px solid #047857' : '1px solid #CBD5E1',
+                  border: isHosur ? '2px solid #00502A' : '1px solid #CBD5E1',
                   backgroundColor: isHosur ? '#ECFDF5' : '#F8FAFC',
                   cursor: 'pointer',
                   transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
                   transform: isHosur ? 'translateY(-2px)' : 'none',
-                  boxShadow: isHosur ? '0 6px 16px rgba(4, 120, 87, 0.15)' : 'none',
+                  boxShadow: isHosur ? '0 6px 16px rgba(0, 80, 42, 0.15)' : 'none',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '3px',
@@ -174,7 +174,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                     width: '18px',
                     height: '18px',
                     borderRadius: '50%',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
@@ -183,11 +183,11 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                     <Check size={12} strokeWidth={3} />
                   </div>
                 )}
-                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: isHosur ? '#047857' : '#1E293B', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: isHosur ? '#00502A' : '#1E293B', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   {/* Green Location Pin Icon */}
-                  <MapPin size={16} style={{ color: '#059669' }} /> Hosur
+                  <MapPin size={16} style={{ color: '#0A6B3C' }} /> Hosur
                 </div>
-                <div style={{ fontSize: '0.8rem', color: isHosur ? '#059669' : '#64748B', fontWeight: 500 }}>
+                <div style={{ fontSize: '0.8rem', color: isHosur ? '#0A6B3C' : '#64748B', fontWeight: 500 }}>
                   Hosur Central Hub (TN)
                 </div>
               </div>
@@ -201,12 +201,12 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                 style={{
                   padding: '0.95rem 0.85rem',
                   borderRadius: '16px',
-                  border: !isHosur ? '2px solid #047857' : '1px solid #CBD5E1',
+                  border: !isHosur ? '2px solid #00502A' : '1px solid #CBD5E1',
                   backgroundColor: !isHosur ? '#ECFDF5' : '#F8FAFC',
                   cursor: 'pointer',
                   transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
                   transform: !isHosur ? 'translateY(-2px)' : 'none',
-                  boxShadow: !isHosur ? '0 6px 16px rgba(4, 120, 87, 0.15)' : 'none',
+                  boxShadow: !isHosur ? '0 6px 16px rgba(0, 80, 42, 0.15)' : 'none',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '3px',
@@ -221,7 +221,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                     width: '18px',
                     height: '18px',
                     borderRadius: '50%',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
@@ -230,11 +230,11 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                     <Check size={12} strokeWidth={3} />
                   </div>
                 )}
-                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: !isHosur ? '#047857' : '#1E293B', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: !isHosur ? '#00502A' : '#1E293B', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   {/* Green Location Pin Icon */}
-                  <MapPin size={16} style={{ color: '#059669' }} /> Bangalore
+                  <MapPin size={16} style={{ color: '#0A6B3C' }} /> Bangalore
                 </div>
-                <div style={{ fontSize: '0.8rem', color: !isHosur ? '#059669' : '#64748B', fontWeight: 500 }}>
+                <div style={{ fontSize: '0.8rem', color: !isHosur ? '#0A6B3C' : '#64748B', fontWeight: 500 }}>
                   Electronic City Hub (KA)
                 </div>
               </div>
@@ -245,7 +245,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
           {/* Step 2: Email Input */}
           <div style={{ width: '100%' }}>
             <label style={{
-              color: '#475569',
+              color: 'var(--text-muted)',
               fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.06em',
@@ -261,7 +261,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                 left: '14px',
                 top: '50%',
                 transform: 'translateY(-50%)',
-                color: '#94A3B8'
+                color: '#5B6475'
               }} />
               <input 
                 type="text" 
@@ -287,7 +287,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
           {/* Step 3: Password Input */}
           <div style={{ width: '100%' }}>
             <label style={{
-              color: '#475569',
+              color: 'var(--text-muted)',
               fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.06em',
@@ -303,7 +303,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                 left: '14px',
                 top: '50%',
                 transform: 'translateY(-50%)',
-                color: '#94A3B8'
+                color: '#5B6475'
               }} />
               <input 
                 type={showPassword ? 'text' : 'password'}
@@ -333,7 +333,7 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
                   transform: 'translateY(-50%)',
                   background: 'none',
                   border: 'none',
-                  color: '#94A3B8',
+                  color: '#5B6475',
                   cursor: 'pointer',
                   padding: '4px'
                 }}
@@ -353,13 +353,13 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
               width: '100%',
               padding: '1rem',
               borderRadius: '16px',
-              backgroundColor: btnHover ? '#065F46' : '#047857',
+              backgroundColor: btnHover ? '#00421F' : '#00502A',
               color: '#FFFFFF',
               fontWeight: 700,
               fontSize: '1rem',
               border: 'none',
               cursor: isLoading ? 'wait' : 'pointer',
-              boxShadow: btnHover ? '0 12px 28px rgba(4, 120, 87, 0.45)' : '0 8px 22px rgba(4, 120, 87, 0.35)',
+              boxShadow: btnHover ? '0 12px 28px rgba(0, 80, 42, 0.45)' : '0 8px 22px rgba(0, 80, 42, 0.35)',
               marginTop: '0.5rem',
               display: 'flex',
               alignItems: 'center',
@@ -387,13 +387,13 @@ export default function LoginPage({ onLoginSuccess, showToast, selectedHubId, on
         <div style={{
           marginTop: '1.75rem',
           fontSize: '0.84rem',
-          color: '#64748B',
+          color: 'var(--text-muted)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           gap: '6px'
         }}>
-          <ShieldCheck size={14} style={{ color: '#047857' }} />
+          <ShieldCheck size={14} style={{ color: '#00502A' }} />
           <span>MilkyLush Operations Console</span>
         </div>
 

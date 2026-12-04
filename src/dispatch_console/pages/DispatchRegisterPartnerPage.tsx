@@ -135,17 +135,17 @@ export default function DispatchRegisterPartnerPage({
             border: '1px solid #E2E8F0',
             fontWeight: 600,
             fontSize: '0.82rem',
-            color: '#475569',
+            color: 'var(--text-muted)',
             cursor: 'pointer',
             marginBottom: '0.75rem'
           }}
         >
           <ArrowLeft size={16} /> Back to Delivery Partners
         </button>
-        <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-          ➕ Register New Delivery Partner
+        <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+          Register New Delivery Partner
         </h2>
-        <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+        <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
           Create a rider account. This will save their credentials directly to the Firebase database for app login.
         </p>
       </div>
@@ -284,7 +284,7 @@ export default function DispatchRegisterPartnerPage({
                 alignItems: 'center',
                 gap: '8px'
               }}>
-                <span>📍 {targetHubName}</span>
+                <span>{targetHubName}</span>
               </div>
             </div>
 
@@ -292,7 +292,7 @@ export default function DispatchRegisterPartnerPage({
               type="submit"
               disabled={isSaving}
               style={{
-                backgroundColor: '#044E35',
+                backgroundColor: '#003A1E',
                 color: '#FFFFFF',
                 fontWeight: 600,
                 fontSize: '0.9rem',
@@ -315,7 +315,7 @@ export default function DispatchRegisterPartnerPage({
           
           <div style={{ backgroundColor: '#FFFBEB', borderRadius: '16px', padding: '1.25rem', border: '1px solid #FDE68A' }}>
             <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#92400E', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
-              💡 Registration Tips
+              Registration Tips
             </h4>
             <ul style={{ margin: '10px 0 0 0', paddingLeft: '18px', fontSize: '0.8rem', color: '#78350F', lineHeight: '1.5' }}>
               <li>Double check mobile phone number accuracy for SMS dispatches.</li>
@@ -326,9 +326,9 @@ export default function DispatchRegisterPartnerPage({
 
           <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.25rem', border: '1px solid #E2E8F0' }}>
             <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={18} style={{ color: '#047857' }} /> Security & Access
+              <ShieldCheck size={18} style={{ color: '#00502A' }} /> Security & Access
             </h4>
-            <p style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '6px', lineHeight: '1.4' }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '6px', lineHeight: '1.4' }}>
               Accounts created here automatically sync with Firestore real-time rules, isolating dispatch routes by Hub ID.
             </p>
           </div>
@@ -350,32 +350,32 @@ export default function DispatchRegisterPartnerPage({
           }}>
             <button
               onClick={() => { setCreatedPartner(null); onBack(); }}
-              style={{ position: 'absolute', top: '16px', right: '16px', border: 'none', background: 'none', cursor: 'pointer', color: '#64748B' }}
+              style={{ position: 'absolute', top: '16px', right: '16px', border: 'none', background: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
             >
               <X size={20} />
             </button>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem' }}>
-              <div style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: '#DCFCE7', color: '#047857', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: '#DCFCE7', color: '#00502A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <CheckCircle size={24} />
               </div>
               <div>
                 <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#111827', margin: 0 }}>
                   Partner Account Registered!
                 </h3>
-                <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0 }}>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: 0 }}>
                   Share credentials with {createdPartner.name} via WhatsApp, SMS, or Email.
                 </p>
               </div>
             </div>
 
             {/* Credentials Card Preview */}
-            <div style={{ backgroundColor: '#F8FAFC', border: '1px dashed #047857', borderRadius: '12px', padding: '1.15rem', margin: '1rem 0' }}>
-              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                🆔 RIDER LOG-IN CREDENTIALS
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px dashed #00502A', borderRadius: '12px', padding: '1.15rem', margin: '1rem 0' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#00502A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                RIDER LOG-IN CREDENTIALS
               </div>
               <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1E293B', marginTop: '8px' }}>
-                Rider ID: <span style={{ color: '#047857' }}>{createdPartner.staffCode}</span>
+                Rider ID: <span style={{ color: '#00502A' }}>{createdPartner.staffCode}</span>
               </div>
               <div style={{ fontSize: '0.84rem', color: '#334155', marginTop: '4px' }}>
                 Hub: <strong>{createdPartner.hubName}</strong>
@@ -408,7 +408,7 @@ export default function DispatchRegisterPartnerPage({
                 onClick={handleCopyText}
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                  padding: '0.65rem', borderRadius: '10px', backgroundColor: '#047857', color: '#FFFFFF',
+                  padding: '0.65rem', borderRadius: '10px', backgroundColor: '#00502A', color: '#FFFFFF',
                   fontWeight: 600, fontSize: '0.84rem', border: 'none', cursor: 'pointer'
                 }}
               >
@@ -420,7 +420,7 @@ export default function DispatchRegisterPartnerPage({
                 onClick={handleShareSMS}
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                  padding: '0.65rem', borderRadius: '10px', backgroundColor: '#3B82F6', color: '#FFFFFF',
+                  padding: '0.65rem', borderRadius: '10px', backgroundColor: '#0A6B3C', color: '#FFFFFF',
                   fontWeight: 600, fontSize: '0.84rem', border: 'none', cursor: 'pointer'
                 }}
               >
@@ -432,7 +432,7 @@ export default function DispatchRegisterPartnerPage({
                 onClick={handleShareEmail}
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                  padding: '0.65rem', borderRadius: '10px', backgroundColor: '#6366F1', color: '#FFFFFF',
+                  padding: '0.65rem', borderRadius: '10px', backgroundColor: '#00502A', color: '#FFFFFF',
                   fontWeight: 600, fontSize: '0.84rem', border: 'none', cursor: 'pointer'
                 }}
               >
@@ -445,7 +445,7 @@ export default function DispatchRegisterPartnerPage({
               onClick={() => { setCreatedPartner(null); onBack(); }}
               style={{
                 width: '100%', marginTop: '1rem', padding: '0.65rem', borderRadius: '10px',
-                backgroundColor: '#F1F5F9', color: '#475569', fontWeight: 600, fontSize: '0.84rem', border: 'none', cursor: 'pointer'
+                backgroundColor: '#F1F5F9', color: 'var(--text-muted)', fontWeight: 600, fontSize: '0.84rem', border: 'none', cursor: 'pointer'
               }}
             >
               Done & Return to Riders List

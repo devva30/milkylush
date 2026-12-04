@@ -93,10 +93,10 @@ export default function UserControlPage(_props: UserControlPageProps) {
       {/* Page Title Header matching Screenshot 2 */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+          <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
             User Control Hub
           </h2>
-          <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '2px' }}>
+          <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Manage credentials, details, and access states for Customers, Delivery Partners, and Caterers.
           </p>
         </div>
@@ -111,7 +111,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
             fontWeight: 600,
             padding: '0.65rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: '#047857',
+            backgroundColor: '#00502A',
             color: '#FFFFFF',
             border: 'none',
             cursor: 'pointer'
@@ -129,7 +129,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
             padding: '0.6rem 1.25rem',
             borderRadius: '10px',
             border: 'none',
-            backgroundColor: activeRoleTab === 'customers' ? '#044E35' : '#FFFFFF',
+            backgroundColor: activeRoleTab === 'customers' ? '#003A1E' : '#FFFFFF',
             color: activeRoleTab === 'customers' ? '#FFFFFF' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
@@ -148,7 +148,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
             padding: '0.6rem 1.25rem',
             borderRadius: '10px',
             border: activeRoleTab === 'delivery' ? 'none' : '1px solid #E5E7EB',
-            backgroundColor: activeRoleTab === 'delivery' ? '#044E35' : '#FFFFFF',
+            backgroundColor: activeRoleTab === 'delivery' ? '#003A1E' : '#FFFFFF',
             color: activeRoleTab === 'delivery' ? '#FFFFFF' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
@@ -167,7 +167,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
             padding: '0.6rem 1.25rem',
             borderRadius: '10px',
             border: activeRoleTab === 'caterers' ? 'none' : '1px solid #E5E7EB',
-            backgroundColor: activeRoleTab === 'caterers' ? '#044E35' : '#FFFFFF',
+            backgroundColor: activeRoleTab === 'caterers' ? '#003A1E' : '#FFFFFF',
             color: activeRoleTab === 'caterers' ? '#FFFFFF' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
@@ -192,7 +192,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
               padding: '0.45rem 1rem',
               borderRadius: '8px',
               border: activeTypeFilter === 'all' ? 'none' : '1px solid #E5E7EB',
-              backgroundColor: activeTypeFilter === 'all' ? '#044E35' : '#FFFFFF',
+              backgroundColor: activeTypeFilter === 'all' ? '#003A1E' : '#FFFFFF',
               color: activeTypeFilter === 'all' ? '#FFFFFF' : '#374151',
               fontSize: '0.82rem',
               fontWeight: 600,
@@ -207,7 +207,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
               padding: '0.45rem 1rem',
               borderRadius: '8px',
               border: activeTypeFilter === 'subscription' ? 'none' : '1px solid #E5E7EB',
-              backgroundColor: activeTypeFilter === 'subscription' ? '#044E35' : '#FFFFFF',
+              backgroundColor: activeTypeFilter === 'subscription' ? '#003A1E' : '#FFFFFF',
               color: activeTypeFilter === 'subscription' ? '#FFFFFF' : '#374151',
               fontSize: '0.82rem',
               fontWeight: 600,
@@ -222,7 +222,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
               padding: '0.45rem 1rem',
               borderRadius: '8px',
               border: activeTypeFilter === 'normal' ? 'none' : '1px solid #E5E7EB',
-              backgroundColor: activeTypeFilter === 'normal' ? '#044E35' : '#FFFFFF',
+              backgroundColor: activeTypeFilter === 'normal' ? '#003A1E' : '#FFFFFF',
               color: activeTypeFilter === 'normal' ? '#FFFFFF' : '#374151',
               fontSize: '0.82rem',
               fontWeight: 600,
@@ -250,7 +250,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
 
         {/* Search Bar */}
         <div style={{ position: 'relative', width: '280px' }}>
-          <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#9CA3AF' }} />
+          <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
           <input
             type="text"
             placeholder="Search by name, phone, HSR-CUS-…"
@@ -261,7 +261,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
               padding: '0.45rem 0.85rem 0.45rem 34px',
               borderRadius: '8px',
               border: '1px solid #E5E7EB',
-              backgroundColor: '#F9FAFB',
+              backgroundColor: '#F8FAFC',
               fontSize: '0.82rem',
               color: '#111827',
               outline: 'none',
@@ -276,7 +276,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
         <div className="table-container" style={{ border: 'none', borderRadius: '0' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER NAME</th>
                 <th style={{ padding: '0.85rem 1rem' }}>MOBILE NUMBER</th>
                 <th style={{ padding: '0.85rem 1rem' }}>EMAIL ADDRESS</th>
@@ -292,18 +292,18 @@ export default function UserControlPage(_props: UserControlPageProps) {
                   <tr key={u.id} style={{ borderBottom: '1px solid #F3F4F6' }}>
                     <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#111827', fontSize: '0.88rem' }}>
                       {u.name}
-                      {u.customerId && <div style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 600 }}>{u.customerId}</div>}
+                      {u.customerId && <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>{u.customerId}</div>}
                     </td>
 
                     <td style={{ padding: '0.85rem 1rem', fontSize: '0.85rem', color: '#374151' }}>
                       {u.phone}
                     </td>
 
-                    <td style={{ padding: '0.85rem 1rem', fontSize: '0.82rem', color: '#047857', fontWeight: 600 }}>
+                    <td style={{ padding: '0.85rem 1rem', fontSize: '0.82rem', color: '#00502A', fontWeight: 600 }}>
                       {u.email || '—'}
                     </td>
 
-                    <td style={{ padding: '0.85rem 1rem', maxWidth: '340px', fontSize: '0.84rem', color: '#4B5563', lineHeight: '1.35' }}>
+                    <td style={{ padding: '0.85rem 1rem', maxWidth: '340px', fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.35' }}>
                       {u.defaultAddressText || '—'}
                     </td>
 
@@ -311,7 +311,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
                       <span style={{
                         fontSize: '0.78rem',
                         fontWeight: 600,
-                        color: isSubUser ? '#059669' : '#B45309',
+                        color: isSubUser ? '#0A6B3C' : '#B45309',
                         backgroundColor: isSubUser ? '#DCFCE7' : '#FEF3C7',
                         padding: '3px 10px',
                         borderRadius: '12px'
@@ -358,7 +358,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
               })}
               {filteredUsers.length === 0 && (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: '#9CA3AF' }}>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: '#5B6475' }}>
                     No user accounts found matching query.
                   </td>
                 </tr>
@@ -368,7 +368,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
         </div>
 
         {/* Footer Pagination matching Screenshot 2 */}
-        <div style={{ padding: '0.85rem 1.25rem', backgroundColor: '#F9FAFB', borderTop: '1px solid #E5E7EB', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', color: '#6B7280' }}>
+        <div style={{ padding: '0.85rem 1.25rem', backgroundColor: '#F8FAFC', borderTop: '1px solid #E5E7EB', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span>Show</span>
             <select style={{ padding: '3px 8px', borderRadius: '6px', border: '1px solid #D1D5DB', backgroundColor: '#FFFFFF', fontSize: '0.8rem' }}>
@@ -414,20 +414,20 @@ export default function UserControlPage(_props: UserControlPageProps) {
             boxShadow: 'var(--shadow-lg)'
           }}>
             <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, marginBottom: '0.5rem' }}>+ Register New Customer</h3>
-            <p style={{ fontSize: '0.85rem', color: '#6B7280', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Customers sign up in the MilkyLush app with phone OTP, which creates their account and HSR-CUS id. An account made here would not match their login.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', textAlign: 'left' }}>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>FULL NAME</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>FULL NAME</label>
                 <input type="text" placeholder="e.g. Ramesh Kumar" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>MOBILE NUMBER</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>MOBILE NUMBER</label>
                 <input type="text" placeholder="+91 98765 43210" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>DELIVERY ADDRESS &amp; FLAT</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>DELIVERY ADDRESS &amp; FLAT</label>
                 <input type="text" placeholder="Flat 204, Green Heights, Hosur" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div style={{ display: 'flex', gap: '0.85rem', marginTop: '1rem' }}>
@@ -443,7 +443,7 @@ export default function UserControlPage(_props: UserControlPageProps) {
                     setShowAddModal(false);
                     showToast("Customers register themselves in the MilkyLush app with their phone number (OTP). Use Add Order for phone orders once they have signed up.", "info");
                   }}
-                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', backgroundColor: '#047857', color: '#FFFFFF', border: 'none', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', backgroundColor: '#00502A', color: '#FFFFFF', border: 'none', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Save Account
                 </button>

@@ -62,23 +62,23 @@ export function SubscriptionDropStats({ plan }: { plan: PlanLike }) {
 
   const cell = (label: string, value: string, color: string) => (
     <div>
-      <div style={{ fontSize: '0.76rem', color: '#6B7280', fontWeight: 600 }}>{label}</div>
+      <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>{label}</div>
       <div style={{ fontSize: '1.15rem', fontWeight: 700, color, marginTop: 2 }}>{value}</div>
     </div>
   );
 
   return (
     <div style={{
-      backgroundColor: '#F9FAFB', borderRadius: 12, padding: '0.85rem 1.25rem', display: 'grid',
+      backgroundColor: '#F8FAFC', borderRadius: 12, padding: '0.85rem 1.25rem', display: 'grid',
       gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '1rem', textAlign: 'center',
       marginBottom: '1.25rem', border: '1px solid #E5E7EB',
     }}>
       {cell('PLAN DURATION', plan.duration ?? '—', '#111827')}
-      {cell('TOTAL DROPS', total ? `${total} drops` : '—', '#047857')}
-      {cell('DELIVERED', `${delivered} drops`, '#0284C7')}
+      {cell('TOTAL DROPS', total ? `${total} drops` : '—', '#00502A')}
+      {cell('DELIVERED', `${delivered} drops`, '#00502A')}
       {notDelivered > 0 && cell('NOT DELIVERED', `${notDelivered} drops`, '#DC2626')}
       {cell('SKIPPED / VACATION', `${skipped} days`, '#D97706')}
-      {cell('REMAINING', total ? `${remaining} drops` : '—', '#047857')}
+      {cell('REMAINING', total ? `${remaining} drops` : '—', '#00502A')}
     </div>
   );
 }

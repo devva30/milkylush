@@ -156,10 +156,10 @@ export default function SalesReportsPage({
       {/* Header Toolbar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+          <h1 className="page-heading" style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
             {info.title}
           </h1>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
             {info.desc}
           </p>
         </div>
@@ -171,7 +171,7 @@ export default function SalesReportsPage({
             padding: '0.65rem 1.25rem',
             borderRadius: '12px',
             border: 'none',
-            backgroundColor: '#047857',
+            backgroundColor: '#00502A',
             color: '#FFFFFF',
             fontSize: '0.85rem',
             fontWeight: 700,
@@ -179,7 +179,7 @@ export default function SalesReportsPage({
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            boxShadow: '0 4px 12px rgba(4, 120, 87, 0.2)',
+            boxShadow: '0 4px 12px rgba(0, 80, 42, 0.2)',
           }}
         >
           <Download size={16} />
@@ -252,7 +252,7 @@ export default function SalesReportsPage({
               <tbody>
                 {filteredOrders.map((order) => (
                   <tr key={order.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#047857' }}>{order.id.slice(11)}</td>
+                    <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#00502A' }}>{order.id.slice(11)}</td>
                     <td style={{ padding: '0.75rem 1rem' }}>
                       <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{order.customerName || 'Customer'}</div>
                       <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{formatDay(order.orderDate)} · {order.deliveryAddress?.slice(0, 28) || '—'}</div>
@@ -261,7 +261,7 @@ export default function SalesReportsPage({
                       {order.items && order.items.length > 0 ? order.items.map((i: any) => `${i.productName || i.product?.name || 'Milk'} (x${i.quantity || 1})`).join(', ') : '—'}
                     </td>
                     <td style={{ padding: '0.75rem 1rem' }}>
-                      <span style={{ backgroundColor: order.status === 'delivered' ? '#ECFDF5' : '#FEF3C7', color: order.status === 'delivered' ? '#047857' : '#D97706', padding: '4px 10px', borderRadius: '12px', fontSize: '0.8rem', fontWeight: 700 }}>
+                      <span style={{ backgroundColor: order.status === 'delivered' ? '#ECFDF5' : '#FEF3C7', color: order.status === 'delivered' ? '#00502A' : '#D97706', padding: '4px 10px', borderRadius: '12px', fontSize: '0.8rem', fontWeight: 700 }}>
                         {order.status.toUpperCase()}
                       </span>
                     </td>
@@ -283,22 +283,22 @@ export default function SalesReportsPage({
         {selectedTab === 'sales-summary' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {/* Metric Overview */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+            <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>TOTAL AGGREGATED SALES</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#00502A', marginTop: '4px' }}>
                   ₹{salesSummaryList.reduce((acc, s) => acc + s.totalRevenue, 0).toLocaleString('en-IN')}
                 </div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>SUBSCRIPTION REVENUE</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0284C7', marginTop: '4px' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#00502A', marginTop: '4px' }}>
                   ₹{salesSummaryList.reduce((acc, s) => acc + s.subRevenue, 0).toLocaleString('en-IN')}
                 </div>
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>ONE-TIME SALES</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#8B5CF6', marginTop: '4px' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0A6B3C', marginTop: '4px' }}>
                   ₹{salesSummaryList.reduce((acc, s) => acc + s.oneTimeRevenue, 0).toLocaleString('en-IN')}
                 </div>
               </div>
@@ -319,10 +319,10 @@ export default function SalesReportsPage({
                   {salesSummaryList.map((row, idx) => (
                     <tr key={idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: 'var(--text-main)' }}>{row.date}</td>
-                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#0284C7' }}>{row.totalOrders} Drops</td>
-                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#047857' }}>₹{row.subRevenue.toLocaleString('en-IN')}</td>
-                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#8B5CF6' }}>₹{row.oneTimeRevenue.toLocaleString('en-IN')}</td>
-                      <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#047857', fontSize: '0.9rem' }}>
+                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#00502A' }}>{row.totalOrders} Drops</td>
+                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#00502A' }}>₹{row.subRevenue.toLocaleString('en-IN')}</td>
+                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#0A6B3C' }}>₹{row.oneTimeRevenue.toLocaleString('en-IN')}</td>
+                      <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#00502A', fontSize: '0.9rem' }}>
                         ₹{row.totalRevenue.toLocaleString('en-IN')}
                       </td>
                     </tr>
@@ -350,8 +350,8 @@ export default function SalesReportsPage({
                   <tr key={idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
                     <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: 'var(--text-main)' }}>{prod.name}</td>
                     <td style={{ padding: '0.75rem 1rem' }}>₹{prod.price} / {prod.unit}</td>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#047857' }}>{prod.soldQty} units</td>
-                    <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#047857' }}>₹{prod.revenue.toLocaleString('en-IN')}</td>
+                    <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#00502A' }}>{prod.soldQty} units</td>
+                    <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#00502A' }}>₹{prod.revenue.toLocaleString('en-IN')}</td>
                   </tr>
                 ))}
               </tbody>
@@ -377,11 +377,11 @@ export default function SalesReportsPage({
                     <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: 'var(--text-main)' }}>{user.name}</td>
                     <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{user.phone}</td>
                     <td style={{ padding: '0.75rem 1rem' }}>
-                      <span style={{ backgroundColor: '#ECFDF5', color: '#047857', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.84rem' }}>
+                      <span style={{ backgroundColor: '#ECFDF5', color: '#00502A', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.84rem' }}>
                         {user.walletBalance}
                       </span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#047857' }}>₹{user.totalSpent.toLocaleString('en-IN')}</td>
+                    <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#00502A' }}>₹{user.totalSpent.toLocaleString('en-IN')}</td>
                   </tr>
                 ))}
               </tbody>
@@ -392,10 +392,10 @@ export default function SalesReportsPage({
         {/* VIEW 5: DELIVERY CHARGE REPORT */}
         {selectedTab === 'delivery-charge-report' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+            <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>DELIVERY FEES COLLECTED</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#00502A', marginTop: '4px' }}>
                   ₹{deliveryChargeList.reduce((acc, r) => acc + r.feeCollected, 0)}
                 </div>
               </div>
@@ -407,7 +407,7 @@ export default function SalesReportsPage({
               </div>
               <div style={{ backgroundColor: 'var(--bg-main)', padding: '1rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>NET LOGISTICS MARGIN</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0284C7', marginTop: '4px' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#00502A', marginTop: '4px' }}>
                   ₹{deliveryChargeList.reduce((acc, r) => acc + r.netMargin, 0)}
                 </div>
               </div>
@@ -429,11 +429,11 @@ export default function SalesReportsPage({
                   {deliveryChargeList.map((row, idx) => (
                     <tr key={idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: 'var(--text-main)' }}>{row.route}</td>
-                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#047857' }}>{row.rider}</td>
-                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#0284C7' }}>{row.totalDrops} Drops</td>
-                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#047857' }}>₹{row.feeCollected}</td>
+                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#00502A' }}>{row.rider}</td>
+                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#00502A' }}>{row.totalDrops} Drops</td>
+                      <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#00502A' }}>₹{row.feeCollected}</td>
                       <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#DC2626' }}>₹{row.riderPayout}</td>
-                      <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#0284C7', fontSize: '0.9rem' }}>
+                      <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#00502A', fontSize: '0.9rem' }}>
                         ₹{row.netMargin}
                       </td>
                     </tr>
@@ -467,7 +467,7 @@ export default function SalesReportsPage({
                   pausedSubscriptions.map((sub, idx) => (
                     <tr key={sub.id || idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: 'var(--text-main)' }}>{sub.customerName || 'Subscriber'}</td>
-                      <td style={{ padding: '0.75rem 1rem', color: '#047857', fontWeight: 600 }}>{sub.productName || '—'}</td>
+                      <td style={{ padding: '0.75rem 1rem', color: '#00502A', fontWeight: 600 }}>{sub.productName || '—'}</td>
                       <td style={{ padding: '0.75rem 1rem' }}>
                         <span style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '3px 8px', borderRadius: '8px', fontWeight: 700, fontSize: '0.8rem' }}>
                           ON VACATION HOLD

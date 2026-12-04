@@ -76,28 +76,28 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
       {/* Header Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
             ADMIN SECURITY &amp; SYSTEM AUDIT PORTAL • {hubLabel}
           </div>
-          <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: 'var(--text-main)', margin: '2px 0 0 0' }}>
+          <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: 'var(--text-main)', margin: '2px 0 0 0' }}>
             Admin Activity &amp; Operation History Trail
           </h2>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+          <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Historical audit log of administrative user actions, security grants, catalog changes, and doorstep operations.
           </p>
         </div>
       </div>
 
       {/* 4 Admin Metric Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
         
         {/* Card 1: TOTAL ADMIN ACTIONS */}
-        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '4px solid #059669' }}>
+        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--primary-light, #047857)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--primary-light, #00502A)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               TOTAL ADMIN ACTIONS
             </span>
-            <ShieldCheck size={18} style={{ color: '#059669' }} />
+            <ShieldCheck size={18} style={{ color: '#0A6B3C' }} />
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-main)', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
             {auditLogs.length}
@@ -108,12 +108,12 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         </div>
 
         {/* Card 2: SECURITY & LOGINS */}
-        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '4px solid #2563EB' }}>
+        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#00502A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               SECURITY &amp; LOGINS
             </span>
-            <Key size={18} style={{ color: '#2563EB' }} />
+            <Key size={18} style={{ color: '#00502A' }} />
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-main)', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
             {auditLogs.filter(l => l.category === 'Security & Login').length}
@@ -124,7 +124,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         </div>
 
         {/* Card 3: PRICING & CATALOG EDITS */}
-        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '4px solid #D97706' }}>
+        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#D97706', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               PRICING &amp; CATALOG EDITS
@@ -140,12 +140,12 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
         </div>
 
         {/* Card 4: FINANCIAL & REFUND LOGS */}
-        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '4px solid #7C3AED' }}>
+        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.25rem', border: '1px solid var(--border-color)', borderLeft: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#7C3AED', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#00502A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               FINANCIAL &amp; REFUNDS
             </span>
-            <FileText size={18} style={{ color: '#7C3AED' }} />
+            <FileText size={18} style={{ color: '#00502A' }} />
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-main)', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
             {auditLogs.filter(l => l.category === 'Financials & Refunds').length}
@@ -166,7 +166,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
           
           {/* Admin User Filter Dropdown */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <UserCheck size={16} style={{ color: '#047857' }} />
+            <UserCheck size={16} style={{ color: '#00502A' }} />
             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main)' }}>Filter Admin User:</span>
             <select
               value={activeAdminFilter}
@@ -218,7 +218,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
-                backgroundColor: '#047857',
+                backgroundColor: '#00502A',
                 color: '#FFFFFF',
                 fontSize: '0.82rem',
                 fontWeight: 600,
@@ -254,7 +254,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                 padding: '0.35rem 0.85rem',
                 borderRadius: '8px',
                 border: 'none',
-                backgroundColor: activeCategoryFilter === cat.id ? '#047857' : 'var(--bg-main)',
+                backgroundColor: activeCategoryFilter === cat.id ? '#00502A' : 'var(--bg-main)',
                 color: activeCategoryFilter === cat.id ? '#FFFFFF' : 'var(--text-main)',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -296,7 +296,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                       <span style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.85rem' }}>{log.adminName}</span>
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{log.adminEmail}</span>
-                      <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', padding: '1px 6px', borderRadius: '6px', width: 'fit-content', marginTop: '3px' }}>
+                      <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#00502A', backgroundColor: '#ECFDF5', padding: '1px 6px', borderRadius: '6px', width: 'fit-content', marginTop: '3px' }}>
                         {log.adminRole}
                       </span>
                     </div>
@@ -307,8 +307,8 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                     <span style={{
                       fontSize: '0.78rem',
                       fontWeight: 700,
-                      color: log.category === 'Security & Login' ? '#2563EB' : log.category === 'Catalog & Pricing' ? '#D97706' : log.category === 'Financials & Refunds' ? '#7C3AED' : '#059669',
-                      backgroundColor: log.category === 'Security & Login' ? '#EFF6FF' : log.category === 'Catalog & Pricing' ? '#FEF3C7' : log.category === 'Financials & Refunds' ? '#F3E8FF' : '#ECFDF5',
+                      color: log.category === 'Security & Login' ? '#00502A' : log.category === 'Catalog & Pricing' ? '#D97706' : log.category === 'Financials & Refunds' ? '#00502A' : '#0A6B3C',
+                      backgroundColor: log.category === 'Security & Login' ? '#F1F5F9' : log.category === 'Catalog & Pricing' ? '#FEF3C7' : log.category === 'Financials & Refunds' ? '#F1F5F9' : '#ECFDF5',
                       padding: '3px 10px',
                       borderRadius: '10px',
                       whiteSpace: 'nowrap'
@@ -498,7 +498,7 @@ export default function AuditLogsPage({ selectedHubId }: AuditLogsPageProps) {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '10px',
-                  backgroundColor: '#047857',
+                  backgroundColor: '#00502A',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,

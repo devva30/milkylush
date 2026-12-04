@@ -268,7 +268,7 @@ export default function ProductsPage({
               <button 
                 type="button"
                 onClick={() => setShowAddCategoryModal(true)}
-                style={{ fontSize: '0.8rem', fontWeight: 600, color: '#047857', background: 'none', border: 'none', cursor: 'pointer' }}
+                style={{ fontSize: '0.8rem', fontWeight: 600, color: '#00502A', background: 'none', border: 'none', cursor: 'pointer' }}
               >
                 ✨ + Create New Category
               </button>
@@ -312,7 +312,7 @@ export default function ProductsPage({
                   setFormData({ ...formData, stockQuantity: q, stockStatus: st, inStock: q > 0 && st !== 'coming_soon' });
                 }}
                 placeholder="20"
-                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #E5E7EB', fontSize: '0.88rem', outline: 'none', fontWeight: 600, color: '#047857' }}
+                style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #E5E7EB', fontSize: '0.88rem', outline: 'none', fontWeight: 600, color: '#00502A' }}
               />
             </div>
 
@@ -385,7 +385,7 @@ export default function ProductsPage({
             </div>
 
             <div style={{ gridColumn: '1 / -1' }}>
-              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', display: 'block', marginBottom: '4px' }}>🛡️ Guarantee Banner Note (Mobile Product Detail Screen)</label>
+              <label style={{ fontSize: '0.84rem', fontWeight: 700, color: '#00502A', display: 'block', marginBottom: '4px' }}>Guarantee Banner Note (Mobile Product Detail Screen)</label>
               <input 
                 type="text" 
                 value={formData.guaranteeNote || ''} 
@@ -397,18 +397,18 @@ export default function ProductsPage({
           </div>
 
           {/* Product Images (Carousel - up to 4 Images) */}
-          <div style={{ backgroundColor: '#F9FAFB', borderRadius: '14px', padding: '1.25rem', border: '1px solid #E5E7EB' }}>
+          <div style={{ backgroundColor: '#F8FAFC', borderRadius: '14px', padding: '1.25rem', border: '1px solid #E5E7EB' }}>
             <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#111827', display: 'block', marginBottom: '0.25rem' }}>
               Product Carousel Images (up to 4 Images for Mobile App)
             </label>
-            <div style={{ fontSize: '0.8rem', color: '#6B7280', marginBottom: '0.85rem' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.85rem' }}>
               Image 1 will serve as the primary product cover thumbnail. Add additional image URLs for the app carousel slider.
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
               {/* Image 1 */}
               <div>
-                <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857', display: 'block', marginBottom: '4px' }}>Image 1 (Primary Cover)</label>
+                <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#00502A', display: 'block', marginBottom: '4px' }}>Image 1 (Primary Cover)</label>
                 <input 
                   type="text" 
                   value={formData.imageUrl || ''} 
@@ -463,9 +463,9 @@ export default function ProductsPage({
                 type="checkbox" 
                 checked={formData.isGlassBottle !== false} 
                 onChange={(e) => setFormData({ ...formData, isGlassBottle: e.target.checked })}
-                style={{ width: '16px', height: '16px', accentColor: '#047857' }}
+                style={{ width: '16px', height: '16px', accentColor: '#00502A' }}
               />
-              <span style={{ color: '#047857', fontWeight: 700 }}>🥛 Glass Bottle Product (Triggers Empty Bottle Return Tracking)</span>
+              <span style={{ color: '#00502A', fontWeight: 700 }}>Glass Bottle Product (Triggers Empty Bottle Return Tracking)</span>
             </label>
 
             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', fontWeight: 600, color: '#111827', cursor: 'pointer' }}>
@@ -473,7 +473,7 @@ export default function ProductsPage({
                 type="checkbox" 
                 checked={formData.isSubscriptionEnabled !== false} 
                 onChange={(e) => setFormData({ ...formData, isSubscriptionEnabled: e.target.checked })}
-                style={{ width: '16px', height: '16px', accentColor: '#047857' }}
+                style={{ width: '16px', height: '16px', accentColor: '#00502A' }}
               />
               <span>Allow Recurring Subscription Deliveries</span>
             </label>
@@ -483,7 +483,7 @@ export default function ProductsPage({
                 type="checkbox" 
                 checked={formData.isFeatured === true} 
                 onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                style={{ width: '16px', height: '16px', accentColor: '#047857' }}
+                style={{ width: '16px', height: '16px', accentColor: '#00502A' }}
               />
               <span>Featured Product Highlight</span>
             </label>
@@ -496,10 +496,10 @@ export default function ProductsPage({
             </label>
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               {[
-                { id: 'in_stock', label: `🟢 In Stock (${formData.stockQuantity !== undefined ? formData.stockQuantity : 20})`, color: '#047857', bg: '#ECFDF5', border: '#A7F3D0' },
-                { id: 'limited_stock', label: `🟡 Limited Stock (${formData.stockQuantity !== undefined ? formData.stockQuantity : 5})`, color: '#B45309', bg: '#FEF3C7', border: '#FDE68A' },
-                { id: 'out_of_stock', label: '🔴 Out of Stock (0)', color: '#DC2626', bg: '#FEE2E2', border: '#FCA5A5' },
-                { id: 'coming_soon', label: '🩶 Coming Soon (Gray)', color: '#475569', bg: '#F1F5F9', border: '#CBD5E1' },
+                { id: 'in_stock', label: `In Stock (${formData.stockQuantity !== undefined ? formData.stockQuantity : 20})`, color: '#00502A', bg: '#ECFDF5', border: '#A7F3D0' },
+                { id: 'limited_stock', label: `Limited Stock (${formData.stockQuantity !== undefined ? formData.stockQuantity : 5})`, color: '#B45309', bg: '#FEF3C7', border: '#FDE68A' },
+                { id: 'out_of_stock', label: 'Out of Stock (0)', color: '#DC2626', bg: '#FEE2E2', border: '#FCA5A5' },
+                { id: 'coming_soon', label: 'Coming Soon (Gray)', color: 'var(--text-muted)', bg: '#F1F5F9', border: '#CBD5E1' },
               ].map((st) => (
                 <button
                   key={st.id}
@@ -540,11 +540,11 @@ export default function ProductsPage({
               borderRadius: '10px',
               backgroundColor: '#ECFDF5',
               border: '1px solid #A7F3D0',
-              color: '#047857',
+              color: '#00502A',
               fontSize: '0.82rem',
               fontWeight: 700
             }}>
-              <span>📍 Locked to {selectedHubId === 'hosur' ? 'Hosur Central Hub (hub_hosur_main)' : 'Bangalore Electronic City Hub (hub_blr_ecity)'}</span>
+              <span>Locked to {selectedHubId === 'hosur' ? 'Hosur Central Hub (hub_hosur_main)' : 'Bangalore Electronic City Hub (hub_blr_ecity)'}</span>
             </div>
           </div>
 
@@ -556,7 +556,7 @@ export default function ProductsPage({
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.85rem' }}>
               <div>
-                <label style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 600 }}>🥛 Calcium (Optional):</label>
+                <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>Calcium (Optional):</label>
                 <input 
                   type="text" 
                   value={(formData.nutrients as any)?.Calcium ?? (formData.nutrients as any)?.calcium ?? ''} 
@@ -567,7 +567,7 @@ export default function ProductsPage({
               </div>
 
               <div>
-                <label style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 600 }}>⚡ Energy (Optional):</label>
+                <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>Energy (Optional):</label>
                 <input 
                   type="text" 
                   value={(formData.nutrients as any)?.Energy ?? (formData.nutrients as any)?.energy ?? ''} 
@@ -578,7 +578,7 @@ export default function ProductsPage({
               </div>
 
               <div>
-                <label style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 600 }}>🧀 Fat Content (Optional):</label>
+                <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>Fat Content (Optional):</label>
                 <input 
                   type="text" 
                   value={(formData.nutrients as any)?.['Fat Content'] ?? (formData.nutrients as any)?.fat ?? ''} 
@@ -589,7 +589,7 @@ export default function ProductsPage({
               </div>
 
               <div>
-                <label style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 600 }}>🧪 Phosphorus (Optional):</label>
+                <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>Phosphorus (Optional):</label>
                 <input 
                   type="text" 
                   value={(formData.nutrients as any)?.Phosphorus ?? (formData.nutrients as any)?.phosphorus ?? ''} 
@@ -600,7 +600,7 @@ export default function ProductsPage({
               </div>
 
               <div>
-                <label style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 600 }}>🥩 Protein (Optional):</label>
+                <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>Protein (Optional):</label>
                 <input 
                   type="text" 
                   value={(formData.nutrients as any)?.Protein ?? (formData.nutrients as any)?.protein ?? ''} 
@@ -623,7 +623,7 @@ export default function ProductsPage({
             </button>
             <button 
               type="submit"
-              style={{ padding: '0.65rem 1.5rem', borderRadius: '10px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '0.65rem 1.5rem', borderRadius: '10px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer' }}
             >
               Save Product Specs
             </button>
@@ -652,10 +652,10 @@ export default function ProductsPage({
       {/* Header Bar matching Screenshot 2 */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+          <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
             Product Inventory
           </h2>
-          <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '2px' }}>
+          <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Manage dairy products, stock availability, pricing, and specs.
           </p>
         </div>
@@ -671,7 +671,7 @@ export default function ProductsPage({
               fontWeight: 600,
               padding: '0.65rem 1.25rem',
               borderRadius: '10px',
-              backgroundColor: '#047857',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               border: 'none',
               cursor: 'pointer'
@@ -696,7 +696,7 @@ export default function ProductsPage({
                 borderRadius: '8px',
                 border: selectedCategory === cat ? 'none' : '1px solid #E5E7EB',
                 backgroundColor: selectedCategory === cat ? '#DCFCE7' : '#FFFFFF',
-                color: selectedCategory === cat ? '#047857' : '#374151',
+                color: selectedCategory === cat ? '#00502A' : '#374151',
                 fontWeight: 600,
                 fontSize: '0.82rem',
                 cursor: 'pointer'
@@ -713,7 +713,7 @@ export default function ProductsPage({
               borderRadius: '8px',
               border: '1px solid #A7F3D0',
               backgroundColor: '#ECFDF5',
-              color: '#047857',
+              color: '#00502A',
               fontWeight: 600,
               fontSize: '0.82rem',
               cursor: 'pointer'
@@ -725,7 +725,7 @@ export default function ProductsPage({
 
         {/* Search Bar */}
         <div style={{ position: 'relative', width: '260px' }}>
-          <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#9CA3AF' }} />
+          <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
           <input
             type="text"
             placeholder="Search products..."
@@ -736,7 +736,7 @@ export default function ProductsPage({
               padding: '0.45rem 0.85rem 0.45rem 34px',
               borderRadius: '8px',
               border: '1px solid #E5E7EB',
-              backgroundColor: '#F9FAFB',
+              backgroundColor: '#F8FAFC',
               fontSize: '0.82rem',
               color: '#111827',
               outline: 'none',
@@ -795,7 +795,7 @@ export default function ProductsPage({
                   position: 'absolute',
                   top: '10px',
                   right: '10px',
-                  backgroundColor: '#044E35',
+                  backgroundColor: '#003A1E',
                   color: '#FFFFFF',
                   padding: '3px 10px',
                   borderRadius: '6px',
@@ -820,7 +820,7 @@ export default function ProductsPage({
                     letterSpacing: '0.05em',
                     boxShadow: '0 2px 4px rgba(0,0,0,0.3)'
                   }}>
-                    {prod.stockStatus === 'coming_soon' ? '🩶 COMING SOON' : '🔴 OUT OF STOCK'}
+                    {prod.stockStatus === 'coming_soon' ? 'COMING SOON' : 'OUT OF STOCK'}
                   </div>
                 )}
               </div>
@@ -828,16 +828,16 @@ export default function ProductsPage({
               {/* Tags & Rank Row */}
               <div style={{ padding: '1rem 1.25rem 0.5rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
                 <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '6px', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#00502A', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '6px', textTransform: 'uppercase' }}>
                     {prod.category}
                   </span>
-                  <span style={{ fontSize: '0.8rem', color: '#6B7280', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                     {prod.unit}
                   </span>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#2563EB', backgroundColor: '#EFF6FF', padding: '2px 6px', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '2px' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#00502A', backgroundColor: '#F1F5F9', padding: '2px 6px', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '2px' }}>
                     Rank #{prod.displayOrder || 1}
                   </span>
 
@@ -845,10 +845,10 @@ export default function ProductsPage({
                     const st = prod.stockStatus || (prod.inStock === false ? 'out_of_stock' : 'in_stock');
                     const qty = prod.stockQuantity !== undefined ? prod.stockQuantity : 20;
                     const badgeMap: Record<string, { text: string; color: string; bg: string }> = {
-                      in_stock: { text: `🟢 In Stock (${qty})`, color: '#059669', bg: '#DCFCE7' },
+                      in_stock: { text: `🟢 In Stock (${qty})`, color: '#0A6B3C', bg: '#DCFCE7' },
                       limited_stock: { text: `🟡 Limited (${qty} left)`, color: '#B45309', bg: '#FEF3C7' },
                       out_of_stock: { text: '🔴 Out of Stock', color: '#DC2626', bg: '#FEE2E2' },
-                      coming_soon: { text: '🩶 Coming Soon', color: '#475569', bg: '#F1F5F9' },
+                      coming_soon: { text: '🩶 Coming Soon', color: 'var(--text-muted)', bg: '#F1F5F9' },
                     };
                     const b = badgeMap[st] || badgeMap.in_stock;
                     return (
@@ -872,15 +872,15 @@ export default function ProductsPage({
                 <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.15rem', fontWeight: 700, color: '#111827', margin: '4px 0 6px 0' }}>
                   {prod.name}
                 </h3>
-                <p style={{ fontSize: '0.82rem', color: '#6B7280', margin: 0, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', lineHeight: '1.4' }}>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', lineHeight: '1.4' }}>
                   {prod.description}
                 </p>
               </div>
 
               {/* Farm Specs Row */}
-              <div style={{ padding: '0.5rem 1.25rem', fontSize: '0.8rem', color: '#6B7280', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
-                <span>🐄 {prod.farmSource || 'Green Valley Eco-Farms'}</span>
-                <span>🥛 {prod.fatPercentage || '6.5% Fat'}</span>
+              <div style={{ padding: '0.5rem 1.25rem', fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+                <span>{prod.farmSource || 'Green Valley Eco-Farms'}</span>
+                <span>{prod.fatPercentage || '6.5% Fat'}</span>
                 <span>⌛ {prod.shelfLife || '48 Hours'}</span>
               </div>
             </div>
@@ -893,11 +893,11 @@ export default function ProductsPage({
                   const hasDisc = discPrice < prod.price;
                   return (
                     <>
-                      <span style={{ fontSize: '1.3rem', fontWeight: 700, color: '#047857', fontFamily: 'var(--font-title)' }}>
+                      <span style={{ fontSize: '1.3rem', fontWeight: 700, color: '#00502A', fontFamily: 'var(--font-title)' }}>
                         ₹{discPrice}
                       </span>
                       {hasDisc && (
-                        <span style={{ fontSize: '0.85rem', color: '#9CA3AF', textDecoration: 'line-through', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.85rem', color: '#5B6475', textDecoration: 'line-through', fontWeight: 600 }}>
                           ₹{prod.price}
                         </span>
                       )}
@@ -931,10 +931,10 @@ export default function ProductsPage({
                     color: '#374151'
                   }}
                 >
-                  <option value="in_stock">🟢 In Stock</option>
-                  <option value="limited_stock">🟡 Limited Stock</option>
-                  <option value="out_of_stock">🔴 Out of Stock</option>
-                  <option value="coming_soon">🟣 Coming Soon</option>
+                  <option value="in_stock">In Stock</option>
+                  <option value="limited_stock">Limited Stock</option>
+                  <option value="out_of_stock">Out of Stock</option>
+                  <option value="coming_soon">Coming Soon</option>
                 </select>
 
                 <button
@@ -981,7 +981,7 @@ export default function ProductsPage({
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
           <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.5rem', maxWidth: '380px', width: '100%', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}>
             <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, margin: 0, color: '#111827' }}>+ Add New Product Category</h3>
-            <p style={{ fontSize: '0.82rem', color: '#6B7280', marginTop: '4px' }}>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '4px' }}>
               Create a new category for sorting catalog items.
             </p>
             <input 
@@ -1003,7 +1003,7 @@ export default function ProductsPage({
                     setShowAddCategoryModal(false);
                   }
                 }}
-                style={{ flex: 1, padding: '0.6rem', borderRadius: '8px', backgroundColor: '#047857', color: '#FFFFFF', border: 'none', fontWeight: 600, cursor: 'pointer' }}
+                style={{ flex: 1, padding: '0.6rem', borderRadius: '8px', backgroundColor: '#00502A', color: '#FFFFFF', border: 'none', fontWeight: 600, cursor: 'pointer' }}
               >
                 Add Category
               </button>

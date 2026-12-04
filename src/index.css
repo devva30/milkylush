@@ -1,22 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --primary: #047857;
-  --primary-light: #059669;
+  --primary: #00502A;
+  --primary-light: #0A6B3C;
   --primary-dark: #022C22;
   --accent: #F59E0B;
-  --bg-main: #F6F7F9;
+  --bg-main: #F8FAFC;
   --bg-sidebar: #FFFFFF;
   --bg-card: #FFFFFF;
   --text-main: #0F172A;
   --text-muted: #4B5563;
   --border-color: #E5E7EB;
-  --border-focus: #059669;
+  --border-focus: #0A6B3C;
   --danger: #DC2626;
-  --success: #059669;
+  --success: #0A6B3C;
   --warning: #D97706;
-  --font-title: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-title: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --nav-active-bg: #ECFDF5;
 }
 
@@ -28,7 +29,7 @@ html.dark {
   --text-muted: #B4BCC8;
   --border-color: #374151;
   --border-focus: #10B981;
-  --nav-active-bg: rgba(4, 120, 87, 0.25);
+  --nav-active-bg: rgba(0, 80, 42, 0.25);
 }
 
 * {
@@ -104,7 +105,7 @@ body {
   height: 44px;
   border-radius: 12px;
   background-color: #ECFDF5;
-  color: #047857;
+  color: #00502A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,12 +175,12 @@ body {
 }
 
 .nav-link:hover svg {
-  color: #047857;
+  color: #00502A;
 }
 
 .nav-link.active {
   background-color: #ECFDF5;
-  color: #047857;
+  color: #00502A;
   font-weight: 600;
   border: 1px solid #A7F3D0;
 }
@@ -189,7 +190,7 @@ body {
 }
 
 .nav-link.active svg {
-  color: #047857;
+  color: #00502A;
 }
 
 .sidebar.collapsed .nav-link {
@@ -258,7 +259,7 @@ body {
 .top-bar-search:focus-within {
   background-color: var(--bg-card);
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.1);
+  box-shadow: 0 0 0 2px rgba(10, 107, 60, 0.1);
 }
 
 .top-bar-search input {
@@ -409,7 +410,7 @@ body {
 }
 
 .metric-trend.up {
-  color: #059669;
+  color: #0A6B3C;
 }
 
 .metric-trend.down {
@@ -430,7 +431,7 @@ body {
 
 /* Buttons */
 .btn-primary {
-  background-color: #059669;
+  background-color: #0A6B3C;
   color: #FFFFFF;
   border-radius: 8px;
   font-weight: 600;
@@ -446,7 +447,7 @@ body {
 }
 
 .btn-primary:hover {
-  background-color: #047857;
+  background-color: #00502A;
 }
 
 .btn-secondary {
@@ -616,7 +617,7 @@ body {
 .form-input:focus, .form-select:focus, .form-textarea:focus {
   outline: none;
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+  box-shadow: 0 0 0 2px rgba(10, 107, 60, 0.15);
 }
 
 /* Mobile responsive drawer */
@@ -786,8 +787,8 @@ body {
 
 .category-tab.active {
   background-color: #ECFDF5;
-  color: #047857;
-  border-color: #059669;
+  color: #00502A;
+  border-color: #0A6B3C;
   font-weight: 600;
 }
 
@@ -877,7 +878,7 @@ body {
 
 .customer-stat-card-v2.green-theme .customer-stat-icon-circle {
   background-color: #ECFDF5;
-  color: #047857;
+  color: #00502A;
 }
 
 .customer-stat-card-v2.red-theme .customer-stat-icon-circle {
@@ -944,7 +945,7 @@ body {
 .quick-action-card-v2:hover {
   border-color: var(--primary-light);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.08);
+  box-shadow: 0 4px 12px rgba(10, 107, 60, 0.08);
 }
 
 .quick-action-icon-circle {
@@ -952,7 +953,7 @@ body {
   height: 40px;
   border-radius: 50%;
   background-color: #ECFDF5;
-  color: #047857;
+  color: #00502A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1411,7 +1412,7 @@ body {
 .status-badge.status-delivered, 
 .status-badge.status-success {
   background-color: #ECFDF5;
-  color: #047857;
+  color: #00502A;
 }
 
 .status-badge.status-paused, 
@@ -1758,7 +1759,7 @@ body {
   font-family: inherit;
   outline: none;
 }
-.sidenav-search input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); }
+.sidenav-search input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(10, 107, 60, 0.15); }
 .sidenav-search button {
   position: absolute; right: 6px; border: none; background: none; color: var(--text-muted);
   cursor: pointer; display: flex; padding: 4px;
@@ -1938,3 +1939,221 @@ img, svg, video { max-width: 100%; }
 
 /* One-Time Orders on a phone: the milk card takes the full width */
 @media (max-width: 640px) { [data-testid="orders-milk-card"] { grid-column: 1 / -1; } }
+
+/* =====================================================================
+   Product-style look: one layout everywhere, one green, calm surfaces
+   ===================================================================== */
+:root {
+  --bg-main: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --border-color: #E7E9EE;
+  --text-main: #101828;
+  --text-muted: #5D6678;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.07);
+  --nav-active-bg: #EAF7F1;
+}
+
+/* The page name is in the top bar, so pages do not repeat it */
+.page-heading, .page-sub { display: none !important; }
+div:has(> div:only-child > .page-heading):not(:has(> div:only-child > :not(.page-heading):not(.page-sub))) { display: none !important; }
+
+/* Summary boxes: short, white, same shape on every page */
+.stat-row { gap: 0.75rem !important; }
+.stat-row > div {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  padding: 0.75rem 1rem !important;
+  box-shadow: var(--shadow-sm) !important;
+  color: var(--text-main) !important;
+  min-height: 0 !important;
+}
+.stat-row > div[style*="cursor: pointer"]:hover { box-shadow: var(--shadow-md) !important; border-color: #CBD5E1 !important; }
+/* the big figure */
+.stat-row [style*="font-size: 1.4rem"], .stat-row [style*="font-size: 1.5rem"], .stat-row [style*="font-size: 1.6rem"],
+.stat-row [style*="font-size: 1.65rem"], .stat-row [style*="font-size: 1.7rem"], .stat-row [style*="font-size: 1.75rem"],
+.stat-row [style*="font-size: 1.8rem"], .stat-row [style*="font-size: 1.85rem"], .stat-row [style*="font-size: 2rem"],
+.stat-row [style*="font-size: 2.2rem"], .stat-row .metric-value {
+  font-size: 1.35rem !important;
+  line-height: 1.25 !important;
+  margin: 2px 0 0 !important;
+}
+/* green and blue figures turn plain; red and orange stay, because they mean something is wrong */
+.stat-row [style*="color: rgb(0, 80, 42)"][style*="font-size"], .stat-row [style*="color: rgb(10, 107, 60)"][style*="font-size"],
+.stat-row [style*="color: rgb(22, 101, 52)"][style*="font-size"] { color: var(--text-main) !important; }
+.stat-row > div div[style*="width: 40px"][style*="height: 40px"], .stat-row > div div[style*="width: 44px"][style*="height: 44px"],
+.stat-row > div div[style*="width: 48px"][style*="height: 48px"] { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
+.stat-row .metric-card { min-height: 0 !important; }
+/* the shortcut boxes on the dashboards keep white text readable on white */
+.stat-row > div[style*="linear-gradient"] * { color: var(--text-main) !important; }
+
+/* Surfaces */
+.card-panel, .metric-card {
+  border-radius: 12px !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Tables */
+.admin-table th { font-size: 0.7rem !important; font-weight: 600 !important; letter-spacing: 0.05em !important; color: var(--text-muted) !important; }
+.admin-table td { border-bottom-color: var(--border-color) !important; }
+@media (min-width: 641px) {
+  .flat-table tbody tr:hover td { background: #FFFFFF !important; }
+  html.dark .flat-table tbody tr:hover td { background: #1A2333 !important; }
+}
+
+/* Controls */
+button { transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease; }
+button:not(:disabled):active { transform: translateY(1px); }
+button:not(:disabled):hover { filter: brightness(0.97); }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { border-radius: 8px; }
+main select, main input[type="text"], main input[type="date"], main input[type="search"] { box-shadow: var(--shadow-sm); }
+.btn-primary { background: #00502A !important; border-radius: 8px !important; box-shadow: var(--shadow-sm) !important; }
+.btn-secondary { border-radius: 8px !important; box-shadow: var(--shadow-sm) !important; }
+:focus-visible { outline: 2px solid #0A6B3C; outline-offset: 2px; }
+
+/* Chrome around the page */
+.header-container { box-shadow: var(--shadow-sm); }
+.app-main-content > * { animation: page-in 0.18s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .app-main-content > * { animation: none; } button { transition: none; } }
+
+@media (max-width: 640px) {
+  .stat-row { grid-template-columns: 1fr 1fr !important; }
+  .stat-row > div { padding: 0.6rem 0.75rem !important; }
+  .stat-row > div[data-testid="milk-card"], .stat-row > div[data-testid="subs-milk-card"], .stat-row > div[data-testid="orders-milk-card"] { grid-column: 1 / -1; }
+}
+
+/* The logo green is deep, so on the dark theme green text is lifted to stay readable */
+html.dark main [style^="color: rgb(0, 80, 42)"], html.dark main [style*="; color: rgb(0, 80, 42)"],
+html.dark main [style^="color: rgb(10, 107, 60)"], html.dark main [style*="; color: rgb(10, 107, 60)"] { color: #34D399 !important; }
+html.dark .sidenav-item.active, html.dark .sidenav-item.active svg, html.dark .sidenav-console, html.dark .header-hub-pill { color: #34D399 !important; }
+
+/* ===== Theme: white side menu, light grey page ===== */
+:root { --bg-main: #F5F6F8; --border-color: #E4E7EC; }
+:root:not(.dark) main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) { background-color: #FFFFFF; }
+/* the logo is deep green, so on the dark theme it sits on a white label */
+html.dark .sidenav-brand img { background: #FFFFFF; border-radius: 8px; padding: 3px 8px; }
+
+/* =====================================================================
+   Theme: Plus Jakarta Sans, white rounded panels, deep green highlight
+   ===================================================================== */
+:root { --bg-main: #F3F5F8; --border-color: #E8EBF1; --text-main: #14213A; --text-muted: #5B6783;
+        --shadow-sm: 0 1px 2px rgba(20, 33, 58, 0.05); --shadow-panel: 0 8px 24px rgba(20, 33, 58, 0.06); }
+html.dark { --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.35); }
+body, button, input, select, textarea { font-family: var(--font-body); }
+body { font-feature-settings: normal; }
+h1, h2, h3, .header-page-title { letter-spacing: -0.02em; }
+
+/* Small typewriter details: column headings, box titles and order numbers.
+   Phone numbers and emails stay in the normal font, which is easier to read. */
+main table th, .stat-row [style*="text-transform: uppercase"], .stat-row .metric-label,
+.dl-order-no, .id-mono { font-family: var(--font-mono) !important; }
+main table th { font-size: 0.66rem !important; letter-spacing: 0.05em !important; }
+
+/* Panels */
+.stat-row > div, .card-panel, .metric-card { border-radius: 16px !important; box-shadow: var(--shadow-panel) !important; }
+main .table-container { background: var(--bg-card) !important; border: 1px solid var(--border-color) !important; border-radius: 16px !important; box-shadow: var(--shadow-panel); }
+main .dl-table-wrap { padding: 0 1.1rem; }
+.flat-table tbody tr:last-child td { border-bottom: none !important; }
+@media (min-width: 641px) {
+  .flat-table td { padding-top: 1.05rem !important; padding-bottom: 1.05rem !important; }
+  html:not(.dark) .flat-table tbody tr:hover td { background: transparent !important; }
+}
+main button, main select, main input { border-radius: 10px; }
+
+/* A rounded gradient tile beside each person */
+.admin-table td:first-child div[style*="border-radius: 50%"] { border-radius: 12px !important; background: linear-gradient(135deg, #00502A, #2FA56A) !important; color: #FFFFFF !important; flex-shrink: 0; }
+@media (min-width: 641px) {
+  .person-table td:first-child:not([colspan]) { position: relative; padding-left: 52px !important; font-weight: 700 !important; }
+  .person-table td:first-child:not([colspan])::before {
+    content: ''; position: absolute; left: 0; top: 1.05rem; width: 38px; height: 38px; border-radius: 12px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center / 20px no-repeat,
+      linear-gradient(135deg, #00502A, #2FA56A);
+  }
+  .person-table th:first-child { padding-left: 0 !important; }
+}
+
+/* The total that matters most on a page: a soft green tint, deep green figures */
+.stat-row > div[data-testid$="milk-card"], .stat-row > div.stat-highlight { background: #EDF7F1 !important; border-color: #CFE8DA !important; }
+.stat-row > div[data-testid$="milk-card"] [style*="text-transform: uppercase"], .stat-row > div.stat-highlight [style*="text-transform: uppercase"],
+.stat-row > div[data-testid$="milk-card"] [style][style][style*="font-size: 1.65rem"], .stat-row > div[data-testid$="milk-card"] [style][style][style*="font-size: 1.75rem"],
+.stat-row > div[data-testid$="milk-card"] [style][style][style*="font-size: 1.85rem"], .stat-row > div.stat-highlight [style][style][style*="font-size"]:not([style*="text-transform"]) { color: #00502A !important; }
+.stat-row > div[data-testid$="milk-card"] [style*="border-top"] { border-top-color: #CFE8DA !important; }
+html.dark .stat-row > div[data-testid$="milk-card"], html.dark .stat-row > div.stat-highlight { background: #10291D !important; border-color: #1F4A33 !important; }
+html.dark .stat-row > div[data-testid$="milk-card"] *, html.dark .stat-row > div.stat-highlight * { color: #D6F5E4 !important; }
+
+/* Tabs */
+[role="tablist"] button[aria-selected="true"] { border-radius: 10px 10px 0 0; }
+
+/* The printed bill keeps the lettering it had */
+#printable-bill-invoice, #printable-bill-invoice * { font-family: 'Inter', system-ui, sans-serif !important; }
+/* a table already inside a box does not get a second one */
+main .card-panel .table-container, main div[style*="border-radius: 16px"] > .table-container { border: none !important; border-radius: 0 !important; box-shadow: none; }
+@media (max-width: 640px) { main .dl-table-wrap { padding: 0 0.85rem; } }
+
+/* An empty list shows just its message: no column headings, no stray scrollbars */
+main .flat-table:has(tbody td[colspan]:only-child):not(:has(tbody td:not([colspan]))) thead { display: none; }
+main .flat-table tbody td[colspan] { border-bottom: none !important; }
+main .dl-table-wrap { overflow-y: hidden !important; }
+main [role="tablist"] { overflow-y: hidden; scrollbar-width: none; }
+main [role="tablist"]::-webkit-scrollbar { display: none; }
+
+/* the column headings sit straight on the white panel, without a grey strip */
+main .dl-table-wrap thead tr, main .dl-table-wrap thead th { background: transparent !important; }
+
+/* ===== Darker, easier-to-read lettering ===== */
+:root { --text-main: #0B1426; --text-muted: #36415A; }
+html.dark { --text-main: #F3F4F6; --text-muted: #C3CBD8; }
+body { font-weight: 500; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; text-rendering: optimizeLegibility; }
+input::placeholder, textarea::placeholder { color: #667085; opacity: 1; }
+main table th { color: #2B364D !important; }
+html.dark main table th { color: #C3CBD8 !important; }
+.sidenav-heading { color: var(--text-muted); }
+
+/* ===== Summary boxes: bigger, thicker lettering ===== */
+.stat-row > div, .stat-row > div div, .stat-row > div span { font-weight: 600; }
+main .stat-row [style*="text-transform: uppercase"], main .stat-row .metric-label {
+  font-family: var(--font-body) !important; font-size: 0.82rem !important; font-weight: 800 !important; letter-spacing: 0.03em !important;
+}
+main .stat-row > div [style*="font-size: 1.4rem"], main .stat-row > div [style*="font-size: 1.5rem"], main .stat-row > div [style*="font-size: 1.6rem"],
+main .stat-row > div [style*="font-size: 1.65rem"], main .stat-row > div [style*="font-size: 1.7rem"], main .stat-row > div [style*="font-size: 1.75rem"],
+main .stat-row > div [style*="font-size: 1.8rem"], main .stat-row > div [style*="font-size: 1.85rem"], main .stat-row > div [style*="font-size: 2rem"],
+main .stat-row > div [style*="font-size: 2.2rem"], main .stat-row .metric-value {
+  font-size: 2rem !important; font-weight: 800 !important; letter-spacing: -0.02em !important; line-height: 1.2 !important; margin: 4px 0 2px !important;
+}
+/* the explaining line and the bottle counts */
+main .stat-row > div [style*="font-size: 0.78rem"], main .stat-row > div [style*="font-size: 0.8rem"], main .stat-row > div [style*="font-size: 0.82rem"],
+main .stat-row > div [style*="font-size: 0.84rem"] { font-size: 0.9rem !important; }
+main .stat-row > div strong { font-size: 1rem; font-weight: 800; }
+@media (max-width: 640px) {
+  main .stat-row [style*="text-transform: uppercase"], main .stat-row .metric-label { font-size: 0.72rem !important; }
+  main .stat-row > div [style*="font-size: 1.65rem"], main .stat-row > div [style*="font-size: 1.75rem"], main .stat-row > div [style*="font-size: 1.85rem"] { font-size: 1.7rem !important; }
+}
+
+/* ===== Summary boxes: compact, still bold ===== */
+main .stat-row { gap: 0.6rem !important; }
+main .stat-row > div { padding: 0.55rem 0.85rem !important; border-radius: 12px !important; line-height: 1.35; }
+main .stat-row [style*="text-transform: uppercase"], main .stat-row .metric-label { font-size: 0.7rem !important; line-height: 1.3; }
+main .stat-row > div [style*="font-size: 1.4rem"], main .stat-row > div [style*="font-size: 1.5rem"], main .stat-row > div [style*="font-size: 1.6rem"],
+main .stat-row > div [style*="font-size: 1.65rem"], main .stat-row > div [style*="font-size: 1.7rem"], main .stat-row > div [style*="font-size: 1.75rem"],
+main .stat-row > div [style*="font-size: 1.8rem"], main .stat-row > div [style*="font-size: 1.85rem"], main .stat-row > div [style*="font-size: 2rem"],
+main .stat-row > div [style*="font-size: 2.2rem"], main .stat-row .metric-value {
+  font-size: 1.4rem !important; line-height: 1.2 !important; margin: 1px 0 0 !important;
+}
+main .stat-row > div [style*="font-size: 0.78rem"], main .stat-row > div [style*="font-size: 0.8rem"], main .stat-row > div [style*="font-size: 0.82rem"],
+main .stat-row > div [style*="font-size: 0.84rem"] { font-size: 0.76rem !important; line-height: 1.35; }
+main .stat-row > div strong { font-size: 0.82rem; }
+main .stat-row > div [style*="border-top"] { margin-top: 3px !important; padding-top: 3px !important; gap: 0 !important; }
+main .stat-row > div div[style*="width: 40px"][style*="height: 40px"], main .stat-row > div div[style*="width: 44px"][style*="height: 44px"],
+main .stat-row > div div[style*="width: 48px"][style*="height: 48px"] { width: 28px !important; height: 28px !important; }
+@media (max-width: 640px) {
+  main .stat-row > div { padding: 0.5rem 0.65rem !important; }
+  main .stat-row > div [style*="font-size: 1.65rem"], main .stat-row > div [style*="font-size: 1.75rem"], main .stat-row > div [style*="font-size: 1.85rem"] { font-size: 1.3rem !important; }
+}
+
+/* Customers list */
+.customers-table td { vertical-align: top !important; }
+.customers-table td:first-child > div { align-items: flex-start !important; }

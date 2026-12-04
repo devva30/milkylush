@@ -21,7 +21,7 @@ export function ProductThumb({ hubId, productId, name, size = 48, radius = 10 }:
   return (
     <div title={name} style={{
       width: size, height: size, borderRadius: radius, flexShrink: 0, backgroundColor: '#F1F5F9',
-      border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94A3B8',
+      border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5B6475',
     }}>
       <Package size={Math.round(size * 0.45)} />
     </div>

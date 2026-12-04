@@ -393,12 +393,12 @@ These are real messages and each one is chargeable.`
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', textAlign: 'left' }}>
       <div>
-        <h1 style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+        <h1 className="page-heading" style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
           {selectedTab === 'whatsapp-campaigns' && 'WhatsApp Promotional Campaigns'}
           {selectedTab === 'whatsapp-notifications' && 'Automated Order & Delivery WhatsApp Alerts'}
           {selectedTab === 'customer-cohorts' && 'Customer Cohorts & Segment Analytics'}
         </h1>
-        <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
+        <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
           {selectedTab === 'whatsapp-campaigns' && 'Broadcast promotional messages, seasonal offers & discount codes via WhatsApp Business Cloud API.'}
           {selectedTab === 'whatsapp-notifications' && 'Automated transactional messages triggered on Order Placed, Out for Delivery, and Doorstep Photo Verified.'}
           {selectedTab === 'customer-cohorts' && 'Real-time customer segment aggregation, retention rates and automated campaign triggers.'}
@@ -435,7 +435,7 @@ These are real messages and each one is chargeable.`
                 return (
                   <div
                     key={key}
-                    style={{ padding: '0.9rem 1rem', borderRadius: '14px', border: `1px solid ${changed ? '#047857' : 'var(--border-color)'}`, backgroundColor: 'var(--bg-main)' }}
+                    style={{ padding: '0.9rem 1rem', borderRadius: '14px', border: `1px solid ${changed ? '#00502A' : 'var(--border-color)'}`, backgroundColor: 'var(--bg-main)' }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                       <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: busy ? 'wait' : 'pointer' }}>
@@ -456,7 +456,7 @@ These are real messages and each one is chargeable.`
                           fontWeight: 700,
                           padding: '2px 10px',
                           borderRadius: '10px',
-                          color: live.enabled ? '#047857' : '#92400E',
+                          color: live.enabled ? '#00502A' : '#92400E',
                           backgroundColor: live.enabled ? '#ECFDF5' : '#FEF3C7',
                         }}
                       >
@@ -512,7 +512,7 @@ These are real messages and each one is chargeable.`
                           padding: '0.5rem 1.1rem',
                           borderRadius: '10px',
                           border: 'none',
-                          backgroundColor: !changed || !daysValid ? '#94A3B8' : '#047857',
+                          backgroundColor: !changed || !daysValid ? '#94A3B8' : '#00502A',
                           color: '#FFFFFF',
                           fontSize: '0.8rem',
                           fontWeight: 700,
@@ -522,7 +522,7 @@ These are real messages and each one is chargeable.`
                         {busy ? 'Saving…' : 'Save'}
                       </button>
 
-                      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: !daysValid ? '#B91C1C' : changed ? '#92400E' : '#047857' }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: !daysValid ? '#B91C1C' : changed ? '#92400E' : '#00502A' }}>
                         {!daysValid
                           ? 'Days must be between 1 and 30'
                           : changed
@@ -573,7 +573,7 @@ These are real messages and each one is chargeable.`
                 padding: '0.5rem 1.1rem',
                 borderRadius: '10px',
                 border: 'none',
-                backgroundColor: !alertChanged || !alertValid || alertSaving ? '#94A3B8' : '#047857',
+                backgroundColor: !alertChanged || !alertValid || alertSaving ? '#94A3B8' : '#00502A',
                 color: '#FFFFFF',
                 fontSize: '0.8rem',
                 fontWeight: 700,
@@ -582,7 +582,7 @@ These are real messages and each one is chargeable.`
             >
               {alertSaving ? 'Saving…' : 'Save'}
             </button>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: alertNote ? (alertNote.ok ? '#047857' : '#B91C1C') : !alertValid ? '#B91C1C' : alertChanged ? '#92400E' : 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: alertNote ? (alertNote.ok ? '#00502A' : '#B91C1C') : !alertValid ? '#B91C1C' : alertChanged ? '#92400E' : 'var(--text-muted)' }}>
               {alertLoading
                 ? 'Loading…'
                 : alertNote
@@ -699,7 +699,7 @@ These are real messages and each one is chargeable.`
                   />
                   {typedText.trim() && (
                     <div style={{ fontSize: '0.84rem', fontWeight: 600 }}>
-                      <span style={{ color: '#047857' }}>{typed.contacts.length} valid number(s)</span>
+                      <span style={{ color: '#00502A' }}>{typed.contacts.length} valid number(s)</span>
                       {typed.repeated > 0 && <span style={{ color: '#92400E' }}> · {typed.repeated} repeated removed</span>}
                       {typed.bad.length > 0 && (
                         <span style={{ color: '#B91C1C' }}> · not valid: {typed.bad.slice(0, 4).join(', ')}{typed.bad.length > 4 ? '…' : ''}</span>
@@ -753,7 +753,7 @@ These are real messages and each one is chargeable.`
                           phone column below.
                         </div>
                       ) : (
-                        <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857' }}>
+                        <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#00502A' }}>
                           {imported.contacts.length} ready to message
                           {imported.duplicates > 0 && (
                             <span style={{ color: '#92400E' }}> · {imported.duplicates} repeated number(s) removed</span>
@@ -910,7 +910,7 @@ These are real messages and each one is chargeable.`
                   width: '100%',
                   padding: '0.75rem',
                   borderRadius: '12px',
-                  backgroundColor: !canSend ? '#94A3B8' : '#047857',
+                  backgroundColor: !canSend ? '#94A3B8' : '#00502A',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 700,
@@ -920,7 +920,7 @@ These are real messages and each one is chargeable.`
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 4px 14px rgba(4, 120, 87, 0.25)',
+                  boxShadow: '0 4px 14px rgba(0, 80, 42, 0.25)',
                 }}
               >
                 <Send size={16} />
@@ -950,7 +950,7 @@ These are real messages and each one is chargeable.`
 
               {results && (
                 <div style={{ padding: '0.85rem', borderRadius: '12px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)' }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#047857', marginBottom: failedResults.length ? '8px' : 0 }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#00502A', marginBottom: failedResults.length ? '8px' : 0 }}>
                     Sent {sentCount} of {results.length}
                     {failedResults.length > 0 && ` · ${failedResults.length} failed`}
                   </div>
@@ -981,7 +981,7 @@ These are real messages and each one is chargeable.`
                         type="button"
                         data-testid="retry-failed"
                         onClick={handleRetryFailed}
-                        style={{ padding: '0.35rem 0.8rem', borderRadius: '8px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                        style={{ padding: '0.35rem 0.8rem', borderRadius: '8px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
                       >
                         Retry the {failedResults.length} that failed
                       </button>
@@ -994,30 +994,30 @@ These are real messages and each one is chargeable.`
 
           {/* Live Preview Card */}
           <div style={{ backgroundColor: '#ECFDF5', padding: '1.5rem', borderRadius: '20px', border: '1px solid #A7F3D0' }}>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '1rem' }}>
-              💬 WhatsApp Customer Phone Screen Preview
+            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+              WhatsApp Customer Phone Screen Preview
             </div>
 
             <div style={{ backgroundColor: '#FFFFFF', padding: '1rem', borderRadius: '16px', border: '1px solid #A7F3D0', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px', borderBottom: '1px solid #E2E8F0', paddingBottom: '8px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#047857', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700 }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#00502A', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700 }}>
                   ML
                 </div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#047857' }}>MilkyLush Official Verified</div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#00502A' }}>MilkyLush Official Verified</div>
               </div>
 
               <div style={{ backgroundColor: '#E2F4E9', padding: '0.85rem', borderRadius: '12px', fontSize: '0.85rem', color: '#1E293B', lineHeight: 1.4 }}>
                 {selectedTemplate ? (
                   <>
                     Template <strong>{selectedTemplate}</strong> will be delivered exactly as Meta approved it.
-                    <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '6px' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '6px' }}>
                       Open Getgabs to see or edit the approved wording.
                     </div>
                   </>
                 ) : (
                   'Choose an approved template to broadcast.'
                 )}
-                <div style={{ fontSize: '0.76rem', color: '#047857', textAlign: 'right', marginTop: '6px', fontWeight: 600 }}>
+                <div style={{ fontSize: '0.76rem', color: '#00502A', textAlign: 'right', marginTop: '6px', fontWeight: 600 }}>
                   Verified WhatsApp Business
                 </div>
               </div>
@@ -1034,14 +1034,14 @@ These are real messages and each one is chargeable.`
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {[
-              { title: 'Doorstep Drop Completed (with Photo Verification)', trigger: 'Triggered when delivery partner completes drop with photo proof', template: '✅ Hello {Name}, your morning Milk Drop of 1 L Farm Fresh Milk is completed at your doorstep! View photo proof: {ProofUrl}', active: true },
-              { title: 'Order Out For Delivery', trigger: 'Triggered when rider starts route', template: '🛵 Hello {Name}, your MilkyLush delivery is out with our partner {RiderName}. Arriving before 7:00 AM.', active: true },
-              { title: 'Subscription Low Wallet Alert', trigger: 'Triggered when balance falls below ₹100', template: '⚠️ Dear {Name}, your wallet balance is low (₹{Balance}). Please recharge to ensure uninterrupted morning milk drops.', active: true },
+              { title: 'Doorstep Drop Completed (with Photo Verification)', trigger: 'Triggered when delivery partner completes drop with photo proof', template: 'Hello {Name}, your morning Milk Drop of 1 L Farm Fresh Milk is completed at your doorstep! View photo proof: {ProofUrl}', active: true },
+              { title: 'Order Out For Delivery', trigger: 'Triggered when rider starts route', template: 'Hello {Name}, your MilkyLush delivery is out with our partner {RiderName}. Arriving before 7:00 AM.', active: true },
+              { title: 'Subscription Low Wallet Alert', trigger: 'Triggered when balance falls below ₹100', template: 'Dear {Name}, your wallet balance is low (₹{Balance}). Please recharge to ensure uninterrupted morning milk drops.', active: true },
             ].map((t) => (
               <div key={t.title} style={{ padding: '1rem', borderRadius: '14px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--text-main)' }}>{t.title}</div>
-                  <span style={{ backgroundColor: '#ECFDF5', color: '#047857', padding: '3px 10px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: 700 }}>ACTIVE</span>
+                  <span style={{ backgroundColor: '#ECFDF5', color: '#00502A', padding: '3px 10px', borderRadius: '10px', fontSize: '0.8rem', fontWeight: 700 }}>ACTIVE</span>
                 </div>
                 <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginBottom: '8px' }}>{t.trigger}</div>
                 <div style={{ backgroundColor: 'var(--bg-card)', padding: '0.65rem', borderRadius: '8px', fontSize: '0.8rem', color: 'var(--text-main)', border: '1px solid var(--border-color)' }}>
@@ -1074,10 +1074,10 @@ These are real messages and each one is chargeable.`
                 {dynamicCohorts.map((c) => (
                   <tr key={c.name} style={{ borderBottom: '1px solid var(--border-color)' }}>
                     <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: 'var(--text-main)' }}>{c.name}</td>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#047857' }}>{c.count}</td>
+                    <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#00502A' }}>{c.count}</td>
                     <td style={{ padding: '0.75rem 1rem', color: 'var(--text-main)', fontWeight: 600 }}>{c.avgSpend}</td>
                     <td style={{ padding: '0.75rem 1rem' }}>
-                      <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0284C7', backgroundColor: '#E0F2FE', padding: '3px 8px', borderRadius: '8px' }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', backgroundColor: '#F1F5F9', padding: '3px 8px', borderRadius: '8px' }}>
                         {c.retentionRate}
                       </span>
                     </td>
@@ -1085,7 +1085,7 @@ These are real messages and each one is chargeable.`
                       <button 
                         type="button" 
                         onClick={() => alert(`Initiated WhatsApp campaign trigger for cohort: ${c.name}`)} 
-                        style={{ padding: '0.4rem 0.85rem', borderRadius: '8px', backgroundColor: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer' }}
+                        style={{ padding: '0.4rem 0.85rem', borderRadius: '8px', backgroundColor: '#ECFDF5', color: '#00502A', border: '1px solid #A7F3D0', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer' }}
                       >
                         {c.action}
                       </button>

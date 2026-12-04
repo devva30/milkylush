@@ -41,10 +41,10 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-            📍 Live Rider GPS Tracking & Telemetry
+          <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+            Live Rider GPS Tracking & Telemetry
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
             Real-time GPS route monitoring for delivery partners in {selectedHubId}.
           </p>
         </div>
@@ -58,8 +58,8 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
           borderRadius: '12px',
           border: onlineCount > 0 ? '1px solid #A7F3D0' : '1px solid #E2E8F0'
         }}>
-          <Radio size={16} style={{ color: onlineCount > 0 ? '#047857' : '#64748B' }} className={onlineCount > 0 ? 'animate-pulse' : ''} />
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: onlineCount > 0 ? '#047857' : '#64748B' }}>
+          <Radio size={16} style={{ color: onlineCount > 0 ? '#00502A' : '#64748B' }} className={onlineCount > 0 ? 'animate-pulse' : ''} />
+          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: onlineCount > 0 ? '#00502A' : '#64748B' }}>
             {onlineCount} {onlineCount === 1 ? 'Rider' : 'Riders'} Online (On Duty)
           </span>
         </div>
@@ -72,10 +72,10 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
             <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1E293B', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Navigation size={18} style={{ color: '#047857' }} /> Live GPS Map View — {selectedAgent ? selectedAgent.name : selectedHubId}
+              <Navigation size={18} style={{ color: '#00502A' }} /> Live GPS Map View — {selectedAgent ? selectedAgent.name : selectedHubId}
             </span>
             {selectedAgent && (
-              <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '8px', border: '1px solid #A7F3D0' }}>
+              <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#00502A', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '8px', border: '1px solid #A7F3D0' }}>
                 GPS Coords: {currentLat.toFixed(5)}, {currentLng.toFixed(5)}
               </span>
             )}
@@ -96,17 +96,17 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
           {selectedAgent && (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', backgroundColor: '#F8FAFC', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid #E2E8F0', fontSize: '0.82rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <ShieldCheck size={18} style={{ color: '#047857' }} />
+                <ShieldCheck size={18} style={{ color: '#00502A' }} />
                 <div>
                   <div style={{ fontWeight: 700, color: '#1E293B' }}>{selectedAgent.name} ({selectedAgent.phone || '—'})</div>
-                  <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Assigned Zone: {selectedAgent.assignedZone || selectedHubId}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Assigned Zone: {selectedAgent.assignedZone || selectedHubId}</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <a
                   href={`tel:${selectedAgent.phone || ''}`}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: '#047857', color: '#FFFFFF', padding: '4px 12px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '0.82rem' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: '#00502A', color: '#FFFFFF', padding: '4px 12px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '0.82rem' }}
                 >
                   <Phone size={13} /> Call Rider
                 </a>
@@ -125,7 +125,7 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxHeight: '500px', overflowY: 'auto' }}>
             {activeAgents.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: '#94A3B8', fontSize: '0.82rem' }}>
+              <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: '#5B6475', fontSize: '0.82rem' }}>
                 No active riders registered in this hub.
               </div>
             ) : (
@@ -139,7 +139,7 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
                     style={{
                       padding: '0.85rem',
                       borderRadius: '12px',
-                      border: isSelected ? '2px solid #047857' : '1px solid #E2E8F0',
+                      border: isSelected ? '2px solid #00502A' : '1px solid #E2E8F0',
                       backgroundColor: isSelected ? '#ECFDF5' : '#F8FAFC',
                       display: 'flex',
                       justifyContent: 'space-between',
@@ -150,12 +150,12 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
                   >
                     <div>
                       <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1E293B' }}>
-                        🚴 {agent.name}
+                        {agent.name}
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                         Zone: {agent.assignedZone || 'Hosur Central'}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#047857', fontWeight: 600, marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.78rem', color: '#00502A', fontWeight: 600, marginTop: '2px' }}>
                         GPS: {agent.lat.toFixed(4)}, {agent.lng.toFixed(4)}
                       </div>
                     </div>
@@ -164,15 +164,15 @@ export default function DispatchLiveTrackingPage({ hubDeliveryAgents, selectedHu
                       <span style={{
                         fontSize: '0.75rem',
                         fontWeight: 700,
-                        color: agent.isOnline ? '#047857' : '#64748B',
+                        color: agent.isOnline ? '#00502A' : '#64748B',
                         backgroundColor: agent.isOnline ? '#DCFCE7' : '#F1F5F9',
                         padding: '2px 8px',
                         borderRadius: '10px'
                       }}>
-                        {agent.isOnline ? '🟢 Live GPS' : '⚪ Off Duty'}
+                        {agent.isOnline ? 'Live GPS' : 'Off Duty'}
                       </span>
                       {isSelected && (
-                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857' }}>
+                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#00502A' }}>
                           ✓ Tracking
                         </span>
                       )}

@@ -107,12 +107,12 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* Header Toolbar */}
       <div>
-        <h1 style={{ fontSize: '1.6rem', fontWeight: 700, color: '#166534', margin: 0 }}>
+        <h1 className="page-heading" style={{ fontSize: '1.6rem', fontWeight: 700, color: '#166534', margin: 0 }}>
           {selectedTab === 'counter-sales' && 'Counter Sales POS & Direct Billing'}
           {selectedTab === 'daily-sales-load' && 'Daily Fleet Sales Load Sheet'}
           {selectedTab === 'sales-requirement' && 'Sales Requirement & Demand Forecast'}
         </h1>
-        <p style={{ fontSize: '0.85rem', color: '#64748B', margin: '4px 0 0 0' }}>
+        <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
           {selectedTab === 'counter-sales' && 'Direct store walk-in customer billing with cash / UPI instant receipts.'}
           {selectedTab === 'daily-sales-load' && 'Dispatch route product allocation and crate count loading manifests.'}
           {selectedTab === 'sales-requirement' && 'Projected dairy products required for tomorrow morning drops.'}
@@ -147,7 +147,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
                 >
                   <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#1E293B', marginBottom: '4px' }}>{prod.name}</div>
                   <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#166534' }}>₹{prod.price}</div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px' }}>{prod.unit || '—'}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>{prod.unit || '—'}</div>
                 </div>
               ))}
             </div>
@@ -160,7 +160,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
             </div>
 
             {cart.length === 0 ? (
-              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#94A3B8', padding: '2rem' }}>
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#5B6475', padding: '2rem' }}>
                 <ShoppingBag size={36} style={{ marginBottom: '8px' }} />
                 <div>Click items on the left to add to cart</div>
               </div>
@@ -171,7 +171,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
                     <div key={item.product.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.6rem', borderRadius: '10px', backgroundColor: '#F8FAFC' }}>
                       <div>
                         <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#1E293B' }}>{item.product.name}</div>
-                        <div style={{ fontSize: '0.8rem', color: '#64748B' }}>₹{item.product.price} x {item.qty}</div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>₹{item.product.price} x {item.qty}</div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <span style={{ fontWeight: 700, color: '#166534', fontSize: '0.9rem' }}>₹{(item.product.price * item.qty).toFixed(2)}</span>
@@ -185,7 +185,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
 
                 <div style={{ borderTop: '2px solid #E2E8F0', paddingTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div>
-                    <label style={{ fontSize: '0.84rem', fontWeight: 600, color: '#475569', display: 'block', marginBottom: '4px' }}>Customer Phone (Optional)</label>
+                    <label style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Customer Phone (Optional)</label>
                     <input
                       type="text"
                       placeholder="Enter customer 10-digit phone..."
@@ -276,7 +276,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
 
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: '#475569' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>ROUTE / VEHICLE</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>RIDER PARTNER</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>MILK BOTTLES LOADED</th>
@@ -286,15 +286,15 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
             </thead>
             <tbody>
               {loadRows.length === 0 && (
-                <tr><td colSpan={5} style={{ padding: '1rem', textAlign: 'center', color: '#64748B' }}>{drops.loading ? 'Loading…' : `No drops for ${formatDay(today)}. Generate deliveries first.`}</td></tr>
+                <tr><td colSpan={5} style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>{drops.loading ? 'Loading…' : `No drops for ${formatDay(today)}. Generate deliveries first.`}</td></tr>
               )}
               {[...loadRows
 ].map((r) => (
                 <tr key={r.route} style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#1E293B' }}>{r.route}</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#475569' }}>{r.rider}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{r.rider}</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#166534' }}>{r.bottles}</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{r.crates}</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{r.crates}</td>
                   <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                     <span style={{ backgroundColor: '#DCFCE7', color: '#166534', padding: '4px 8px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700 }}>
                       {r.status}
@@ -315,7 +315,7 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
 
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: '#475569' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '2px solid #E2E8F0', textAlign: 'left', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>PRODUCT</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>SUBSCRIPTION DROPS</th>
                 <th style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>STORE COUNTER BUFFER</th>
@@ -324,13 +324,13 @@ export default function CounterSalesPage({ selectedTab, selectedHubId }: Counter
             </thead>
             <tbody>
               {requirementRows.length === 0 && (
-                <tr><td colSpan={4} style={{ padding: '1rem', textAlign: 'center', color: '#64748B' }}>{drops.loading ? 'Loading…' : `No drops generated for ${formatDay(tomorrow)} yet. Generate deliveries for tomorrow first.`}</td></tr>
+                <tr><td colSpan={4} style={{ padding: '1rem', textAlign: 'center', color: 'var(--text-muted)' }}>{drops.loading ? 'Loading…' : `No drops generated for ${formatDay(tomorrow)} yet. Generate deliveries for tomorrow first.`}</td></tr>
               )}
               {requirementRows.map((p) => (
                 <tr key={p.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#1E293B' }}>{p.name}</td>
                   <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#166534' }}>{p.qty} units</td>
-                  <td style={{ padding: '0.75rem 1rem', color: '#64748B' }}>{p.buffer} units buffer ({loadSettings.counterBufferPercent}%)</td>
+                  <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>{p.buffer} units buffer ({loadSettings.counterBufferPercent}%)</td>
                   <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 700, color: '#166534' }}>{p.total} units</td>
                 </tr>
               ))}

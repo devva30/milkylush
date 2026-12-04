@@ -242,7 +242,7 @@ export default function ManageSubscriptionsPage({
             width: '48px',
             height: '48px',
             borderRadius: '14px',
-            backgroundColor: '#047857',
+            backgroundColor: '#00502A',
             color: '#FFFFFF',
             display: 'flex',
             alignItems: 'center',
@@ -252,10 +252,10 @@ export default function ManageSubscriptionsPage({
             <BarChart2 size={24} />
           </div>
           <div>
-            <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.35rem', fontWeight: 700, margin: 0, color: '#064E3B' }}>
-              📊 Subscription Analytics &amp; Plans Console
+            <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.35rem', fontWeight: 700, margin: 0, color: '#064E3B' }}>
+              Subscription Analytics &amp; Plans Console
             </h2>
-            <div style={{ fontSize: '0.8rem', color: '#047857', marginTop: '3px' }}>
+            <div className="page-sub" style={{ fontSize: '0.8rem', color: '#00502A', marginTop: '3px' }}>
               Track subscription retention metrics, expiring customer alerts, and configure app checkout prepaid discount packages for {hubCodeName}.
             </div>
           </div>
@@ -295,7 +295,7 @@ export default function ManageSubscriptionsPage({
               padding: '0.5rem 1rem',
               borderRadius: '10px',
               backgroundColor: '#FFFFFF',
-              color: '#047857',
+              color: '#00502A',
               fontWeight: 600,
               fontSize: '0.8rem',
               border: '1px solid #A7F3D0',
@@ -305,7 +305,7 @@ export default function ManageSubscriptionsPage({
               gap: '6px'
             }}
           >
-            📊 Export Analytics CSV
+            Export Analytics CSV
           </button>
 
           <button
@@ -313,7 +313,7 @@ export default function ManageSubscriptionsPage({
             style={{
               padding: '0.5rem 1rem',
               borderRadius: '10px',
-              backgroundColor: '#047857',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               fontWeight: 600,
               fontSize: '0.8rem',
@@ -337,7 +337,7 @@ export default function ManageSubscriptionsPage({
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>RETENTION &amp; CHURN</span>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '8px' }}>{a ? `${totalActive} active` : '…'}</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '8px' }}>{a ? `${totalActive} active` : '…'}</span>
             </div>
             <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.4rem', fontFamily: 'var(--font-title)' }}>
               {a ? `${retention}%` : '…'}
@@ -350,11 +350,11 @@ export default function ManageSubscriptionsPage({
           {/* Retention Progress Bar */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 600, marginBottom: '4px' }}>
-              <span style={{ color: '#047857' }}>Active Retained ({retention}%)</span>
+              <span style={{ color: '#00502A' }}>Active Retained ({retention}%)</span>
               <span style={{ color: '#DC2626' }}>Churn ({churn}%)</span>
             </div>
             <div style={{ height: '8px', backgroundColor: '#FEE2E2', borderRadius: '4px', overflow: 'hidden', display: 'flex' }}>
-              <div style={{ width: `${retention}%`, backgroundColor: '#047857', height: '100%' }}></div>
+              <div style={{ width: `${retention}%`, backgroundColor: '#00502A', height: '100%' }}></div>
             </div>
           </div>
         </div>
@@ -364,7 +364,7 @@ export default function ManageSubscriptionsPage({
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>PACKAGE PREFERENCE</span>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0284C7', backgroundColor: '#EFF6FF', padding: '2px 8px', borderRadius: '8px' }}>Top: {top && top.n > 0 ? top.title : '—'}</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: '8px' }}>Top: {top && top.n > 0 ? top.title : '—'}</span>
             </div>
             <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '0.4rem', fontFamily: 'var(--font-title)' }}>
               {top ? `${top.pct}%` : '0%'}
@@ -380,7 +380,7 @@ export default function ManageSubscriptionsPage({
               <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem' }}>
                 <span style={{ width: '90px', color: 'var(--text-muted)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.title}</span>
                 <div style={{ flex: 1, backgroundColor: 'var(--bg-main)', height: '6px', borderRadius: '3px', overflow: 'hidden' }}>
-                  <div style={{ width: `${p.pct}%`, backgroundColor: ['#047857', '#0284C7', '#9333EA'][i], height: '100%' }}></div>
+                  <div style={{ width: `${p.pct}%`, backgroundColor: ['#00502A', '#00502A', '#00502A'][i], height: '100%' }}></div>
                 </div>
                 <span style={{ fontWeight: 700, width: '30px' }}>{p.pct}%</span>
               </div>
@@ -393,9 +393,9 @@ export default function ManageSubscriptionsPage({
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>FORECAST REVENUE</span>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#9333EA', backgroundColor: '#F3E8FF', padding: '2px 8px', borderRadius: '8px' }}>MRR Growth</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', backgroundColor: '#F1F5F9', padding: '2px 8px', borderRadius: '8px' }}>MRR Growth</span>
             </div>
-            <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#047857', marginTop: '0.4rem', fontFamily: 'var(--font-title)' }}>
+            <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#00502A', marginTop: '0.4rem', fontFamily: 'var(--font-title)' }}>
               ₹{revenue30.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
             </div>
             <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '2px' }}>
@@ -404,7 +404,7 @@ export default function ManageSubscriptionsPage({
           </div>
 
           <div style={{ fontSize: '0.8rem', color: 'var(--text-main)', backgroundColor: 'var(--bg-main)', padding: '6px 10px', borderRadius: '8px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <TrendingUp size={15} color="#047857" /> <span>{growth === null ? 'No earlier 30 days to compare yet' : `${growth >= 0 ? '+' : ''}${growth}% vs previous 30 days`}</span>
+            <TrendingUp size={15} color="#00502A" /> <span>{growth === null ? 'No earlier 30 days to compare yet' : `${growth >= 0 ? '+' : ''}${growth}% vs previous 30 days`}</span>
           </div>
         </div>
 
@@ -415,14 +415,14 @@ export default function ManageSubscriptionsPage({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div>
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              🎁 Prepaid Subscription Packages (Offered in Customer App Checkout for All Hubs)
+              Prepaid Subscription Packages (Offered in Customer App Checkout for All Hubs)
             </h3>
             <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
               These package tiers are displayed directly on customer mobile app subscription checkout.
             </p>
           </div>
 
-          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 10px', borderRadius: '12px' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#00502A', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 10px', borderRadius: '12px' }}>
             {displayedPackages.filter((p: PrepaidPackage) => p.isActive).length} Active Checkout Packages ({hubCodeName})
           </span>
         </div>
@@ -435,7 +435,7 @@ export default function ManageSubscriptionsPage({
               style={{
                 backgroundColor: 'var(--bg-main)',
                 borderRadius: '14px',
-                border: pkg.isRecommended ? '2px solid #047857' : '1px solid var(--border-color)',
+                border: pkg.isRecommended ? '2px solid #00502A' : '1px solid var(--border-color)',
                 padding: '1.1rem',
                 display: 'flex',
                 flexDirection: 'column',
@@ -449,7 +449,7 @@ export default function ManageSubscriptionsPage({
                   position: 'absolute',
                   top: '-10px',
                   right: '14px',
-                  backgroundColor: '#047857',
+                  backgroundColor: '#00502A',
                   color: '#FFFFFF',
                   fontSize: '0.75rem',
                   fontWeight: 700,
@@ -457,7 +457,7 @@ export default function ManageSubscriptionsPage({
                   borderRadius: '8px',
                   letterSpacing: '0.05em'
                 }}>
-                  ⭐ RECOMMENDED
+                  RECOMMENDED
                 </span>
               )}
 
@@ -470,7 +470,7 @@ export default function ManageSubscriptionsPage({
                     fontSize: '0.8rem',
                     fontWeight: 700,
                     backgroundColor: (pkg.discountPercent || 0) > 0 ? '#ECFDF5' : '#F1F5F9',
-                    color: (pkg.discountPercent || 0) > 0 ? '#047857' : '#64748B',
+                    color: (pkg.discountPercent || 0) > 0 ? '#00502A' : '#64748B',
                     border: (pkg.discountPercent || 0) > 0 ? '1px solid #A7F3D0' : '1px solid #E2E8F0',
                     padding: '3px 9px',
                     borderRadius: '8px'
@@ -494,23 +494,23 @@ export default function ManageSubscriptionsPage({
                     borderRadius: '6px',
                     border: '1px solid #E5E7EB'
                   }}>
-                    🏢 Hub: {pkg.hubId === 'hosur' ? 'Hosur' : pkg.hubId === 'bengaluru' ? 'Bangalore E-City' : 'All Hubs (Global)'}
+                    Hub: {pkg.hubId === 'hosur' ? 'Hosur' : pkg.hubId === 'bengaluru' ? 'Bangalore E-City' : 'All Hubs (Global)'}
                   </span>
                   <span style={{
                     fontSize: '0.78rem',
                     fontWeight: 600,
-                    backgroundColor: '#EFF6FF',
-                    color: '#1D4ED8',
+                    backgroundColor: '#F1F5F9',
+                    color: '#334155',
                     padding: '2px 7px',
                     borderRadius: '6px',
-                    border: '1px solid #BFDBFE'
+                    border: '1px solid #E2E8F0'
                   }}>
-                    🥛 Product: {pkg.productName || (pkg.productId && pkg.productId !== 'all' ? pkg.productId : 'All Products')}
+                    Product: {pkg.productName || (pkg.productId && pkg.productId !== 'all' ? pkg.productId : 'All Products')}
                   </span>
                 </div>
 
-                <div style={{ fontSize: '0.8rem', color: pkg.isActive ? '#047857' : '#DC2626', fontWeight: 600, marginTop: '0.5rem' }}>
-                  {pkg.isActive ? '🟢 Active in App Checkout' : '🔴 Hidden from Checkout'}
+                <div style={{ fontSize: '0.8rem', color: pkg.isActive ? '#00502A' : '#DC2626', fontWeight: 600, marginTop: '0.5rem' }}>
+                  {pkg.isActive ? 'Active in App Checkout' : 'Hidden from Checkout'}
                 </div>
               </div>
 
@@ -563,7 +563,7 @@ export default function ManageSubscriptionsPage({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div>
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              ⚠️ Expiring Subscriptions &amp; Customer Retention Track
+              Expiring Subscriptions &amp; Customer Retention Track
             </h3>
             <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
               Identify subscribers expiring within the next 15 days to offer timely renewals and maintain high retention.
@@ -580,9 +580,9 @@ export default function ManageSubscriptionsPage({
           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
             {[
               { id: 'all', label: 'All Expiring' },
-              { id: 'high', label: '🔴 High Churn Risk' },
-              { id: 'medium', label: '🟡 Medium Risk' },
-              { id: 'low', label: '🟢 Low Risk' },
+              { id: 'high', label: 'High Churn Risk' },
+              { id: 'medium', label: 'Medium Risk' },
+              { id: 'low', label: 'Low Risk' },
             ].map((r) => (
               <button
                 key={r.id}
@@ -591,7 +591,7 @@ export default function ManageSubscriptionsPage({
                   padding: '0.35rem 0.75rem',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
-                  backgroundColor: riskFilter === r.id ? '#047857' : 'var(--bg-card)',
+                  backgroundColor: riskFilter === r.id ? '#00502A' : 'var(--bg-card)',
                   color: riskFilter === r.id ? '#FFFFFF' : 'var(--text-main)',
                   fontWeight: 600,
                   fontSize: '0.82rem',
@@ -642,16 +642,16 @@ export default function ManageSubscriptionsPage({
                 <tr key={exp.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                   <td style={{ padding: '0.75rem 0.85rem' }}>
                     <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-main)' }}>{exp.customerName}</div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>📞 {exp.phone}</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{exp.phone}</div>
                   </td>
 
                   <td style={{ padding: '0.75rem 0.85rem' }}>
                     <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-main)' }}>{exp.productName}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#047857', fontWeight: 600 }}>{exp.planDuration}</div>
+                    <div style={{ fontSize: '0.8rem', color: '#00502A', fontWeight: 600 }}>{exp.planDuration}</div>
                   </td>
 
                   <td style={{ padding: '0.75rem 0.85rem', fontSize: '0.8rem', color: 'var(--text-main)' }}>
-                    📅 {exp.expiryDate}
+                    {exp.expiryDate}
                   </td>
 
                   <td style={{ padding: '0.75rem 0.85rem' }}>
@@ -664,7 +664,7 @@ export default function ManageSubscriptionsPage({
                       color: exp.daysLeft <= 3 ? '#DC2626' : '#D97706',
                       border: exp.daysLeft <= 3 ? '1px solid #FCA5A5' : '1px solid #FDE68A'
                     }}>
-                      ⏳ {exp.daysLeft} Days Left
+                      {exp.daysLeft} Days Left
                     </span>
                   </td>
 
@@ -675,9 +675,9 @@ export default function ManageSubscriptionsPage({
                       fontSize: '0.78rem',
                       fontWeight: 600,
                       backgroundColor: exp.churnRisk === 'High' ? '#FEE2E2' : exp.churnRisk === 'Medium' ? '#FEF3C7' : '#D1FAE5',
-                      color: exp.churnRisk === 'High' ? '#991B1B' : exp.churnRisk === 'Medium' ? '#92400E' : '#065F46'
+                      color: exp.churnRisk === 'High' ? '#991B1B' : exp.churnRisk === 'Medium' ? '#92400E' : '#00421F'
                     }}>
-                      {exp.churnRisk === 'High' ? '🔴 High Risk' : exp.churnRisk === 'Medium' ? '⚠️ Medium Risk' : '🟢 Low Risk'}
+                      {exp.churnRisk === 'High' ? 'High Risk' : exp.churnRisk === 'Medium' ? 'Medium Risk' : 'Low Risk'}
                     </span>
                   </td>
 
@@ -723,7 +723,7 @@ export default function ManageSubscriptionsPage({
                         style={{
                           padding: '0.35rem 0.65rem',
                           borderRadius: '6px',
-                          backgroundColor: '#047857',
+                          backgroundColor: '#00502A',
                           color: '#FFFFFF',
                           border: 'none',
                           fontSize: '0.8rem',
@@ -829,9 +829,9 @@ export default function ManageSubscriptionsPage({
                     onChange={(e) => setPkgHubId(e.target.value)}
                     style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)', fontSize: '0.82rem', outline: 'none', color: 'var(--text-main)' }}
                   >
-                    <option value="all">🌐 All Hubs (Global)</option>
-                    <option value="hosur">🏢 Hosur Central Hub</option>
-                    <option value="bengaluru">🏢 Bangalore Electronic City Hub</option>
+                    <option value="all">All Hubs (Global)</option>
+                    <option value="hosur">Hosur Central Hub</option>
+                    <option value="bengaluru">Bangalore Electronic City Hub</option>
                   </select>
                 </div>
                 <div>
@@ -841,7 +841,7 @@ export default function ManageSubscriptionsPage({
                     onChange={(e) => setPkgProductId(e.target.value)}
                     style={{ width: '100%', padding: '0.55rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)', fontSize: '0.82rem', outline: 'none', color: 'var(--text-main)' }}
                   >
-                    <option value="all">🥛 All Subscription Products (Global Default)</option>
+                    <option value="all">All Subscription Products (Global Default)</option>
                     {subscriptionProducts.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.name} (₹{p.price}/{p.unit})
@@ -902,7 +902,7 @@ export default function ManageSubscriptionsPage({
                 </button>
                 <button
                   onClick={handleSavePackage}
-                  style={{ padding: '0.55rem 1.25rem', borderRadius: '8px', backgroundColor: '#047857', color: '#FFFFFF', border: 'none', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ padding: '0.55rem 1.25rem', borderRadius: '8px', backgroundColor: '#00502A', color: '#FFFFFF', border: 'none', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Save Package
                 </button>

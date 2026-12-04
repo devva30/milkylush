@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Search, ArrowLeft, Calendar, Users as UsersIcon, Printer, X, Download, Edit2 } from 'lucide-react';
+import { Search, Printer, X, Download, Edit2, Mail, Phone, CalendarDays } from 'lucide-react';
 import { doc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useLiveDoc } from '../data/useFirestore';
@@ -7,12 +7,17 @@ import type { Order, User, Product, DeliveryAgent } from '../types';
 import type { HubId } from '../data/hubs';
 import { hubDoc } from '../data/hubs';
 import {
-  useDeliveriesRange, ensureDeliveries, deliveryToOrder, setDeliveryStatus, reassignDelivery, DB_STATUS, type DeliveryStatus, type DeliveryDoc,
+  useDeliveriesRange, ensureDeliveries, deliveryToOrder, setDeliveryStatus, reassignDelivery, DB_STATUS, type DeliveryDoc,
 } from '../data/deliveries';
 import { DateFilter, DELIVERY_PRESETS, recentRange, type DateRange } from '../components/common/DateFilter';
 import { DataState, LoadMore } from '../components/common/DataState';
 import { logAudit } from '../utils/auditLogger';
 import FulfillmentSheetView from '../components/common/FulfillmentSheetView';
+import BillModal from '../components/common/BillModal';
+import { StatusTabs } from '../components/common/StatusTabs';
+import { useDeliveryExtras } from '../data/deliveryExtras';
+import { addDays, formatDay, todayKey } from '../data/dates';
+import { daysLeftLabel } from '../utils/deliverySummary';
 
 interface OrdersPageProps {
   selectedHubId: string;
@@ -50,6 +55,15 @@ const safeParseDate = (dateStr?: string): Date => {
   return new Date('2026-09-09T06:00:00Z');
 };
 
+type Tab = 'pending' | 'completed' | 'cancelled';
+const tabOf = (status: string): Tab =>
+  status === 'delivered' ? 'completed' : status === 'cancelled' || status === 'failed' || status === 'skipped' ? 'cancelled' : 'pending';
+
+const control: React.CSSProperties = {
+  padding: '0.42rem 0.6rem', borderRadius: '8px', border: '1px solid var(--border-color)',
+  backgroundColor: 'var(--bg-main)', color: 'var(--text-main)', fontWeight: 600, fontSize: '0.84rem',
+};
+
 export default function OrdersPage({
   selectedHubId,
   deliveryAgents = [],
@@ -59,17 +73,14 @@ export default function OrdersPage({
   onNavigateTab,
 }: OrdersPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [tab, setTab] = useState<Tab>('pending');
+  // Within Pending: what has to go out today, tomorrow, or everything still waiting.
+  const [when, setWhen] = useState<'today' | 'tomorrow' | 'all'>('today');
   const [typeFilter, setTypeFilter] = useState<'all' | 'subscription' | 'onetime' | 'freesample'>('all');
   const hubId = selectedHubId as HubId;
-  // Bill header: hub address (Service Areas), GSTIN + phone (hub contact), FSSAI (Mobile Control)
-  const hubInfo = useLiveDoc<{ address?: string }>(doc(db, 'hubs', hubId), [hubId]);
-  const hubContact = useLiveDoc<{ gstin?: string; phone?: string }>(hubDoc(hubId, 'settings', 'contact'), [hubId]);
-  const appConfig = useLiveDoc<{ fssaiNumber?: string; supportEmail?: string }>(doc(db, 'config', 'app'), []);
   const [range, setRange] = useState<DateRange>(recentRange());
-  const serverStatus: DeliveryStatus | undefined =
-    statusFilter === 'all' ? undefined : DB_STATUS[statusFilter];
-  const deliveriesQuery = useDeliveriesRange(hubId, range.from, range.to, serverStatus);
+  // Every status is loaded, so each tab can show its own count.
+  const deliveriesQuery = useDeliveriesRange(hubId, range.from, range.to);
   const { retry: reloadDeliveries } = deliveriesQuery;
   useEffect(() => {
     let alive = true;
@@ -77,13 +88,16 @@ export default function OrdersPage({
     return () => { alive = false; };
   }, [hubId]); // eslint-disable-line react-hooks/exhaustive-deps
   const orders = useMemo(() => deliveriesQuery.data.map(deliveryToOrder), [deliveriesQuery.data]);
+  const { emails, plans, loading: emailsLoading } = useDeliveryExtras(hubId, deliveriesQuery.data);
+  const planOf = (o: Order) => (o.subscriptionId ? plans[o.subscriptionId] : undefined);
+  const dayOf = (w: 'today' | 'tomorrow') => (w === 'today' ? todayKey() : addDays(todayKey(), 1));
   const users = useMemo(() => {
     const m = new Map<string, User>();
     deliveriesQuery.data.forEach((d) => m.set(d.customerUid, {
-      id: d.customerUid, name: d.customerName, phone: d.customerPhone, savedAddresses: [d.addressText],
+      id: d.customerUid, name: d.customerName, phone: d.customerPhone, email: emails[d.customerUid] || undefined, savedAddresses: [d.addressText],
     } as unknown as User));
     return Array.from(m.values());
-  }, [deliveriesQuery.data]);
+  }, [deliveriesQuery.data, emails]);
 
   const onUpdateOrderStatus = async (id: string, status: Order['status']) => {
     const next = DB_STATUS[status as string];
@@ -126,9 +140,8 @@ export default function OrdersPage({
   }, [targetOrderId, orders, hubId]);
   const [cancellationReason, setCancellationReason] = useState('');
 
-  // Invoice Print Modal State
-  const [showPrintBillModal, setShowPrintBillModal] = useState(false);
-  const [activePrintOrder, setActivePrintOrder] = useState<Order | null>(null);
+  // The order whose bill is open
+  const [billOrder, setBillOrder] = useState<Order | null>(null);
 
   // Edit Address Modal State
   const [editingAddressOrder, setEditingAddressOrder] = useState<Order | null>(null);
@@ -149,33 +162,22 @@ export default function OrdersPage({
 
   const activeOrders = orders;
 
-  // Pipeline Metrics
-  const totalPipeline = activeOrders.length;
-  const packedPending = activeOrders.filter((o) => o.status === 'packed').length;
-  const outForDelivery = activeOrders.filter((o) => o.status === 'outForDelivery').length;
-  const deliveredToday = activeOrders.filter((o) => o.status === 'delivered').length;
+  const completed = activeOrders.filter((o) => tabOf(o.status as string) === 'completed');
+  const cancelled = activeOrders.filter((o) => tabOf(o.status as string) === 'cancelled');
+  const pendingCount = activeOrders.length - completed.length - cancelled.length;
+  // What the orders in these dates are worth, leaving out the cancelled ones.
+  const totalAmount = activeOrders.filter((o) => tabOf(o.status as string) !== 'cancelled')
+    .reduce((sum, o) => sum + (o.totalAmount || 0), 0);
 
   const filteredOrders = useMemo(() => {
-    const now = new Date();
-    const todayISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    const yDate = new Date(now);
-    yDate.setDate(yDate.getDate() - 1);
-    const yesterdayISO = `${yDate.getFullYear()}-${String(yDate.getMonth() + 1).padStart(2, '0')}-${String(yDate.getDate()).padStart(2, '0')}`;
-
+    const text = searchQuery.toLowerCase();
     return activeOrders.filter((o) => {
+      if (tabOf(o.status as string) !== tab) return false;
+      if (tab === 'pending' && when !== 'all' && o.orderDate !== dayOf(when)) return false;
       const u = users.find((usr) => usr.id === o.userId);
-      const matchesSearch =
-        o.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (u?.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (o.address || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (o.items || []).some((i) => (i.product?.name || '').toLowerCase().includes(searchQuery.toLowerCase()));
-
+      const matchesSearch = [o.id, u?.name, u?.phone, u?.email, o.address, ...(o.items || []).map((i) => i.product?.name)]
+        .some((v) => String(v ?? '').toLowerCase().includes(text));
       if (!matchesSearch) return false;
-
-      // Status Filter
-      if (statusFilter === 'packed' && o.status !== 'packed') return false;
-      if (statusFilter === 'outForDelivery' && o.status !== 'outForDelivery') return false;
-      if (statusFilter === 'delivered' && o.status !== 'delivered') return false;
 
       // Type Filter
       const isSub = o.isSubscriptionDelivery || o.orderType === 'subscription';
@@ -183,11 +185,9 @@ export default function OrdersPage({
       if (typeFilter === 'subscription' && !isSub) return false;
       if (typeFilter === 'onetime' && (isSub || isFS)) return false;
       if (typeFilter === 'freesample' && !isFS) return false;
-
-
       return true;
     });
-  }, [activeOrders, users, searchQuery, statusFilter, typeFilter]);
+  }, [activeOrders, users, searchQuery, tab, when, typeFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredOrders.length / pageSize));
   const paginatedOrders = useMemo(() => {
@@ -200,7 +200,7 @@ export default function OrdersPage({
       showToast('No orders available to export.', 'info');
       return;
     }
-    const headers = ['Order ID', 'Customer Name', 'Address', 'Products', 'Amount', 'Status'];
+    const headers = ['Order ID', 'Customer Name', 'Address', 'Products', 'Amount', 'Status', 'Delivery Date', 'Start Date', 'Approx End Date', 'Days Left'];
     const rows = filteredOrders.map((o) => {
       const u = users.find((usr) => usr.id === o.userId);
       const itemsStr = o.items?.map((i) => `${i.product?.name || 'Item'} (x${i.quantity})`).join('; ') || 'Milk';
@@ -211,230 +211,24 @@ export default function OrdersPage({
         `"${itemsStr.replace(/"/g, '""')}"`,
         `₹${o.totalAmount}`,
         o.status,
+        o.orderDate,
+        planOf(o)?.startDate ?? '',
+        planOf(o)?.endDate ?? '',
+        planOf(o) ? `"${daysLeftLabel(todayKey(), planOf(o)!.endDate)}"` : '',
       ].join(',');
     });
     const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
     const link = document.createElement('a');
     link.setAttribute('href', encodeURI(csvContent));
-    link.setAttribute('download', `Orders_Pipeline_${isHosur ? 'Hosur' : 'Bangalore'}.csv`);
+    link.setAttribute('download', `Order_History_${isHosur ? 'Hosur' : 'Bangalore'}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('Exported Orders Pipeline to CSV!', 'success');
+    showToast('Exported order history to CSV!', 'success');
   };
 
   const handleTriggerPrintBill = () => {
     window.print();
-  };
-
-  const activeBillOrder = activePrintOrder || selectedOrderDetail;  const renderPrintBillModal = () => {
-    if (!showPrintBillModal || !activeBillOrder) return null;
-    const o = activeBillOrder;
-    const u = users.find((usr) => usr.id === o.userId);
-    const custName = u?.name || 'Customer';
-    const custPhone = u?.phone || 'N/A';
-    const custEmail = u?.email || 'N/A';
-    const addressText = o.address || u?.savedAddresses?.[0] || 'Address Pending';
-    const currentAgent = deliveryAgents.find((a) => a.id === o.deliveryAgentId);
-
-    const subtotalCalc = (o.items || []).reduce((acc, item) => acc + item.quantity * (item.product?.price || 90), 0);
-    const cgstCalc = (subtotalCalc * 0.025).toFixed(2);
-    const sgstCalc = (subtotalCalc * 0.025).toFixed(2);
-    const grandTotalCalc = (subtotalCalc * 1.05).toFixed(1);
-
-    const getItemDisplayName = (item: any) => {
-      if (!item?.product?.name || item.product.name.toLowerCase() === 'dummy') {
-        return item?.product?.name || 'Item';
-      }
-      return item.product.name;
-    };
-
-    return (
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.75)',
-        backdropFilter: 'blur(4px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 999999,
-        padding: '1.5rem',
-        overflowY: 'auto'
-      }}>
-        <div style={{
-          backgroundColor: '#FFFFFF',
-          borderRadius: '16px',
-          padding: '2rem 2.25rem',
-          maxWidth: '680px',
-          width: '100%',
-          maxHeight: '90vh',
-          overflowY: 'auto',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-          fontFamily: "var(--font-body)",
-          color: '#111827',
-          textAlign: 'left',
-          margin: 'auto'
-        }} id="printable-bill-invoice">
-          
-          {/* Modal Actions Bar (Hidden on print) */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #E5E7EB', paddingBottom: '0.85rem' }} className="no-print">
-            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#047857' }}>
-              MILKYLUSH OFFICIAL TAX BILL INVOICE
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button
-                onClick={handleTriggerPrintBill}
-                style={{
-                  padding: '0.5rem 1.25rem',
-                  borderRadius: '8px',
-                  backgroundColor: '#047857',
-                  color: '#FFFFFF',
-                  border: 'none',
-                  fontWeight: 600,
-                  fontSize: '0.82rem',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                <Printer size={16} /> Print Bill / Save PDF
-              </button>
-              <button
-                onClick={() => setShowPrintBillModal(false)}
-                style={{ padding: '0.5rem 0.75rem', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#FFFFFF', cursor: 'pointer', fontSize: '0.82rem', fontWeight: 600 }}
-              >
-                <X size={18} /> Close
-              </button>
-            </div>
-          </div>
-
-          {/* Printable Invoice Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #047857', paddingBottom: '1.25rem', marginBottom: '1.5rem' }}>
-            <div>
-              <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#047857', margin: 0, letterSpacing: '-0.02em' }}>
-                MILKYLUSH DAIRY
-              </h1>
-              <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#374151', marginTop: '2px' }}>
-                MilkyLush Technologies Pvt. Ltd.
-              </div>
-              <div style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '2px', lineHeight: '1.4' }}>
-                {hubInfo.data?.address || '—'}<br />
-                GSTIN: <strong>{hubContact.data?.gstin || 'not set'}</strong> | FSSAI Lic: <strong>{appConfig.data?.fssaiNumber || 'not set'}</strong><br />
-                Support: {hubContact.data?.phone || '—'} | www.milkylush.com
-              </div>
-            </div>
-
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#111827', textTransform: 'uppercase' }}>
-                TAX INVOICE
-              </div>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>
-                NO: INV-{o.id}
-              </div>
-              <div style={{ fontSize: '0.8rem', color: '#6B7280', marginTop: '2px' }}>
-                Date: {new Date(o.orderDate || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
-              </div>
-              <div style={{ fontSize: '0.8rem', color: '#6B7280' }}>
-                Hub: {hubCodeName}
-              </div>
-            </div>
-          </div>
-
-          {/* Customer & Billing Details */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.5rem', marginBottom: '1.5rem', backgroundColor: '#F9FAFB', padding: '1rem', borderRadius: '12px', border: '1px solid #E5E7EB' }}>
-            <div>
-              <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>BILLED &amp; DELIVERED TO:</div>
-              <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#111827', marginTop: '4px' }}>{custName}</div>
-              <div style={{ fontSize: '0.84rem', color: '#4B5563', marginTop: '2px' }}>Mobile: <strong>{custPhone}</strong></div>
-              <div style={{ fontSize: '0.84rem', color: '#4B5563' }}>Email: {custEmail}</div>
-              <div style={{ fontSize: '0.84rem', color: '#374151', marginTop: '4px', lineHeight: '1.3' }}>Address: {addressText}</div>
-            </div>
-
-            <div style={{ borderLeft: '1px solid #E5E7EB', paddingLeft: '1.25rem' }}>
-              <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>DELIVERY &amp; ORDER INFO:</div>
-              <div style={{ fontSize: '0.82rem', color: '#374151', marginTop: '6px' }}>
-                Order Type: <strong>{o.orderType === 'subscription' || o.isSubscriptionDelivery ? 'Prepaid Subscription Drop' : 'One-Time Delivery'}</strong>
-              </div>
-              <div style={{ fontSize: '0.82rem', color: '#374151', marginTop: '4px' }}>
-                Fulfillment Rider: <strong>{currentAgent?.name || 'Assigned Express Rider'}</strong>
-              </div>
-            </div>
-          </div>
-
-          {/* Itemized Table */}
-          <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '1.5rem', fontSize: '0.82rem' }}>
-            <thead>
-              <tr style={{ backgroundColor: '#ECFDF5', borderBottom: '2px solid #A7F3D0', color: '#065F46', textAlign: 'left' }}>
-                <th style={{ padding: '8px 10px', width: '30px' }}>#</th>
-                <th style={{ padding: '8px 10px' }}>ITEMS &amp; SPECIFICATION</th>
-                <th style={{ padding: '8px 10px', textAlign: 'center' }}>HSN</th>
-                <th style={{ padding: '8px 10px', textAlign: 'center' }}>QTY</th>
-                <th style={{ padding: '8px 10px', textAlign: 'right' }}>RATE (₹)</th>
-                <th style={{ padding: '8px 10px', textAlign: 'right' }}>TOTAL (₹)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {o.items?.map((item, idx) => (
-                <tr key={idx} style={{ borderBottom: '1px solid #E5E7EB' }}>
-                  <td style={{ padding: '10px', fontWeight: 600 }}>{idx + 1}</td>
-                  <td style={{ padding: '10px' }}>
-                    <div style={{ fontWeight: 700, color: '#111827' }}>{getItemDisplayName(item)}</div>
-                    <div style={{ fontSize: '0.78rem', color: '#6B7280' }}>{item.product?.unit || '750ml Reusable Glass Bottle'}</div>
-                  </td>
-                  <td style={{ padding: '10px', textAlign: 'center', color: '#6B7280' }}>0401</td>
-                  <td style={{ padding: '10px', textAlign: 'center', fontWeight: 700 }}>{item.quantity}</td>
-                  <td style={{ padding: '10px', textAlign: 'right' }}>₹{item.product?.price || 90}</td>
-                  <td style={{ padding: '10px', textAlign: 'right', fontWeight: 700 }}>₹{item.quantity * (item.product?.price || 90)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          {/* Invoice Calculations Footer */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '2rem' }}>
-            <div style={{ flex: 1, fontSize: '0.8rem', color: '#6B7280', lineHeight: '1.4' }}>
-              <div style={{ fontWeight: 700, color: '#111827', marginBottom: '4px' }}>Terms &amp; Bottle Return Policy:</div>
-              • Goods once delivered in sealed condition cannot be returned.<br />
-              • Please place empty, washed glass bottles outside for next morning collection.<br />
-              • This is a computer-generated tax bill invoice, no signature required.
-            </div>
-
-            <div style={{ width: '240px', backgroundColor: '#F9FAFB', padding: '0.85rem 1rem', borderRadius: '10px', border: '1px solid #E5E7EB', fontSize: '0.8rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#4B5563', marginBottom: '4px' }}>
-                <span>Taxable Subtotal:</span>
-                <span>₹{subtotalCalc}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#4B5563', marginBottom: '4px' }}>
-                <span>CGST (2.5%):</span>
-                <span>₹{cgstCalc}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#4B5563', marginBottom: '4px' }}>
-                <span>SGST (2.5%):</span>
-                <span>₹{sgstCalc}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#059669', fontWeight: 600, marginBottom: '6px' }}>
-                <span>Delivery Charge:</span>
-                <span>FREE</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.1rem', fontWeight: 700, color: '#047857', borderTop: '2px solid #047857', paddingTop: '6px' }}>
-                <span>Grand Total:</span>
-                <span>₹{grandTotalCalc}</span>
-              </div>
-            </div>
-          </div>
-
-          <div style={{ marginTop: '2rem', textAlign: 'center', borderTop: '1px dashed #D1D5DB', paddingTop: '1rem', fontSize: '0.84rem', fontWeight: 600, color: '#047857' }}>
-            🌱 Thank you for subscribing to MilkyLush Fresh Glass Bottle Milk Delivery!
-          </div>
-
-        </div>
-      </div>
-    );
   };
 
   // Dedicated Fulfillment Sheet View
@@ -466,146 +260,88 @@ export default function OrdersPage({
     <DataState loading={deliveriesQuery.loading} error={deliveriesQuery.error} onRetry={deliveriesQuery.retry} loadingLabel="Loading orders…">
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', textAlign: 'left' }}>
       
-      {/* 4 Metric Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem' }}>
-        <div style={{ backgroundColor: '#FFFFFF', borderRadius: '14px', padding: '1.15rem', borderLeft: '4px solid #047857', borderTop: '1px solid #E5E7EB', borderRight: '1px solid #E5E7EB', borderBottom: '1px solid #E5E7EB' }}>
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>TOTAL ORDERS</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#111827', marginTop: '2px' }}>{totalPipeline}</div>
-        </div>
-        <div style={{ backgroundColor: '#FFFFFF', borderRadius: '14px', padding: '1.15rem', borderLeft: '4px solid #0284C7', borderTop: '1px solid #E5E7EB', borderRight: '1px solid #E5E7EB', borderBottom: '1px solid #E5E7EB' }}>
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>PACKED &amp; PENDING</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#0284C7', marginTop: '2px' }}>{packedPending}</div>
-        </div>
-        <div style={{ backgroundColor: '#FFFFFF', borderRadius: '14px', padding: '1.15rem', borderLeft: '4px solid #D97706', borderTop: '1px solid #E5E7EB', borderRight: '1px solid #E5E7EB', borderBottom: '1px solid #E5E7EB' }}>
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>OUT FOR DELIVERY</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#D97706', marginTop: '2px' }}>{outForDelivery}</div>
-        </div>
-        <div style={{ backgroundColor: '#FFFFFF', borderRadius: '14px', padding: '1.15rem', borderLeft: '4px solid #059669', borderTop: '1px solid #E5E7EB', borderRight: '1px solid #E5E7EB', borderBottom: '1px solid #E5E7EB' }}>
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>DELIVERED TODAY</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#059669', marginTop: '2px' }}>{deliveredToday}</div>
-        </div>
+      {/* Top boxes */}
+      <div className="stat-row dl-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+        {([
+          ['Total orders', String(activeOrders.length), '#00502A'],
+          ['Completed', String(completed.length), '#0A6B3C'],
+          ['Cancelled', String(cancelled.length), '#DC2626'],
+          ['Total amount', `₹${totalAmount.toLocaleString('en-IN')}`, '#00502A'],
+        ] as const).map(([title, value, colour]) => (
+          <div key={title} className={title === 'Total amount' ? 'stat-highlight' : undefined} style={{ backgroundColor: 'var(--bg-card)', borderRadius: '14px', padding: '0.85rem 1.15rem', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)', borderLeft: '1px solid var(--border-color)' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{title}</div>
+            <div style={{ fontSize: '1.65rem', fontWeight: 700, color: colour, marginTop: '2px', lineHeight: 1.2 }}>{value}</div>
+          </div>
+        ))}
       </div>
 
-      {/* Filter Bar */}
-      <div style={{
-        backgroundColor: '#FFFFFF',
-        borderRadius: '16px',
-        padding: '1rem 1.25rem',
-        border: '1px solid #E5E7EB',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '1rem',
-        flexWrap: 'wrap'
-      }}>
-        {/* Search Input */}
-        <div style={{ position: 'relative', width: '280px' }}>
-          <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#9CA3AF' }} />
+      {deliveriesQuery.hasMore && (
+        <div style={{ fontSize: '0.8rem', color: '#B45309' }}>
+          The totals cover the {activeOrders.length} orders loaded so far. Press "Load more" at the bottom for the rest of these dates.
+        </div>
+      )}
+
+      <StatusTabs<Tab>
+        active={tab}
+        onChange={(v) => { setTab(v); setCurrentPage(1); }}
+        tabs={[
+          { id: 'pending', label: 'Pending', count: pendingCount },
+          { id: 'completed', label: 'Completed', count: completed.length },
+          { id: 'cancelled', label: 'Cancelled', count: cancelled.length },
+        ]}
+      />
+
+      {tab === 'pending' && (
+        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+          {(['today', 'tomorrow', 'all'] as const).map((w) => {
+            const count = activeOrders.filter((o) => tabOf(o.status as string) === 'pending' && (w === 'all' || o.orderDate === dayOf(w))).length;
+            const on = when === w;
+            return (
+              <button
+                key={w}
+                type="button"
+                data-testid={`when-${w}`}
+                aria-pressed={on}
+                onClick={() => { setWhen(w); setCurrentPage(1); }}
+                style={{ ...control, cursor: 'pointer', backgroundColor: on ? '#00502A' : 'var(--bg-card)', color: on ? '#FFFFFF' : 'var(--text-main)', borderColor: on ? '#00502A' : 'var(--border-color)' }}
+              >
+                {w === 'today' ? `Today · ${formatDay(dayOf(w))}` : w === 'tomorrow' ? `Tomorrow · ${formatDay(dayOf(w))}` : 'All pending'} ({count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Filters */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', marginRight: 'auto' }}>
+          <Search size={14} style={{ position: 'absolute', left: '10px', color: 'var(--text-muted)' }} />
           <input
             type="text"
-            placeholder="Search by order ID, customer..."
+            placeholder="Search name, phone, email or order"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ width: '100%', padding: '0.45rem 0.85rem 0.45rem 32px', borderRadius: '8px', border: '1px solid #E5E7EB', backgroundColor: '#F9FAFB', fontSize: '0.82rem', color: '#111827', outline: 'none' }}
+            onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
+            style={{ ...control, fontWeight: 400, paddingLeft: '30px', width: '250px', maxWidth: '100%', outline: 'none' }}
           />
         </div>
-
-        {/* Order Type & Status Filter Pills */}
-        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          {[
-            { id: 'all', label: 'All Types' },
-            { id: 'subscription', label: 'Subscription' },
-            { id: 'onetime', label: 'One-Time' },
-            { id: 'freesample', label: '🎁 Free Samples' }
-          ].map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTypeFilter(t.id as any)}
-              style={{
-                padding: '0.38rem 0.75rem',
-                borderRadius: '20px',
-                border: typeFilter === t.id ? '1px solid #047857' : '1px solid var(--border-color)',
-                backgroundColor: typeFilter === t.id ? '#047857' : 'var(--bg-main)',
-                color: typeFilter === t.id ? '#FFFFFF' : 'var(--text-main)',
-                fontWeight: 600,
-                fontSize: '0.84rem',
-                cursor: 'pointer'
-              }}
-            >
-              {t.label}
-            </button>
-          ))}
-
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0 4px' }}>|</span>
-
-          {[
-            { id: 'all', label: 'All Statuses' },
-            { id: 'packed', label: 'Packed' },
-            { id: 'outForDelivery', label: 'Out For Delivery' },
-            { id: 'delivered', label: 'Delivered' }
-          ].map((s) => (
-            <button
-              key={s.id}
-              onClick={() => setStatusFilter(s.id)}
-              style={{
-                padding: '0.38rem 0.75rem',
-                borderRadius: '8px',
-                border: '1px solid var(--border-color)',
-                backgroundColor: statusFilter === s.id ? '#047857' : 'var(--bg-main)',
-                color: statusFilter === s.id ? '#FFFFFF' : 'var(--text-main)',
-                fontWeight: 600,
-                fontSize: '0.84rem',
-                cursor: 'pointer'
-              }}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Date Presets & Date Picker */}
-        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <DateFilter value={range} onChange={(r) => { setRange(r); setCurrentPage(1); }} presets={DELIVERY_PRESETS} allowRange />
-
-
-          <button
-            onClick={handleExportCSV}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '0.38rem 0.75rem',
-              borderRadius: '8px',
-              backgroundColor: '#047857',
-              color: '#FFFFFF',
-              border: 'none',
-              fontWeight: 600,
-              fontSize: '0.84rem',
-              cursor: 'pointer',
-            }}
-          >
-            <Download size={14} /> Export CSV
-          </button>
-
-
-        </div>
+        <select aria-label="Order type" data-testid="history-type" value={typeFilter} onChange={(e) => { setTypeFilter(e.target.value as typeof typeFilter); setCurrentPage(1); }} style={control}>
+          <option value="all">All types</option>
+          <option value="subscription">Subscription</option>
+          <option value="onetime">One-time</option>
+          <option value="freesample">Free samples</option>
+        </select>
+        <DateFilter value={range} onChange={(r) => { setRange(r); setCurrentPage(1); }} presets={DELIVERY_PRESETS} allowRange asDropdown />
+        <button type="button" onClick={handleExportCSV} style={{ ...control, display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+          <Download size={14} /> Export CSV
+        </button>
       </div>
 
       {/* Orders Table */}
-      <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflow: 'hidden' }}>
-        <div className="table-container" style={{ border: 'none', borderRadius: 0 }}>
-          <table className="admin-table" style={{ width: '100%' }}>
+      <div>
+        <div className="table-container dl-table-wrap" style={{ border: 'none', borderRadius: 0, overflowX: 'auto', backgroundColor: 'transparent' }}>
+          <table className="admin-table flat-table subs-table person-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ backgroundColor: 'var(--bg-main)', borderBottom: '1px solid var(--border-color)', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                <th style={{ padding: '0.85rem 1rem' }}>ORDER ID</th>
-                <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER NAME</th>
-                <th style={{ padding: '0.85rem 1rem' }}>DELIVERY ADDRESS</th>
-                <th style={{ padding: '0.85rem 1rem' }}>PRODUCTS</th>
-                <th style={{ padding: '0.85rem 1rem' }}>ORDER TYPE</th>
-                <th style={{ padding: '0.85rem 1rem' }}>DATE</th>
-                <th style={{ padding: '0.85rem 1rem' }}>STATUS</th>
-                <th style={{ padding: '0.85rem 1rem' }}>ACTIONS</th>
-              </tr>
+              <tr><th>CUSTOMER</th><th>ADDRESS</th><th>PRODUCTS</th><th>TYPE</th><th>DATE</th><th>STATUS</th><th>ACTIONS</th></tr>
             </thead>
             <tbody>
               {paginatedOrders.map((o) => {
@@ -650,61 +386,80 @@ export default function OrdersPage({
                   ? o.items.map((i) => `${i.product?.name || 'Milk Product'} - ${i.product?.unit || '500ml'} (x${i.quantity})`).join(', ')
                   : 'Fresh Dairy Product - 500ml (x1)';
 
+                const isFS = (o as any).isFreeSample || o.id.startsWith('FS_');
+                const email = emails[o.userId as string];
+                const cell: React.CSSProperties = { verticalAlign: 'top', padding: '0.85rem', fontSize: '0.8rem' };
+                const line: React.CSSProperties = { fontSize: '0.76rem', fontWeight: 400, color: 'var(--text-muted)', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' };
+                const statusColour = tabOf(o.status as string) === 'completed' ? ['#ECFDF5', '#00421F'] : tabOf(o.status as string) === 'cancelled' ? ['#FEF2F2', '#991B1B'] : o.status === 'outForDelivery' ? ['#FFFBEB', '#92400E'] : ['#F1F5F9', '#334155'];
+
                 return (
-                  <tr key={o.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                    <td style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-main)', padding: '0.85rem 1rem' }}>{o.id}</td>
-                    <td style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-main)', padding: '0.85rem 1rem' }}>{customerName}</td>
-                    <td style={{ fontSize: '0.84rem', color: 'var(--text-main)', maxWidth: '240px', padding: '0.85rem 1rem', lineHeight: 1.4 }}>{cleanAddress}</td>
-                    <td style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-main)', padding: '0.85rem 1rem' }}>
-                      {productsText}
+                  <tr key={o.id}>
+                    <td style={{ ...cell, fontSize: '0.86rem', fontWeight: 600, minWidth: '185px' }}>
+                      {customerName}
+                      <div style={line}><Phone size={12} style={{ flexShrink: 0 }} />{u?.phone || 'No phone'}</div>
+                      <div style={line}><Mail size={12} style={{ flexShrink: 0 }} />{email ? email : email === '' ? 'No email' : emailsLoading ? '…' : '—'}</div>
+                      {isSub && (() => {
+                        const plan = planOf(o);
+                        const left = plan ? daysLeftLabel(todayKey(), plan.endDate) : '';
+                        const soon = /^(Ended|Ends today|[1-3] days? left)$/.test(left);
+                        return (
+                          <div style={{ ...line, marginTop: '5px', flexDirection: 'column', alignItems: 'flex-start', gap: '3px' }}>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                              <CalendarDays size={12} style={{ flexShrink: 0 }} />Start: {plan ? formatDay(plan.startDate) : emailsLoading ? '\u2026' : '\u2014'}
+                            </span>
+                            {plan && (
+                              <>
+                                <span style={{ paddingLeft: '18px' }}>Approx. end: {plan.endDate ? formatDay(plan.endDate) : 'not set'}</span>
+                                {plan.endDate && (
+                                  <span style={{ marginLeft: '18px', padding: '1px 8px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 700, backgroundColor: soon ? '#FEF3C7' : '#ECFDF5', color: soon ? '#92400E' : '#00421F' }}>
+                                    {left}
+                                  </span>
+                                )}
+                              </>
+                            )}
+                          </div>
+                        );
+                      })()}
+                      <div className="id-mono" style={{ ...line, fontSize: '0.7rem' }} title={o.id}>{o.id.replace(/^\d{4}-\d{2}-\d{2}_/, '')}</div>
                     </td>
-                    <td style={{ padding: '0.85rem 1rem' }}>
-                      <span style={{
-                        backgroundColor: (o as any).isFreeSample || o.id.startsWith('FS_') ? '#FEF3C7' : isSub ? '#ECFDF5' : '#F3F4F6',
-                        color: (o as any).isFreeSample || o.id.startsWith('FS_') ? '#D97706' : isSub ? '#047857' : '#374151',
-                        padding: '3px 9px',
-                        borderRadius: '12px',
-                        fontSize: '0.78rem',
-                        fontWeight: 700
-                      }}>
-                        {(o as any).isFreeSample || o.id.startsWith('FS_') ? '🎁 Free Sample' : isSub ? 'Subscription' : 'One-Time'}
+                    <td style={{ ...cell, minWidth: '150px', maxWidth: '220px', lineHeight: 1.5 }}>{cleanAddress}</td>
+                    <td style={{ ...cell, minWidth: '140px', maxWidth: '200px' }}>{productsText}</td>
+                    <td style={cell}>
+                      <span style={{ fontWeight: 600, whiteSpace: 'nowrap', color: isFS ? '#B45309' : isSub ? '#00502A' : 'var(--text-main)' }}>
+                        {isFS ? 'Free sample' : isSub ? 'Subscription' : 'One-time'}
                       </span>
                     </td>
-                    <td style={{ fontSize: '0.8rem', fontWeight: 600, color: '#111827', padding: '0.85rem 1rem', whiteSpace: 'nowrap' }}>
+                    <td style={{ ...cell, whiteSpace: 'nowrap' }}>
                       {safeParseDate(o.orderDate).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })}
                     </td>
-                    <td style={{ padding: '0.85rem 1rem' }}>
-                      <span style={{ backgroundColor: o.status === 'delivered' ? '#DCFCE7' : o.status === 'outForDelivery' ? '#FEF3C7' : '#EFF6FF', color: o.status === 'delivered' ? '#059669' : o.status === 'outForDelivery' ? '#D97706' : '#2563EB', padding: '3px 9px', borderRadius: '12px', fontSize: '0.78rem', fontWeight: 700, textTransform: 'capitalize' }}>
-                        {o.status === 'outForDelivery' ? 'Out For Delivery' : o.status}
+                    <td style={cell}>
+                      <span style={{ backgroundColor: statusColour[0], color: statusColour[1], padding: '3px 9px', borderRadius: '12px', fontSize: '0.74rem', fontWeight: 700, whiteSpace: 'nowrap', textTransform: 'capitalize' }}>
+                        {o.status === 'outForDelivery' ? 'Out for delivery' : o.status}
                       </span>
                     </td>
-                    <td style={{ padding: '0.85rem 1rem' }}>
+                    <td style={cell}>
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                        <button
-                          onClick={() => setSelectedOrderDetail(o)}
-                          style={{ padding: '0.4rem 0.65rem', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#FFFFFF', color: '#111827', fontSize: '0.84rem', fontWeight: 600, cursor: 'pointer' }}
-                        >
-                          View Sheet
+                        <button type="button" onClick={() => setSelectedOrderDetail(o)} style={{ ...control, fontSize: '0.76rem', padding: '0.3rem 0.65rem', cursor: 'pointer' }}>
+                          View
                         </button>
-
-                        <button
-                          onClick={() => { setSelectedOrderDetail(o); setShowPrintBillModal(true); }}
-                          style={{ padding: '0.4rem 0.65rem', borderRadius: '8px', backgroundColor: '#047857', color: '#FFFFFF', border: 'none', fontSize: '0.84rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
-                        >
-                          <Printer size={14} /> Bill
+                        <button type="button" onClick={() => setBillOrder(o)} style={{ ...control, fontSize: '0.76rem', padding: '0.3rem 0.65rem', cursor: 'pointer', backgroundColor: '#00502A', color: '#FFFFFF', borderColor: '#00502A', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <Printer size={12} /> Bill
                         </button>
                       </div>
                     </td>
                   </tr>
                 );
               })}
+              {filteredOrders.length === 0 && (
+                <tr><td colSpan={7} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)' }}>No {tab} orders {tab === 'pending' && when !== 'all' ? `for ${when}` : 'for these dates and filters'}.</td></tr>
+              )}
             </tbody>
           </table>
         </div>
 
         {/* Pagination Footer */}
         <div style={{
-          padding: '0.85rem 1.25rem',
+          padding: '0.85rem 0',
           borderTop: '1px solid #E5E7EB',
           display: 'flex',
           justifyContent: 'space-between',
@@ -712,7 +467,7 @@ export default function OrdersPage({
           flexWrap: 'wrap',
           gap: '1rem'
         }}>
-          <span style={{ fontSize: '0.84rem', color: '#6B7280' }}>
+          <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
             Showing {filteredOrders.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} to {Math.min(currentPage * pageSize, filteredOrders.length)} of {filteredOrders.length} entries
           </span>
 
@@ -752,7 +507,9 @@ export default function OrdersPage({
         </div>
       </div>
 
-      {renderPrintBillModal()}
+      {billOrder && (
+        <BillModal order={billOrder} users={users} deliveryAgents={deliveryAgents} selectedHubId={selectedHubId} onClose={() => setBillOrder(null)} />
+      )}
 
       {/* EDIT ADDRESS MODAL */}
       {editingAddressOrder && (
@@ -780,7 +537,7 @@ export default function OrdersPage({
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Edit2 size={18} color="#047857" />
+                <Edit2 size={18} color="#00502A" />
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
                   Edit Shipping Address ({editingAddressOrder.id})
                 </h3>
@@ -899,7 +656,7 @@ export default function OrdersPage({
                   }
                 }}
                 disabled={isUpdatingAddress}
-                style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
+                style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
               >
                 {isUpdatingAddress ? 'Saving...' : 'Update Address'}
               </button>

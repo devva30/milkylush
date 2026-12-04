@@ -128,35 +128,35 @@ export default function DispatchCustomerAssignmentPage({
       {/* Top Header Card */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-            🎯 Dedicated Customer-Rider Auto-Assignment & Shift Manager
+          <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+            Dedicated Customer-Rider Auto-Assignment & Shift Manager
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
             Map dedicated riders to customer profiles for auto-assigned dispatches and manage rider absence shift swaps in {selectedHubId}.
           </p>
         </div>
       </div>
 
       {/* Top Summary Stat Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>TOTAL CUSTOMERS IN HUB</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TOTAL CUSTOMERS IN HUB</div>
           <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#1E293B', marginTop: '4px' }}>{users.length} Customers</div>
-          <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>Registered customer profiles</div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px' }}>Registered customer profiles</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>AUTO-ASSIGNED CUSTOMERS</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>{assignedUsersCount} / {users.length}</div>
-          <div style={{ fontSize: '0.8rem', color: '#047857', marginTop: '2px' }}>Dedicated rider mapped</div>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#00502A', textTransform: 'uppercase' }}>AUTO-ASSIGNED CUSTOMERS</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#00502A', marginTop: '4px' }}>{assignedUsersCount} / {users.length}</div>
+          <div style={{ fontSize: '0.8rem', color: '#00502A', marginTop: '2px' }}>Dedicated rider mapped</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', padding: '1.15rem', border: '1px solid #E2E8F0' }}>
           <div style={{ fontSize: '0.76rem', fontWeight: 700, color: activeShiftSwap ? '#D97706' : '#64748B', textTransform: 'uppercase' }}>TEMPORARY SHIFT STATUS</div>
-          <div style={{ fontSize: '1.2rem', fontWeight: 700, color: activeShiftSwap ? '#D97706' : '#059669', marginTop: '6px' }}>
-            {activeShiftSwap ? '⚠️ Active Substitute Override' : '🟢 Standard Duty Routes'}
+          <div style={{ fontSize: '1.2rem', fontWeight: 700, color: activeShiftSwap ? '#D97706' : '#0A6B3C', marginTop: '6px' }}>
+            {activeShiftSwap ? 'Active Substitute Override' : 'Standard Duty Routes'}
           </div>
-          <div style={{ fontSize: '0.8rem', color: '#64748B', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             {activeShiftSwap ? `${activeShiftSwap.absentName} ➔ ${activeShiftSwap.subName}` : 'All riders on standard duty'}
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function DispatchCustomerAssignmentPage({
           <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ArrowRightLeft size={18} style={{ color: '#D97706' }} /> Rider Absence &amp; Shift Substitution Manager
           </h3>
-          <p style={{ fontSize: '0.84rem', color: '#64748B', marginTop: '4px' }}>
+          <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '4px' }}>
             If a rider is absent today, select a substitute rider. All dispatches assigned to the absent rider will automatically re-route to the substitute!
           </p>
 
@@ -245,7 +245,7 @@ export default function DispatchCustomerAssignmentPage({
                   alignSelf: 'flex-start'
                 }}
               >
-                ⚡ Activate Temporary Shift Swap for Today
+                Activate Temporary Shift Swap for Today
               </button>
             </div>
           )}
@@ -255,9 +255,9 @@ export default function DispatchCustomerAssignmentPage({
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.35rem', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
             <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#1E293B', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <ShieldCheck size={18} style={{ color: '#047857' }} /> How Auto-Assignment Works
+              <ShieldCheck size={18} style={{ color: '#00502A' }} /> How Auto-Assignment Works
             </h3>
-            <ul style={{ margin: '10px 0 0 0', paddingLeft: '18px', fontSize: '0.8rem', color: '#64748B', lineHeight: '1.55' }}>
+            <ul style={{ margin: '10px 0 0 0', paddingLeft: '18px', fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: '1.55' }}>
               <li><strong>Zero Manual Work</strong>: When a customer places a one-time order or daily subscription drop, it automatically assigns to their mapped rider.</li>
               <li><strong>Real-time Sync</strong>: Assigned riders instantly see their assigned customer dropoffs on the Delivery Mobile App (`MilkyLush_delivery`).</li>
               <li><strong>Rider Absence Safety</strong>: If a rider is absent, activating a Shift Swap re-routes all dispatches to the substitute rider for that day seamlessly.</li>
@@ -275,7 +275,7 @@ export default function DispatchCustomerAssignmentPage({
           </h3>
 
           <div style={{ position: 'relative', width: '100%', maxWidth: '280px' }}>
-            <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+            <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
             <input
               type="text"
               placeholder="Search customer name, phone, address..."
@@ -289,7 +289,7 @@ export default function DispatchCustomerAssignmentPage({
         <div className="table-container" style={{ border: 'none' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1.25rem' }}>CUSTOMER NAME</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>CONTACT PHONE</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>DELIVERY ADDRESS</th>
@@ -300,7 +300,7 @@ export default function DispatchCustomerAssignmentPage({
             <tbody>
               {filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={5} style={{ textAlign: 'center', padding: '3rem', color: '#94A3B8' }}>
+                  <td colSpan={5} style={{ textAlign: 'center', padding: '3rem', color: '#5B6475' }}>
                     No customer profiles found matching search criteria.
                   </td>
                 </tr>
@@ -315,8 +315,8 @@ export default function DispatchCustomerAssignmentPage({
                         {user.name || 'Valued Customer'}
                       </td>
 
-                      <td style={{ padding: '0.85rem 1.25rem', fontSize: '0.82rem', color: '#475569' }}>
-                        📞 {user.phone || 'N/A'}
+                      <td style={{ padding: '0.85rem 1.25rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                        {user.phone || 'N/A'}
                       </td>
 
                       <td style={{ padding: '0.85rem 1.25rem', maxWidth: '280px', fontSize: '0.8rem', color: '#334155', lineHeight: '1.35' }}>
@@ -330,9 +330,9 @@ export default function DispatchCustomerAssignmentPage({
                           padding: '3px 10px',
                           borderRadius: '12px',
                           backgroundColor: user.assignedDeliveryAgentId ? '#DCFCE7' : '#FEF3C7',
-                          color: user.assignedDeliveryAgentId ? '#047857' : '#B45309'
+                          color: user.assignedDeliveryAgentId ? '#00502A' : '#B45309'
                         }}>
-                          {user.assignedDeliveryAgentId ? `⚡ Auto-Assign Active` : '⚠️ Manual Drop'}
+                          {user.assignedDeliveryAgentId ? `Auto-Assign Active` : 'Manual Drop'}
                         </span>
                       </td>
 
@@ -348,7 +348,7 @@ export default function DispatchCustomerAssignmentPage({
                             backgroundColor: user.assignedDeliveryAgentId ? '#ECFDF5' : '#FFFFFF',
                             fontSize: '0.8rem',
                             fontWeight: 600,
-                            color: user.assignedDeliveryAgentId ? '#047857' : '#475569',
+                            color: user.assignedDeliveryAgentId ? '#00502A' : '#475569',
                             outline: 'none',
                             cursor: 'pointer'
                           }}
@@ -356,7 +356,7 @@ export default function DispatchCustomerAssignmentPage({
                           <option value="">-- No Dedicated Rider --</option>
                           {hubDeliveryAgents.map(a => (
                             <option key={a.id} value={a.id}>
-                              🚴 {a.name} ({a.phone || a.assignedZone || 'Rider'})
+                              {a.name} ({a.phone || a.assignedZone || 'Rider'})
                             </option>
                           ))}
                         </select>

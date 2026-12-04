@@ -44,10 +44,10 @@ export default function Header({
   const getTabTitle = (tab: string) => {
     switch (tab) {
       case 'dashboard': return 'Dashboard';
-      case 'todays-deliveries': return "Today's Deliveries";
+      case 'todays-deliveries': return 'Regular Deliveries';
       case 'all-deliveries': return 'All Deliveries';
       case 'analysis': return 'Analytics & Reports';
-      case 'orders': return 'Orders';
+      case 'orders': return 'Order History & Bills';
       case 'one-time-orders': return 'One-Time Orders';
       case 'subscriptions': return 'Subscriptions';
       case 'customers': return 'Customers';
@@ -189,7 +189,7 @@ export default function Header({
             borderRadius: '50%',
             width: '36px',
             height: '36px',
-            color: '#047857',
+            color: '#00502A',
             cursor: 'pointer'
           }}
           title="Refresh Portal Data"
@@ -214,7 +214,7 @@ export default function Header({
           }}
           title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
         >
-          {theme === 'light' ? <Moon size={16} style={{ color: '#6366F1' }} /> : <Sun size={16} style={{ color: '#F59E0B' }} />}
+          {theme === 'light' ? <Moon size={16} style={{ color: '#00502A' }} /> : <Sun size={16} style={{ color: '#F59E0B' }} />}
         </button>
 
         {/* Notification Bell & Popover Container */}
@@ -277,7 +277,7 @@ export default function Header({
             width: '34px',
             height: '34px',
             borderRadius: '50%',
-            backgroundColor: '#047857',
+            backgroundColor: '#00502A',
             color: '#FFFFFF',
             display: 'flex',
             alignItems: 'center',

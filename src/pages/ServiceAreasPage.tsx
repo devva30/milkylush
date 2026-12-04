@@ -118,7 +118,7 @@ export default function ServiceAreasPage({
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
       <style>
-        html, body, #map { width: 100%; height: 100%; margin: 0; padding: 0; background-color: #f8fafc; }
+        html, body, #map { width: 100%; height: 100%; margin: 0; padding: 0; background-color: #F8FAFC; }
         .leaflet-popup-content-wrapper { border-radius: 12px; font-family: sans-serif; font-size: 13px; }
       </style>
     </head>
@@ -132,7 +132,7 @@ export default function ServiceAreasPage({
           attribution: '© OpenStreetMap contributors'
         }).addTo(map);
 
-        const hubPinSvg = \`<div style="background-color: ${isHosur ? '#047857' : '#0284C7'}; width: 28px; height: 28px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">📍</div>\`;
+        const hubPinSvg = \`<div style="background-color: ${isHosur ? '#00502A' : '#00502A'}; width: 28px; height: 28px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">📍</div>\`;
         
         const hubIcon = L.divIcon({
           className: 'custom-hub-pin',
@@ -148,10 +148,10 @@ export default function ServiceAreasPage({
         // Delivery area = this circle (hub location + radius); the customer app checks the same circle.
         L.circle([${latNum}, ${lngNum}], {
           radius: ${numericRadius * 1000},
-          color: '${isHosur ? '#047857' : '#0284C7'}',
+          color: '${isHosur ? '#00502A' : '#00502A'}',
           weight: 3.5,
           dashArray: '6, 6',
-          fillColor: '${isHosur ? '#047857' : '#0284C7'}',
+          fillColor: '${isHosur ? '#00502A' : '#00502A'}',
           fillOpacity: 0.12
         }).addTo(map);
       </script>
@@ -167,15 +167,15 @@ export default function ServiceAreasPage({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+            <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
               Service Area &amp; Hub Map
             </h2>
             <span style={{
               fontSize: '0.84rem',
               fontWeight: 600,
-              color: isHosur ? '#059669' : '#0284C7',
-              backgroundColor: isHosur ? '#ECFDF5' : '#E0F2FE',
-              border: `1px solid ${isHosur ? '#A7F3D0' : '#BAE6FD'}`,
+              color: isHosur ? '#0A6B3C' : '#00502A',
+              backgroundColor: isHosur ? '#ECFDF5' : '#F1F5F9',
+              border: `1px solid ${isHosur ? '#A7F3D0' : '#E2E8F0'}`,
               padding: '3px 12px',
               borderRadius: '12px',
               display: 'flex',
@@ -185,7 +185,7 @@ export default function ServiceAreasPage({
               <MapPin size={13} /> {hubTitle}
             </span>
           </div>
-          <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '4px' }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>
             Active operational details, GPS coordinates, and doorstep delivery boundary outline map for <strong>{hubTitle}</strong>.
           </p>
         </div>
@@ -196,12 +196,12 @@ export default function ServiceAreasPage({
         
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <MapIcon size={22} style={{ color: isHosur ? '#047857' : '#0284C7' }} />
+            <MapIcon size={22} style={{ color: isHosur ? '#00502A' : '#00502A' }} />
             <div>
               <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.15rem', margin: 0, color: '#111827' }}>
                 {isHosur ? 'Hosur Sector Boundary Outline Map' : 'Bangalore Electronic City Hub Radius Map'}
               </h3>
-              <span style={{ fontSize: '0.84rem', color: '#6B7280' }}>
+              <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
                 Interactive map displaying operational hub pin, outer boundary border, and real-time coverage radius ({numericRadius} KM).
               </span>
             </div>
@@ -225,7 +225,7 @@ export default function ServiceAreasPage({
             <button
               onClick={() => setZoomLevel(isHosur ? 12 : 13)}
               title="Recenter"
-              style={{ padding: '0.45rem 0.85rem', borderRadius: '8px', border: `1px solid ${isHosur ? '#047857' : '#0284C7'}`, backgroundColor: isHosur ? '#ECFDF5' : '#E0F2FE', color: isHosur ? '#047857' : '#0284C7', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', fontWeight: 600 }}
+              style={{ padding: '0.45rem 0.85rem', borderRadius: '8px', border: `1px solid ${isHosur ? '#00502A' : '#00502A'}`, backgroundColor: isHosur ? '#ECFDF5' : '#F1F5F9', color: isHosur ? '#00502A' : '#00502A', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', fontWeight: 600 }}
             >
               <RefreshCw size={14} /> Reset View
             </button>
@@ -261,7 +261,7 @@ export default function ServiceAreasPage({
             gap: '8px',
             border: '1px solid #E5E7EB'
           }}>
-            <Compass size={16} style={{ color: isHosur ? '#047857' : '#0284C7' }} />
+            <Compass size={16} style={{ color: isHosur ? '#00502A' : '#00502A' }} />
             <span>{isHosur ? `Hosur Hub Radius Border (${numericRadius} KM Circle)` : `Bangalore Hub Radius Border (${numericRadius} KM Circle)`}</span>
           </div>
 
@@ -285,13 +285,13 @@ export default function ServiceAreasPage({
         </div>
 
         {/* Coverage Legend Info */}
-        <div style={{ backgroundColor: '#F9FAFB', padding: '1rem 1.25rem', borderRadius: '12px', border: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+        <div style={{ backgroundColor: '#F8FAFC', padding: '1rem 1.25rem', borderRadius: '12px', border: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: isHosur ? '#047857' : '#0284C7' }}></div>
+            <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: isHosur ? '#00502A' : '#00502A' }}></div>
             <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#111827' }}>Hub Center GPS: {latNum}, {lngNum}</span>
           </div>
 
-          <div style={{ fontSize: '0.8rem', color: '#4B5563' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
             {isHosur 
               ? `Hosur Hub strictly restricts doorstep delivery within ${numericRadius} KM radius.` 
               : `Bangalore Electronic City Hub strictly restricts doorstep delivery within ${numericRadius} KM radius.`}
@@ -305,48 +305,48 @@ export default function ServiceAreasPage({
         
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #F3F4F6', paddingBottom: '0.75rem' }}>
           <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.15rem', margin: 0, color: '#111827', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Building size={20} style={{ color: isHosur ? '#047857' : '#0284C7' }} /> Edit Active Hub Operations
+            <Building size={20} style={{ color: isHosur ? '#00502A' : '#00502A' }} /> Edit Active Hub Operations
           </h3>
-          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: isHosur ? '#059669' : '#0284C7', backgroundColor: isHosur ? '#ECFDF5' : '#E0F2FE', padding: '4px 12px', borderRadius: '10px' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: isHosur ? '#0A6B3C' : '#00502A', backgroundColor: isHosur ? '#ECFDF5' : '#F1F5F9', padding: '4px 12px', borderRadius: '10px' }}>
             {isHosur ? 'Hosur Sector 1 & 2' : 'Electronic City Phase 1 & 2'}
           </span>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB NAME / TITLE</label>
+            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>HUB NAME / TITLE</label>
             <input
               type="text"
               value={hubTitle}
               readOnly
-              style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: '#F9FAFB', color: '#111827', fontSize: '0.88rem', fontWeight: 600, marginTop: '4px', outline: 'none' }}
+              style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: '#F8FAFC', color: '#111827', fontSize: '0.88rem', fontWeight: 600, marginTop: '4px', outline: 'none' }}
             />
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>CITY</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>CITY</label>
               <input
                 type="text"
                 value={hubCity}
                 readOnly
-                style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: '#F9FAFB', color: '#111827', fontSize: '0.85rem', marginTop: '4px', outline: 'none' }}
+                style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: '#F8FAFC', color: '#111827', fontSize: '0.85rem', marginTop: '4px', outline: 'none' }}
               />
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>STATE</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>STATE</label>
               <input
                 type="text"
                 value={hubState}
                 readOnly
-                style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: '#F9FAFB', color: '#111827', fontSize: '0.85rem', marginTop: '4px', outline: 'none' }}
+                style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #E5E7EB', backgroundColor: '#F8FAFC', color: '#111827', fontSize: '0.85rem', marginTop: '4px', outline: 'none' }}
               />
             </div>
           </div>
 
           <div>
-            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>OPERATIONAL STREET ADDRESS</label>
+            <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>OPERATIONAL STREET ADDRESS</label>
             <input
               type="text"
               value={address}
@@ -357,7 +357,7 @@ export default function ServiceAreasPage({
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB LATITUDE</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>HUB LATITUDE</label>
               <input
                 type="text"
                 value={lat}
@@ -367,7 +367,7 @@ export default function ServiceAreasPage({
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>HUB LONGITUDE</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>HUB LONGITUDE</label>
               <input
                 type="text"
                 value={lng}
@@ -377,13 +377,13 @@ export default function ServiceAreasPage({
             </div>
 
             <div>
-              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isHosur ? '#047857' : '#0284C7', textTransform: 'uppercase' }}>MAXIMUM DELIVERY RADIUS (KM)</label>
+              <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isHosur ? '#00502A' : '#00502A', textTransform: 'uppercase' }}>MAXIMUM DELIVERY RADIUS (KM)</label>
               <input
                 type="text"
                 value={radius}
                 onChange={(e) => setRadius(e.target.value)}
                 placeholder="e.g. 15.0"
-                style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: `2px solid ${isHosur ? '#047857' : '#0284C7'}`, backgroundColor: isHosur ? '#ECFDF5' : '#E0F2FE', color: isHosur ? '#047857' : '#0284C7', fontSize: '0.95rem', fontWeight: 700, marginTop: '4px', outline: 'none' }}
+                style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: `2px solid ${isHosur ? '#00502A' : '#00502A'}`, backgroundColor: isHosur ? '#ECFDF5' : '#F1F5F9', color: isHosur ? '#00502A' : '#00502A', fontSize: '0.95rem', fontWeight: 700, marginTop: '4px', outline: 'none' }}
               />
             </div>
           </div>
@@ -395,7 +395,7 @@ export default function ServiceAreasPage({
                 id="activeHubCheck"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                style={{ width: '18px', height: '18px', accentColor: isHosur ? '#047857' : '#0284C7' }}
+                style={{ width: '18px', height: '18px', accentColor: isHosur ? '#00502A' : '#00502A' }}
               />
               <label htmlFor="activeHubCheck" style={{ fontSize: '0.88rem', fontWeight: 600, color: '#111827', cursor: 'pointer' }}>
                 Active Operational Hub Branch
@@ -414,12 +414,12 @@ export default function ServiceAreasPage({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                backgroundColor: isHosur ? '#047857' : '#0284C7',
+                backgroundColor: isHosur ? '#00502A' : '#00502A',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: '10px',
                 cursor: 'pointer',
-                boxShadow: isHosur ? '0 4px 6px -1px rgba(4, 120, 87, 0.2)' : '0 4px 6px -1px rgba(2, 132, 199, 0.2)'
+                boxShadow: isHosur ? '0 4px 6px -1px rgba(0, 80, 42, 0.2)' : '0 4px 6px -1px rgba(2, 132, 199, 0.2)'
               }}
             >
               <Save size={18} /> {saving ? 'Saving…' : 'Save Hub Settings & Update Map Bounds'}

@@ -84,15 +84,15 @@ export default function DispatchRegisterPartnerModal({
         
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
           <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <UserPlus size={20} style={{ color: '#044E35' }} /> Register Delivery Partner
+            <UserPlus size={20} style={{ color: '#003A1E' }} /> Register Delivery Partner
           </h3>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B' }}>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}>
             <X size={20} />
           </button>
         </div>
 
         {/* Auto Hub Banner */}
-        <div style={{ padding: '0.65rem 1rem', borderRadius: '10px', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', color: '#047857', fontSize: '0.8rem', fontWeight: 600, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ padding: '0.65rem 1rem', borderRadius: '10px', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', color: '#00502A', fontSize: '0.8rem', fontWeight: 600, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <MapPin size={16} /> Auto-assigned to logged admin hub: <span>{hubName}</span>
         </div>
 
@@ -106,7 +106,7 @@ export default function DispatchRegisterPartnerModal({
                 value={formRiderId}
                 onChange={(e) => setFormRiderId(e.target.value)}
                 required
-                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem', marginTop: '4px', outline: 'none', fontWeight: 600, color: '#044E35' }}
+                style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.85rem', marginTop: '4px', outline: 'none', fontWeight: 600, color: '#003A1E' }}
               />
             </div>
             <div>
@@ -161,13 +161,13 @@ export default function DispatchRegisterPartnerModal({
 
           {/* VEHICLE & IDENTITY DOCUMENTS SECTION */}
           <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '0.85rem', marginTop: '0.2rem' }}>
-            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#044E35', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '0.65rem' }}>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#003A1E', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '0.65rem' }}>
               <Truck size={16} /> Vehicle & Driving License Registration
             </div>
             
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
               <div>
-                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: '#475569' }}>Vehicle Registration No.</label>
+                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-muted)' }}>Vehicle Registration No.</label>
                 <input
                   type="text"
                   value={formVehicleNumber}
@@ -177,7 +177,7 @@ export default function DispatchRegisterPartnerModal({
                 />
               </div>
               <div>
-                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: '#475569' }}>Vehicle Type</label>
+                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-muted)' }}>Vehicle Type</label>
                 <select
                   value={formVehicleType}
                   onChange={(e) => setFormVehicleType(e.target.value)}
@@ -192,7 +192,7 @@ export default function DispatchRegisterPartnerModal({
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginTop: '0.65rem' }}>
               <div>
-                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: '#475569' }}>Driving License No.</label>
+                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-muted)' }}>Driving License No.</label>
                 <input
                   type="text"
                   value={formLicenseNumber}
@@ -202,7 +202,7 @@ export default function DispatchRegisterPartnerModal({
                 />
               </div>
               <div>
-                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: '#475569' }}>License Validity</label>
+                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-muted)' }}>License Validity</label>
                 <input
                   type="text"
                   value={formLicenseValidity}
@@ -221,7 +221,7 @@ export default function DispatchRegisterPartnerModal({
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
               <div>
-                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: '#475569' }}>Badge Level</label>
+                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-muted)' }}>Badge Level</label>
                 <select
                   value={formBadgeLevel}
                   onChange={(e) => {
@@ -243,7 +243,7 @@ export default function DispatchRegisterPartnerModal({
                 </select>
               </div>
               <div>
-                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: '#475569' }}>Recognition Subtitle Tag</label>
+                <label style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-muted)' }}>Recognition Subtitle Tag</label>
                 <input
                   type="text"
                   value={formRecognitionTag}
@@ -267,7 +267,7 @@ export default function DispatchRegisterPartnerModal({
             <button
               type="submit"
               disabled={isSaving}
-              style={{ flex: 1, padding: '0.65rem', borderRadius: '8px', backgroundColor: '#044E35', color: '#FFFFFF', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+              style={{ flex: 1, padding: '0.65rem', borderRadius: '8px', backgroundColor: '#003A1E', color: '#FFFFFF', border: 'none', cursor: 'pointer', fontWeight: 600 }}
             >
               {isSaving ? 'Onboarding...' : 'Onboard Partner'}
             </button>

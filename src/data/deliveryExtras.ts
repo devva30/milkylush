@@ -1,9 +1,9 @@
 // What a delivery doc does not carry: the customer's email and the plan's dates.
 
 import { useEffect, useState } from 'react';
-import { doc, getDoc } from 'firebase/firestore';
+import { doc, getDoc, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
-import { hubDoc, type HubId } from './hubs';
+import { hubCol, hubDoc, type HubId } from './hubs';
 import { subscriptionEndDate } from './deliveries';
 
 export interface PlanDates {
@@ -97,6 +97,40 @@ export function useOrderDrops(hubId: HubId, dropIds: string[]): { loading: boole
     })).then(() => { if (current) setState({ loading: false, drops }); });
     return () => { current = false; };
   }, [hubId, key]);
+
+  return state;
+}
+
+export interface ActivePlan extends PlanDates {
+  id: string;
+  productName: string;
+  quantity: number;
+  paused: boolean;
+}
+
+/** Every running plan of a hub, by customer. One query, so a long list costs little. */
+export function useActivePlans(hubId: HubId): { loading: boolean; plans: Record<string, ActivePlan[]> } {
+  const [state, setState] = useState<{ loading: boolean; plans: Record<string, ActivePlan[]> }>({ loading: true, plans: {} });
+
+  useEffect(() => {
+    let current = true;
+    setState({ loading: true, plans: {} });
+    getDocs(query(hubCol(hubId, 'subscriptions'), where('status', 'in', ['active', 'paused'])))
+      .then((snap) => {
+        const plans: Record<string, ActivePlan[]> = {};
+        snap.docs.forEach((d) => {
+          const sub = d.data() as any;
+          if (!sub.customerUid || !sub.startDate) return;
+          (plans[sub.customerUid] ||= []).push({
+            id: d.id, productName: String(sub.productName ?? 'Plan'), quantity: Number(sub.quantity) || 1,
+            paused: sub.status === 'paused', startDate: sub.startDate, endDate: subscriptionEndDate(sub),
+          });
+        });
+        if (current) setState({ loading: false, plans });
+      })
+      .catch(() => { if (current) setState({ loading: false, plans: {} }); });
+    return () => { current = false; };
+  }, [hubId]);
 
   return state;
 }

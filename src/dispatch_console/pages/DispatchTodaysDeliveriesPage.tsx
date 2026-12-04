@@ -143,10 +143,10 @@ export default function DispatchTodaysDeliveriesPage({
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-            🚚 Today's Scheduled Deliveries
+          <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+            Today's Scheduled Deliveries
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
             All active milk & dairy dropoffs scheduled for route in {selectedHubId}.
           </p>
         </div>
@@ -189,7 +189,7 @@ export default function DispatchTodaysDeliveriesPage({
                 padding: '0.38rem 0.75rem',
                 borderRadius: '8px',
                 border: statusView === s.id ? 'none' : '1px solid #E2E8F0',
-                backgroundColor: statusView === s.id ? '#044E35' : '#FFFFFF',
+                backgroundColor: statusView === s.id ? '#003A1E' : '#FFFFFF',
                 color: statusView === s.id ? '#FFFFFF' : '#475569',
                 fontWeight: 600,
                 fontSize: '0.82rem',
@@ -202,10 +202,10 @@ export default function DispatchTodaysDeliveriesPage({
           <span style={{ width: 1, alignSelf: 'stretch', backgroundColor: '#E2E8F0', margin: '0 0.25rem' }} />
           {[
             { id: 'all', label: `All Drops (${totalTodayCount})` },
-            { id: 'subscriptions', label: `🔁 Subscriptions (${subScheduledCount})` },
-            { id: 'onetime', label: `📦 One-Time (${oneTimeScheduledCount})` },
-            { id: 'assigned', label: `🚴 Driver Assigned` },
-            { id: 'unassigned', label: `⚠️ Unassigned` },
+            { id: 'subscriptions', label: `Subscriptions (${subScheduledCount})` },
+            { id: 'onetime', label: `One-Time (${oneTimeScheduledCount})` },
+            { id: 'assigned', label: `Driver Assigned` },
+            { id: 'unassigned', label: `Unassigned` },
           ].map(filter => (
             <button
               key={filter.id}
@@ -214,7 +214,7 @@ export default function DispatchTodaysDeliveriesPage({
                 padding: '0.45rem 0.95rem',
                 borderRadius: '8px',
                 border: filterType === filter.id ? 'none' : '1px solid #E2E8F0',
-                backgroundColor: filterType === filter.id ? '#044E35' : '#FFFFFF',
+                backgroundColor: filterType === filter.id ? '#003A1E' : '#FFFFFF',
                 color: filterType === filter.id ? '#FFFFFF' : '#475569',
                 fontWeight: filterType === filter.id ? 700 : 500,
                 fontSize: '0.8rem',
@@ -228,7 +228,7 @@ export default function DispatchTodaysDeliveriesPage({
 
         {/* Search Input */}
         <div style={{ position: 'relative', width: '100%', maxWidth: '280px' }}>
-          <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+          <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
           <input
             type="text"
             placeholder="Search order ID, customer name..."
@@ -245,7 +245,7 @@ export default function DispatchTodaysDeliveriesPage({
         <div className="table-container" style={{ border: 'none' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1.25rem' }}>ORDER ID</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>CUSTOMER DETAILS</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>DELIVERY ADDRESS</th>
@@ -257,7 +257,7 @@ export default function DispatchTodaysDeliveriesPage({
             <tbody>
               {paginatedOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '3rem', color: '#94A3B8' }}>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '3rem', color: '#5B6475' }}>
                     No delivery drops found matching criteria.
                   </td>
                 </tr>
@@ -271,13 +271,13 @@ export default function DispatchTodaysDeliveriesPage({
 
                   return (
                     <tr key={order.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '0.85rem 1.25rem', fontWeight: 700, color: '#044E35', fontSize: '0.88rem' }}>
+                      <td style={{ padding: '0.85rem 1.25rem', fontWeight: 700, color: '#003A1E', fontSize: '0.88rem' }}>
                         {order.id}
                       </td>
 
                       <td style={{ padding: '0.85rem 1.25rem' }}>
                         <div style={{ fontWeight: 600, color: '#1E293B', fontSize: '0.85rem' }}>{customerName}</div>
-                        <div style={{ fontSize: '0.8rem', color: '#64748B' }}>📞 {customerPhone}</div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{customerPhone}</div>
                       </td>
 
                       <td style={{ padding: '0.85rem 1.25rem', maxWidth: '280px', fontSize: '0.8rem', color: '#334155', lineHeight: '1.35' }}>
@@ -325,7 +325,7 @@ export default function DispatchTodaysDeliveriesPage({
                             backgroundColor: '#FFFFFF',
                             fontSize: '0.8rem',
                             fontWeight: 600,
-                            color: agent ? '#047857' : '#D97706',
+                            color: agent ? '#00502A' : '#D97706',
                             outline: 'none'
                           }}
                         >
@@ -347,7 +347,7 @@ export default function DispatchTodaysDeliveriesPage({
                             backgroundColor: '#FFFFFF',
                             fontSize: '0.8rem',
                             fontWeight: 700,
-                            color: order.status === 'delivered' ? '#047857' : (order.status === 'skipped' || order.status === 'cancelled') ? '#DC2626' : order.status === 'outForDelivery' ? '#1E40AF' : '#B45309',
+                            color: order.status === 'delivered' ? '#00502A' : (order.status === 'skipped' || order.status === 'cancelled') ? '#DC2626' : order.status === 'outForDelivery' ? '#334155' : '#B45309',
                             outline: 'none'
                           }}
                         >
@@ -394,7 +394,7 @@ export default function DispatchTodaysDeliveriesPage({
 
         {/* Pagination Bar */}
         <div style={{ padding: '1rem 1.25rem', borderTop: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
             Showing page {currentPage} of {totalPages} ({filteredOrders.length} drops total)
           </div>
           <div style={{ display: 'flex', gap: '0.5rem' }}>

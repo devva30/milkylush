@@ -102,10 +102,10 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
       
       {/* Header Bar */}
       <div>
-        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
           MILKYLUSH PORTAL • SYSTEM SETTINGS
         </div>
-        <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: '2px 0 0 0' }}>
+        <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: '2px 0 0 0' }}>
           System Settings &amp; Hub Integrations
         </h2>
       </div>
@@ -130,7 +130,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
             width: '84px',
             height: '84px',
             borderRadius: '50%',
-            backgroundColor: '#044E35',
+            backgroundColor: '#003A1E',
             color: '#FFFFFF',
             fontWeight: 700,
             fontSize: '2rem',
@@ -146,7 +146,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.35rem', fontWeight: 700, color: '#111827', margin: 0 }}>
               {adminProfile.email}
             </h3>
-            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 12px', borderRadius: '12px', marginTop: '6px', display: 'inline-block' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#00502A', backgroundColor: '#ECFDF5', padding: '3px 12px', borderRadius: '12px', marginTop: '6px', display: 'inline-block' }}>
               {adminProfile.role}
             </span>
           </div>
@@ -154,18 +154,18 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
           {/* Profile Metadata List */}
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.85rem', textAlign: 'left', borderTop: '1px solid #F3F4F6', paddingTop: '1rem', fontSize: '0.82rem' }}>
             <div>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>EMAIL ADDRESS</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>EMAIL ADDRESS</div>
               <div style={{ fontWeight: 600, color: '#111827', marginTop: '2px' }}>{adminProfile.email}</div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>SECURITY LEVEL</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>SECURITY LEVEL</div>
               <div style={{ fontWeight: 600, color: '#111827', marginTop: '2px' }}>{adminProfile.securityLevel}</div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>REAL-TIME CONNECTION</div>
-              <div style={{ fontWeight: 600, color: '#059669', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>REAL-TIME CONNECTION</div>
+              <div style={{ fontWeight: 600, color: '#0A6B3C', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10B981' }}></span>
                 {adminProfile.connectionStatus}
               </div>
@@ -207,9 +207,9 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
           {/* Theme Preference */}
           <div>
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 600, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Settings size={18} style={{ color: '#047857' }} /> Theme Preferences
+              <Settings size={18} style={{ color: '#00502A' }} /> Theme Preferences
             </h3>
-            <p style={{ fontSize: '0.82rem', color: '#6B7280', marginTop: '4px' }}>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '4px' }}>
               Customize the color scheme of your MilkyLush admin panel. The light theme aligns with Figma mockup designs.
             </p>
 
@@ -226,7 +226,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                     padding: '0.55rem 1.25rem',
                     borderRadius: '10px',
                     border: theme === 'light' ? 'none' : '1px solid #D1D5DB',
-                    backgroundColor: theme === 'light' ? '#044E35' : '#FFFFFF',
+                    backgroundColor: theme === 'light' ? '#003A1E' : '#FFFFFF',
                     color: theme === 'light' ? '#FFFFFF' : '#374151',
                     fontWeight: 600,
                     fontSize: '0.85rem',
@@ -246,7 +246,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                     padding: '0.55rem 1.25rem',
                     borderRadius: '10px',
                     border: theme === 'dark' ? 'none' : '1px solid #D1D5DB',
-                    backgroundColor: theme === 'dark' ? '#044E35' : '#FFFFFF',
+                    backgroundColor: theme === 'dark' ? '#003A1E' : '#FFFFFF',
                     color: theme === 'dark' ? '#FFFFFF' : '#374151',
                     fontWeight: 600,
                     fontSize: '0.85rem',
@@ -267,12 +267,12 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
               System Integrity
             </h4>
             
-            <div style={{ backgroundColor: '#F9FAFB', borderRadius: '12px', padding: '1rem', border: '1px solid #E5E7EB', marginTop: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ backgroundColor: '#F8FAFC', borderRadius: '12px', padding: '1rem', border: '1px solid #E5E7EB', marginTop: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#111827' }}>Automatic Database Backups</div>
-                <div style={{ fontSize: '0.8rem', color: '#6B7280', marginTop: '2px' }}>Hourly synchronization active</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px' }}>Hourly synchronization active</div>
               </div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#059669', backgroundColor: '#ECFDF5', padding: '4px 10px', borderRadius: '10px' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0A6B3C', backgroundColor: '#ECFDF5', padding: '4px 10px', borderRadius: '10px' }}>
                 ENABLED
               </span>
             </div>
@@ -285,9 +285,9 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.15rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Key size={20} style={{ color: '#047857' }} /> Razorpay Payment Key Configuration
+              <Key size={20} style={{ color: '#00502A' }} /> Razorpay Payment Key Configuration
             </h3>
-            <p style={{ fontSize: '0.82rem', color: '#6B7280', marginTop: '4px' }}>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '4px' }}>
               Configure independent Razorpay credentials for <strong>{HUBS[selectedHubId]?.name || selectedHubId}</strong>. Keys are securely hidden by default; click the <Eye size={13} style={{ display: 'inline', margin: '0 2px' }} /> icon to reveal and edit.
             </p>
           </div>
@@ -299,11 +299,11 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
               style={{
                 padding: '6px 14px',
                 borderRadius: '8px',
-                backgroundColor: '#047857',
+                backgroundColor: '#00502A',
                 color: '#FFFFFF',
                 fontSize: '0.8rem',
                 fontWeight: 600,
-                boxShadow: '0 2px 6px rgba(4,120,87,0.2)',
+                boxShadow: '0 2px 6px rgba(0,80,42,0.2)',
               }}
             >
               {HUBS[selectedHubId]?.name || selectedHubId}
@@ -316,7 +316,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
         </div>
 
         {!draftKeys && (
-          <div style={{ fontSize: '0.82rem', color: '#6B7280', marginTop: '1rem' }}>Loading Razorpay key configurations…</div>
+          <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '1rem' }}>Loading Razorpay key configurations…</div>
         )}
 
         {draftKeys && savedKeys && (
@@ -336,14 +336,14 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
               const isKeyVisible = showKeysMap[`rzp_${hubId}`] === true;
 
               return (
-                <div key={hubId} style={{ padding: '1.1rem 1.25rem', borderRadius: '16px', border: `1.5px solid ${changed ? '#047857' : isSelected ? '#A7F3D0' : '#E5E7EB'}`, backgroundColor: isSelected ? '#FAFCFA' : '#F9FAFB' }}>
+                <div key={hubId} style={{ padding: '1.1rem 1.25rem', borderRadius: '16px', border: `1.5px solid ${changed ? '#00502A' : isSelected ? '#A7F3D0' : '#E5E7EB'}`, backgroundColor: isSelected ? '#FAFCFA' : '#F8FAFC' }}>
                   
                   {/* Hub Header & Status Badge */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '1rem', borderBottom: '1px solid #E5E7EB', paddingBottom: '0.6rem' }}>
-                    <MapPin size={18} color="#047857" />
+                    <MapPin size={18} color="#00502A" />
                     <span style={{ fontWeight: 700, fontSize: '1rem', color: '#111827' }}>{hubDisplayName}</span>
                     {isSelected && (
-                      <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '8px', color: '#047857', backgroundColor: '#D1FAE5' }}>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '8px', color: '#00502A', backgroundColor: '#D1FAE5' }}>
                         ACTIVE SELECTION
                       </span>
                     )}
@@ -353,7 +353,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                       Accept Razorpay Payments
                     </label>
 
-                    <span style={{ marginLeft: 'auto', fontSize: '0.78rem', fontWeight: 700, padding: '3px 12px', borderRadius: '12px', color: live.enabled && liveKeyId ? '#047857' : '#92400E', backgroundColor: live.enabled && liveKeyId ? '#ECFDF5' : '#FEF3C7' }}>
+                    <span style={{ marginLeft: 'auto', fontSize: '0.78rem', fontWeight: 700, padding: '3px 12px', borderRadius: '12px', color: live.enabled && liveKeyId ? '#00502A' : '#92400E', backgroundColor: live.enabled && liveKeyId ? '#ECFDF5' : '#FEF3C7' }}>
                       {liveKeyId ? (live.enabled ? 'ONLINE & READY' : 'KEY SET, OFF') : 'NOT CONFIGURED'}
                     </span>
                   </div>
@@ -367,7 +367,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                       <button
                         type="button"
                         onClick={() => toggleShowKey(`rzp_${hubId}`)}
-                        style={{ background: 'none', border: 'none', color: '#047857', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                        style={{ background: 'none', border: 'none', color: '#00502A', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                       >
                         {isKeyVisible ? <EyeOff size={14} /> : <Eye size={14} />}
                         {isKeyVisible ? 'Hide Key' : 'Reveal Key'}
@@ -386,7 +386,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                       <button
                         type="button"
                         onClick={() => toggleShowKey(`rzp_${hubId}`)}
-                        style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#6B7280', cursor: 'pointer' }}
+                        style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
                       >
                         {isKeyVisible ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
@@ -399,7 +399,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                       type="button"
                       onClick={() => handleSaveRazorpay(hubId)}
                       disabled={busy || !changed || !check.ok}
-                      style={{ padding: '0.55rem 1.25rem', borderRadius: '10px', border: 'none', backgroundColor: !changed || !check.ok ? '#94A3B8' : '#047857', color: '#FFFFFF', fontSize: '0.82rem', fontWeight: 700, cursor: busy || !changed || !check.ok ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                      style={{ padding: '0.55rem 1.25rem', borderRadius: '10px', border: 'none', backgroundColor: !changed || !check.ok ? '#94A3B8' : '#00502A', color: '#FFFFFF', fontSize: '0.82rem', fontWeight: 700, cursor: busy || !changed || !check.ok ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                     >
                       <Save size={15} /> {busy ? 'Saving Key…' : 'Save Razorpay Key'}
                     </button>
@@ -491,7 +491,7 @@ export default function SettingsPage({ theme, onToggleTheme, showToast }: Settin
                 </button>
                 <button
                   type="submit"
-                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Save Profile
                 </button>

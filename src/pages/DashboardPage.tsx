@@ -87,13 +87,13 @@ export default function DashboardPage({
       </div>
 
       {/* 3 Quick Banner Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
         
         {/* Banner 1: Catalog & Orders */}
         <div 
           onClick={() => onNavigateTab('orders')}
           style={{
-            background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
+            background: 'linear-gradient(135deg, #0A6B3C 0%, #10B981 100%)',
             borderRadius: '16px',
             padding: '1.25rem',
             color: '#FFFFFF',
@@ -184,7 +184,7 @@ export default function DashboardPage({
       </div>
 
       {/* 4 Summary Stat Cards */}
-      <div className="metrics-grid-4">
+      <div className="stat-row metrics-grid-4">
         <div className="metric-card-clean">
           <div>
             <div className="metric-label">TOTAL REVENUE</div>
@@ -412,7 +412,7 @@ export default function DashboardPage({
                     <span>{alternateCount} plans ({Math.round(alternateCount / totalSubs * 100)}%)</span>
                   </div>
                   <div style={{ width: '100%', height: '8px', backgroundColor: 'var(--bg-main)', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div style={{ width: `${alternateCount / totalSubs * 100}%`, height: '100%', backgroundColor: '#3B82F6', borderRadius: '4px' }}></div>
+                    <div style={{ width: `${alternateCount / totalSubs * 100}%`, height: '100%', backgroundColor: '#0A6B3C', borderRadius: '4px' }}></div>
                   </div>
                 </div>
 
@@ -422,7 +422,7 @@ export default function DashboardPage({
                     <span>{customCount} plans ({Math.round(customCount / totalSubs * 100)}%)</span>
                   </div>
                   <div style={{ width: '100%', height: '8px', backgroundColor: 'var(--bg-main)', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div style={{ width: `${customCount / totalSubs * 100}%`, height: '100%', backgroundColor: '#8B5CF6', borderRadius: '4px' }}></div>
+                    <div style={{ width: `${customCount / totalSubs * 100}%`, height: '100%', backgroundColor: '#0A6B3C', borderRadius: '4px' }}></div>
                   </div>
                 </div>
               </div>

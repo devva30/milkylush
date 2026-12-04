@@ -16,7 +16,7 @@ const GROUPS: NavGroup[] = [
   {
     items: [
       { id: 'dispatch-dashboard', label: 'Dashboard', icon: LayoutDashboard },
-      { id: 'todays-deliveries', label: "Today's Deliveries", icon: Truck },
+      { id: 'todays-deliveries', label: 'Regular Deliveries', icon: Truck },
       { id: 'dispatch-board', label: 'Live Dispatch Board', icon: Zap },
       { id: 'live-tracking', label: 'Live Rider Map', icon: MapPin },
     ],

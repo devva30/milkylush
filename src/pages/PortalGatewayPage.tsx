@@ -35,7 +35,7 @@ export default function PortalGatewayPage({
     <div style={{
       minHeight: '100vh',
       width: '100%',
-      background: 'linear-gradient(135deg, #ECFDF5 0%, #F4F8F5 45%, #FFFFFF 100%)',
+      background: 'var(--bg-main)',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -68,7 +68,7 @@ export default function PortalGatewayPage({
             fontFamily: "var(--font-body)",
             fontWeight: 700,
             fontSize: '2.1rem',
-            color: '#047857',
+            color: '#00502A',
             letterSpacing: '-0.5px',
             margin: '0 0 6px 0',
             lineHeight: 1.25
@@ -77,7 +77,7 @@ export default function PortalGatewayPage({
           </h1>
           <p style={{
             fontSize: '0.95rem',
-            color: '#475569',
+            color: 'var(--text-muted)',
             margin: 0,
             fontWeight: 500,
             lineHeight: 1.4
@@ -114,7 +114,7 @@ export default function PortalGatewayPage({
                 fontWeight: 700,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
-                color: '#059669',
+                color: '#0A6B3C',
                 marginBottom: '4px'
               }}>
                 DEDICATED HUB CONTROL
@@ -130,10 +130,10 @@ export default function PortalGatewayPage({
                 fontFamily: "var(--font-body)"
               }}>
                 {/* Green Location Pin Icon */}
-                <MapPin size={24} style={{ color: '#059669' }} /> 
+                <MapPin size={24} style={{ color: '#0A6B3C' }} /> 
                 <span>{isHosur ? 'HOSUR PORTAL' : 'BANGALORE PORTAL'}</span>
               </h2>
-              <div style={{ fontSize: '0.85rem', color: '#64748B', marginTop: '3px', fontWeight: 500 }}>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '3px', fontWeight: 500 }}>
                 MilkyLush {isHosur ? 'Hosur Operations Only' : 'Bangalore Operations Only'}
               </div>
             </div>
@@ -142,7 +142,7 @@ export default function PortalGatewayPage({
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <div style={{
                 backgroundColor: '#ECFDF5',
-                color: '#047857',
+                color: '#00502A',
                 border: '1.5px solid #A7F3D0',
                 padding: '7px 16px',
                 borderRadius: '20px',
@@ -203,7 +203,7 @@ export default function PortalGatewayPage({
               onMouseLeave={() => setHoveredCard(null)}
               style={{
                 backgroundColor: hoveredCard === 'catalog' ? '#D1FAE5' : '#ECFDF5',
-                border: hoveredCard === 'catalog' ? '2px solid #059669' : '1.5px solid #A7F3D0',
+                border: hoveredCard === 'catalog' ? '2px solid #0A6B3C' : '1.5px solid #A7F3D0',
                 borderRadius: '22px',
                 padding: '1.6rem 1.25rem',
                 cursor: 'pointer',
@@ -213,11 +213,11 @@ export default function PortalGatewayPage({
                 textAlign: 'center',
                 transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                 transform: hoveredCard === 'catalog' ? 'translateY(-6px) scale(1.02)' : 'translateY(0) scale(1)',
-                boxShadow: hoveredCard === 'catalog' ? '0 16px 35px rgba(5, 150, 105, 0.2)' : '0 4px 14px rgba(16, 185, 129, 0.06)'
+                boxShadow: hoveredCard === 'catalog' ? '0 16px 35px rgba(10, 107, 60, 0.2)' : '0 4px 14px rgba(16, 185, 129, 0.06)'
               }}
             >
               <div style={{
-                backgroundColor: '#047857',
+                backgroundColor: '#00502A',
                 color: '#FFFFFF',
                 width: '56px',
                 height: '56px',
@@ -226,16 +226,16 @@ export default function PortalGatewayPage({
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginBottom: '1rem',
-                boxShadow: '0 8px 18px rgba(4, 120, 87, 0.3)',
+                boxShadow: '0 8px 18px rgba(0, 80, 42, 0.3)',
                 transition: 'all 0.25s ease',
                 transform: hoveredCard === 'catalog' ? 'scale(1.1) rotate(-3deg)' : 'none'
               }}>
                 <LayoutDashboard size={28} />
               </div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#047857', marginBottom: '6px' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#00502A', marginBottom: '6px' }}>
                 Catalog &amp; Orders
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.8rem', color: '#0A6B3C', fontWeight: 600 }}>
                 {ordersCount} Orders • {productsCount} Products
               </div>
             </div>
@@ -350,7 +350,7 @@ export default function PortalGatewayPage({
               padding: '1.1rem 2rem',
               borderRadius: '18px',
               border: 'none',
-              backgroundColor: btnHover ? '#065F46' : '#047857',
+              backgroundColor: btnHover ? '#00421F' : '#00502A',
               color: '#FFFFFF',
               fontSize: '1.05rem',
               fontWeight: 700,
@@ -359,7 +359,7 @@ export default function PortalGatewayPage({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '10px',
-              boxShadow: btnHover ? '0 12px 30px rgba(4, 120, 87, 0.45)' : '0 8px 24px rgba(4, 120, 87, 0.35)',
+              boxShadow: btnHover ? '0 12px 30px rgba(0, 80, 42, 0.45)' : '0 8px 24px rgba(0, 80, 42, 0.35)',
               transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
               transform: btnHover ? 'translateY(-2px)' : 'translateY(0)',
               fontFamily: "var(--font-body)"

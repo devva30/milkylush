@@ -49,9 +49,9 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             key={t.id}
             style={{
               pointerEvents: 'auto',
-              backgroundColor: t.type === 'success' ? '#ECFDF5' : t.type === 'error' ? '#FEF2F2' : '#F0F9FF',
-              border: `1px solid ${t.type === 'success' ? '#A7F3D0' : t.type === 'error' ? '#FECDD3' : '#BAE6FD'}`,
-              color: t.type === 'success' ? '#065F46' : t.type === 'error' ? '#991B1B' : '#075985',
+              backgroundColor: t.type === 'success' ? '#ECFDF5' : t.type === 'error' ? '#FEF2F2' : '#F8FAFC',
+              border: `1px solid ${t.type === 'success' ? '#A7F3D0' : t.type === 'error' ? '#FECDD3' : '#E2E8F0'}`,
+              color: t.type === 'success' ? '#00421F' : t.type === 'error' ? '#991B1B' : '#00421F',
               padding: '12px 16px',
               borderRadius: '12px',
               boxShadow: '0 10px 25px rgba(0,0,0,0.12)',

@@ -21,11 +21,11 @@ const GROUPS: NavGroup[] = [
   {
     items: [
       { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-      { id: 'todays-deliveries', label: "Today's Deliveries", icon: Truck },
-      { id: 'orders', label: 'Orders', icon: ShoppingBag },
+      { id: 'todays-deliveries', label: 'Regular Deliveries', icon: Truck },
       { id: 'one-time-orders', label: 'One-Time Orders', icon: Receipt },
       { id: 'subscriptions', label: 'Subscriptions', icon: Repeat },
       { id: 'customers', label: 'Customers', icon: Users },
+      { id: 'orders', label: 'Order History & Bills', icon: ShoppingBag },
     ],
   },
   {

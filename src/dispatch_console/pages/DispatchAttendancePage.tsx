@@ -154,10 +154,10 @@ export default function DispatchAttendancePage({
               <UserCheck size={22} />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
+              <h2 className="page-heading" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
                 Rider Shift & Attendance Dispatch Roster
               </h2>
-              <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+              <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                 Real-time punch logs, monthly attendance matrix & admin overrides for <strong>{selectedHubId === 'bengaluru' ? 'Bangalore Hub' : 'Hosur Central Hub'}</strong>
               </p>
             </div>
@@ -231,7 +231,7 @@ export default function DispatchAttendancePage({
                 <span>
                   {new Date(`${selectedMonth}-01`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                 </span>
-                <Calendar size={15} style={{ color: '#64748B', marginLeft: '4px' }} />
+                <Calendar size={15} style={{ color: 'var(--text-muted)', marginLeft: '4px' }} />
               </button>
 
               {/* POPUP MONTH PICKER OVERLAY (Matches user uploaded image 1!) */}
@@ -327,7 +327,7 @@ export default function DispatchAttendancePage({
                         setSelectedMonth(todayKey().slice(0, 7));
                         setIsMonthPickerOpen(false);
                       }}
-                      style={{ border: 'none', background: 'none', color: '#0284C7', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
+                      style={{ border: 'none', background: 'none', color: '#00502A', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
                     >
                       Clear
                     </button>
@@ -339,7 +339,7 @@ export default function DispatchAttendancePage({
                         setPickerYear(parseInt(nowKey.slice(0, 4), 10));
                         setIsMonthPickerOpen(false);
                       }}
-                      style={{ border: 'none', background: 'none', color: '#0284C7', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
+                      style={{ border: 'none', background: 'none', color: '#00502A', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}
                     >
                       This month
                     </button>
@@ -364,16 +364,16 @@ export default function DispatchAttendancePage({
       {isLoadingLogs && <PageLoader label="Loading attendance…" />}
 
       {/* Top Metric KPI Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #E2E8F0', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.5px' }}>TOTAL FLEET</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>TOTAL FLEET</span>
             <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#334155' }}>
               <UserCheck size={16} />
             </div>
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#1E293B', marginTop: '6px' }}>{filteredAgents.length} Riders</div>
-          <div style={{ fontSize: '0.84rem', color: '#64748B', marginTop: '2px' }}>Assigned to {selectedHubId === 'bengaluru' ? 'Bangalore' : 'Hosur'} Hub</div>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>Assigned to {selectedHubId === 'bengaluru' ? 'Bangalore' : 'Hosur'} Hub</div>
         </div>
 
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #86EFAC', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
@@ -398,15 +398,15 @@ export default function DispatchAttendancePage({
           <div style={{ fontSize: '0.84rem', color: '#DC2626', marginTop: '2px' }}>Off-duty or leave today</div>
         </div>
 
-        <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #93C5FD', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+        <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', padding: '1.25rem', border: '1px solid #CBD5E1', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1E40AF', textTransform: 'uppercase', letterSpacing: '0.5px' }}>PUNCTUALITY RATE</span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#DBEAFE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1E40AF' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', letterSpacing: '0.5px' }}>PUNCTUALITY RATE</span>
+            <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#334155' }}>
               <Clock size={16} />
             </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#1E40AF', marginTop: '6px' }}>{punctualityRate}%</div>
-          <div style={{ fontSize: '0.84rem', color: '#1E40AF', marginTop: '2px' }}>On-time morning shift check-ins</div>
+          <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#334155', marginTop: '6px' }}>{punctualityRate}%</div>
+          <div style={{ fontSize: '0.84rem', color: '#334155', marginTop: '2px' }}>On-time morning shift check-ins</div>
         </div>
       </div>
 
@@ -419,13 +419,13 @@ export default function DispatchAttendancePage({
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#1E293B', margin: 0 }}>
                 Monthly Rider Attendance Roster ({selectedMonth})
               </h3>
-              <p style={{ fontSize: '0.84rem', color: '#64748B', margin: '2px 0 0 0' }}>
+              <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                 Interactive daily punch status matrix for all {daysInMonth} days in {selectedMonth}
               </p>
             </div>
 
             <div style={{ position: 'relative', width: '100%', maxWidth: '300px' }}>
-              <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+              <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
               <input
                 type="text"
                 placeholder="Search rider name or phone..."
@@ -439,7 +439,7 @@ export default function DispatchAttendancePage({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ backgroundColor: '#F1F5F9', textTransform: 'uppercase', fontSize: '0.78rem', color: '#475569', borderBottom: '1px solid #E2E8F0' }}>
+                <tr style={{ backgroundColor: '#F1F5F9', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)', borderBottom: '1px solid #E2E8F0' }}>
                   <th style={{ padding: '0.9rem 1.25rem', textAlign: 'left', minWidth: '190px' }}>Rider Name & Phone</th>
                   <th style={{ padding: '0.9rem 0.75rem', textAlign: 'center' }}>Present</th>
                   <th style={{ padding: '0.9rem 0.75rem', textAlign: 'center' }}>Absent</th>
@@ -451,7 +451,7 @@ export default function DispatchAttendancePage({
               <tbody>
                 {filteredAgents.length === 0 ? (
                   <tr>
-                    <td colSpan={6} style={{ textAlign: 'center', padding: '3.5rem', color: '#94A3B8' }}>
+                    <td colSpan={6} style={{ textAlign: 'center', padding: '3.5rem', color: '#5B6475' }}>
                       No delivery riders found matching your search query.
                     </td>
                   </tr>
@@ -462,8 +462,8 @@ export default function DispatchAttendancePage({
                     return (
                       <tr key={agent.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
                         <td style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>
-                          <div style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.9rem' }}>🚴 {agent.name}</div>
-                          <div style={{ fontSize: '0.84rem', color: '#64748B', marginTop: '2px' }}>📞 {agent.phone || 'N/A'}</div>
+                          <div style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.9rem' }}>{agent.name}</div>
+                          <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>{agent.phone || 'N/A'}</div>
                         </td>
 
                         <td style={{ padding: '0.9rem 0.75rem', textAlign: 'center', fontWeight: 700, color: '#166534' }}>
@@ -560,7 +560,7 @@ export default function DispatchAttendancePage({
             </h3>
 
             <div style={{ position: 'relative', width: '100%', maxWidth: '300px' }}>
-              <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+              <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
               <input
                 type="text"
                 placeholder="Search rider name or phone..."
@@ -574,7 +574,7 @@ export default function DispatchAttendancePage({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ backgroundColor: '#F1F5F9', textTransform: 'uppercase', fontSize: '0.78rem', color: '#475569', borderBottom: '1px solid #E2E8F0' }}>
+                <tr style={{ backgroundColor: '#F1F5F9', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)', borderBottom: '1px solid #E2E8F0' }}>
                   <th style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>RIDER NAME</th>
                   <th style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>PHONE</th>
                   <th style={{ padding: '0.9rem 1.25rem', textAlign: 'left' }}>ASSIGNED HUB</th>
@@ -586,7 +586,7 @@ export default function DispatchAttendancePage({
               <tbody>
                 {filteredAgents.length === 0 ? (
                   <tr>
-                    <td colSpan={6} style={{ textAlign: 'center', padding: '3.5rem', color: '#94A3B8' }}>
+                    <td colSpan={6} style={{ textAlign: 'center', padding: '3.5rem', color: '#5B6475' }}>
                       No delivery riders found matching your search query.
                     </td>
                   </tr>
@@ -599,11 +599,11 @@ export default function DispatchAttendancePage({
                     return (
                       <tr key={agent.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
                         <td style={{ padding: '0.9rem 1.25rem', fontWeight: 700, color: '#1E293B', fontSize: '0.9rem', textAlign: 'left' }}>
-                          🚴 {agent.name}
+                          {agent.name}
                         </td>
 
-                        <td style={{ padding: '0.9rem 1.25rem', fontSize: '0.85rem', color: '#475569', textAlign: 'left' }}>
-                          📞 {agent.phone || 'N/A'}
+                        <td style={{ padding: '0.9rem 1.25rem', fontSize: '0.85rem', color: 'var(--text-muted)', textAlign: 'left' }}>
+                          {agent.phone || 'N/A'}
                         </td>
 
                         <td style={{ padding: '0.9rem 1.25rem', fontSize: '0.85rem', color: '#334155', fontWeight: 600, textAlign: 'left' }}>
@@ -619,7 +619,7 @@ export default function DispatchAttendancePage({
                             backgroundColor: agent.isOnline ? '#DCFCE7' : '#F1F5F9',
                             color: agent.isOnline ? '#166534' : '#64748B'
                           }}>
-                            {agent.isOnline ? '🟢 Online (Active Duty)' : '⚪ Offline'}
+                            {agent.isOnline ? 'Online (Active Duty)' : 'Offline'}
                           </span>
                         </td>
 
@@ -633,7 +633,7 @@ export default function DispatchAttendancePage({
                             color: isPresent ? '#166534' : isAbsent ? '#DC2626' : '#D97706',
                             border: `1px solid ${isPresent ? '#86EFAC' : isAbsent ? '#FCA5A5' : '#FDE68A'}`
                           }}>
-                            {isPresent ? '✓ Present Today' : isAbsent ? '✕ Marked Absent' : '⏱ Unchecked'}
+                            {isPresent ? '✓ Present Today' : isAbsent ? '✕ Marked Absent' : 'Unchecked'}
                           </span>
                         </td>
 
@@ -718,9 +718,9 @@ export default function DispatchAttendancePage({
             <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#F8FAFC' }}>
               <div>
                 <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-                  📊 Shift Attendance Audit — {selectedRiderForModal.name}
+                  Shift Attendance Audit — {selectedRiderForModal.name}
                 </h3>
-                <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                   Month: {selectedMonth} · Phone: {selectedRiderForModal.phone || 'N/A'}
                 </p>
               </div>
@@ -735,7 +735,7 @@ export default function DispatchAttendancePage({
                   height: '34px',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  color: '#475569'
+                  color: 'var(--text-muted)'
                 }}
               >
                 ✕
@@ -757,9 +757,9 @@ export default function DispatchAttendancePage({
                       <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>ABSENT DAYS</div>
                       <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#DC2626', marginTop: '2px' }}>{stats.absentDays} Days</div>
                     </div>
-                    <div style={{ backgroundColor: '#DBEAFE', borderRadius: '14px', padding: '1rem', textAlign: 'center', border: '1px solid #93C5FD' }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1E40AF', textTransform: 'uppercase' }}>ATTENDANCE RATE</div>
-                      <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#1E40AF', marginTop: '2px' }}>{stats.attendancePct}%</div>
+                    <div style={{ backgroundColor: '#F1F5F9', borderRadius: '14px', padding: '1rem', textAlign: 'center', border: '1px solid #CBD5E1' }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase' }}>ATTENDANCE RATE</div>
+                      <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#334155', marginTop: '2px' }}>{stats.attendancePct}%</div>
                     </div>
                   </div>
                 );
@@ -772,7 +772,7 @@ export default function DispatchAttendancePage({
               <div style={{ border: '1px solid #E2E8F0', borderRadius: '14px', overflow: 'hidden' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#F8FAFC', color: '#64748B', borderBottom: '1px solid #E2E8F0' }}>
+                    <tr style={{ backgroundColor: '#F8FAFC', color: 'var(--text-muted)', borderBottom: '1px solid #E2E8F0' }}>
                       <th style={{ padding: '0.75rem 1rem', textAlign: 'left' }}>Date</th>
                       <th style={{ padding: '0.75rem 1rem', textAlign: 'left' }}>Punch In</th>
                       <th style={{ padding: '0.75rem 1rem', textAlign: 'left' }}>Punch Out</th>
@@ -792,10 +792,10 @@ export default function DispatchAttendancePage({
                           <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#1E293B' }}>
                             {dayStr}
                           </td>
-                          <td style={{ padding: '0.75rem 1rem', color: '#475569' }}>
+                          <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>
                             {isPresent ? (log?.punchInTimeStr || 'Marked by admin') : '-'}
                           </td>
-                          <td style={{ padding: '0.75rem 1rem', color: '#475569' }}>
+                          <td style={{ padding: '0.75rem 1rem', color: 'var(--text-muted)' }}>
                             {isPresent ? (log?.punchOutTimeStr || '-') : '-'}
                           </td>
                           <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>

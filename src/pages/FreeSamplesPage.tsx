@@ -283,47 +283,47 @@ export default function FreeSamplesPage({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <div style={{ backgroundColor: '#ECFDF5', padding: '8px', borderRadius: '12px', color: '#047857' }}>
+            <div style={{ backgroundColor: '#ECFDF5', padding: '8px', borderRadius: '12px', color: '#00502A' }}>
               <Gift size={22} />
             </div>
             <div>
-              <h1 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)', margin: 0, lineHeight: 1.2 }}>
+              <h1 className="page-heading" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-main)', margin: 0, lineHeight: 1.2 }}>
                 Free Sample Campaign &amp; Realtime Orders
               </h1>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>
-                Managing live campaign for <span style={{ fontWeight: 700, color: '#047857' }}>{isHosur ? 'Hosur Main Hub' : 'Bangalore Electronic City Hub'}</span> (Admin Tracking Only)
+              <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>
+                Managing live campaign for <span style={{ fontWeight: 700, color: '#00502A' }}>{isHosur ? 'Hosur Main Hub' : 'Bangalore Electronic City Hub'}</span> (Admin Tracking Only)
               </p>
             </div>
           </div>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', backgroundColor: settings.active ? '#ECFDF5' : '#FEF2F2', padding: '0.5rem 1rem', borderRadius: '12px', border: settings.active ? '1px solid #A7F3D0' : '1px solid #FECACA' }}>
-          <Power size={18} color={settings.active ? '#047857' : '#DC2626'} />
-          <span style={{ fontWeight: 600, fontSize: '0.85rem', color: settings.active ? '#047857' : '#DC2626' }}>
+          <Power size={18} color={settings.active ? '#00502A' : '#DC2626'} />
+          <span style={{ fontWeight: 600, fontSize: '0.85rem', color: settings.active ? '#00502A' : '#DC2626' }}>
             Offer Status: {settings.active ? 'LIVE & ACTIVE ON APP' : 'OFF / DISABLED'}
           </span>
         </div>
       </div>
 
       {/* Realtime Metrics Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem' }}>
-        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '4px solid #047857', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem' }}>
+        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '1px solid var(--border-color)', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>TOTAL CLAIMS</span>
-            <Gift size={18} color="#047857" />
+            <Gift size={18} color="#00502A" />
           </div>
           <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '4px' }}>{totalClaims}</div>
         </div>
 
-        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '4px solid #0284C7', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
+        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '1px solid var(--border-color)', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>PACKED &amp; PENDING</span>
-            <Package size={18} color="#0284C7" />
+            <Package size={18} color="#00502A" />
           </div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#0284C7', marginTop: '4px' }}>{packedCount}</div>
+          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#00502A', marginTop: '4px' }}>{packedCount}</div>
         </div>
 
-        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '4px solid #D97706', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
+        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '1px solid var(--border-color)', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>OUT FOR DELIVERY</span>
             <Truck size={18} color="#D97706" />
@@ -331,12 +331,12 @@ export default function FreeSamplesPage({
           <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#D97706', marginTop: '4px' }}>{outForDeliveryCount}</div>
         </div>
 
-        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '4px solid #059669', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
+        <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', padding: '1.15rem', borderLeft: '1px solid var(--border-color)', borderTop: '1px solid var(--border-color)', borderRight: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DELIVERED SAMPLES</span>
-            <CheckCircle2 size={18} color="#059669" />
+            <CheckCircle2 size={18} color="#0A6B3C" />
           </div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#059669', marginTop: '4px' }}>{deliveredCount}</div>
+          <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#0A6B3C', marginTop: '4px' }}>{deliveredCount}</div>
         </div>
       </div>
 
@@ -356,7 +356,7 @@ export default function FreeSamplesPage({
               gap: '6px',
               padding: '0.45rem 1rem',
               borderRadius: '8px',
-              backgroundColor: '#047857',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               border: 'none',
               fontWeight: 600,
@@ -380,14 +380,14 @@ export default function FreeSamplesPage({
                 borderRadius: '8px',
                 border: '1px solid var(--border-color)',
                 backgroundColor: settings.active ? '#ECFDF5' : '#FEF2F2',
-                color: settings.active ? '#047857' : '#DC2626',
+                color: settings.active ? '#00502A' : '#DC2626',
                 fontWeight: 600,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 textAlign: 'center',
               }}
             >
-              {settings.active ? '✅ OFFER ACTIVE ON APP' : '❌ OFFER OFF ON APP'}
+              {settings.active ? 'OFFER ACTIVE ON APP' : 'OFFER OFF ON APP'}
             </button>
           </div>
 
@@ -453,7 +453,7 @@ export default function FreeSamplesPage({
       <div style={{ backgroundColor: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflow: 'hidden' }}>
         <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div style={{ position: 'relative', width: '280px' }}>
-            <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#9CA3AF' }} />
+            <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
             <input
               type="text"
               placeholder="Search sample order ID, customer name..."
@@ -497,8 +497,8 @@ export default function FreeSamplesPage({
                 style={{
                   padding: '0.35rem 0.75rem',
                   borderRadius: '8px',
-                  border: statusFilter === st ? '1px solid #047857' : '1px solid var(--border-color)',
-                  backgroundColor: statusFilter === st ? '#047857' : 'var(--bg-main)',
+                  border: statusFilter === st ? '1px solid #00502A' : '1px solid var(--border-color)',
+                  backgroundColor: statusFilter === st ? '#00502A' : 'var(--bg-main)',
                   color: statusFilter === st ? '#FFFFFF' : 'var(--text-main)',
                   fontWeight: 600,
                   fontSize: '0.84rem',
@@ -547,7 +547,7 @@ export default function FreeSamplesPage({
                     <tr key={o.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-main)', padding: '0.85rem 1rem' }}>
                         <span style={{ backgroundColor: '#FEF3C7', color: '#D97706', padding: '2px 8px', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700 }}>
-                          🎁 {o.id.slice(11)}
+                          {o.id.slice(11)}
                         </span>
                       </td>
 
@@ -582,8 +582,8 @@ export default function FreeSamplesPage({
                             fontWeight: 700,
                             fontSize: '0.8rem',
                             border: '1px solid var(--border-color)',
-                            backgroundColor: o.status === 'delivered' ? '#DCFCE7' : o.status === 'outForDelivery' ? '#FEF3C7' : '#EFF6FF',
-                            color: o.status === 'delivered' ? '#059669' : o.status === 'outForDelivery' ? '#D97706' : '#2563EB',
+                            backgroundColor: o.status === 'delivered' ? '#DCFCE7' : o.status === 'outForDelivery' ? '#FEF3C7' : '#F1F5F9',
+                            color: o.status === 'delivered' ? '#0A6B3C' : o.status === 'outForDelivery' ? '#D97706' : '#00502A',
                             cursor: 'pointer',
                             outline: 'none',
                           }}
@@ -605,9 +605,9 @@ export default function FreeSamplesPage({
                               gap: '4px',
                               padding: '0.4rem 0.65rem',
                               borderRadius: '8px',
-                              border: '1px solid #047857',
+                              border: '1px solid #00502A',
                               backgroundColor: '#ECFDF5',
-                              color: '#047857',
+                              color: '#00502A',
                               fontSize: '0.8rem',
                               fontWeight: 600,
                               cursor: 'pointer',
@@ -631,7 +631,7 @@ export default function FreeSamplesPage({
                               cursor: 'pointer',
                             }}
                           >
-                            <Edit2 size={12} color="#047857" /> Edit Address
+                            <Edit2 size={12} color="#00502A" /> Edit Address
                           </button>
                         </div>
                       </td>
@@ -674,7 +674,7 @@ export default function FreeSamplesPage({
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Edit2 size={18} color="#047857" />
+                <Edit2 size={18} color="#00502A" />
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
                   Edit Shipping Address ({editingOrder.id})
                 </h3>
@@ -772,7 +772,7 @@ export default function FreeSamplesPage({
               <button
                 onClick={handleSaveAddress}
                 disabled={isUpdatingAddress}
-                style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
+                style={{ padding: '0.5rem 1.25rem', borderRadius: '8px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
               >
                 {isUpdatingAddress ? 'Saving...' : 'Update Address'}
               </button>

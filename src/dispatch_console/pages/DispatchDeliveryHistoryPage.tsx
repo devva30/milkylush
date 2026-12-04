@@ -188,7 +188,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
               <h2 style={{ fontSize: '1.35rem', fontWeight: 700, margin: 0, color: '#111827' }}>
                 Delivery receipt &amp; proof #{o.id}
               </h2>
-              <div style={{ fontSize: '0.82rem', color: '#6B7280', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                 Delivered {formatDateWithTime(o.deliveredAt || o.orderDate)} · {isSubOrder ? 'Subscription drop' : 'One-time order'}
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                 riderNote={(o as any).riderNote}
               />
               
-              <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '0.65rem' }}>
+              <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.65rem' }}>
                 Captured {formatDateWithTime(o.deliveredAt || o.orderDate)} by {agent?.name || 'rider'}
               </div>
             </div>
@@ -266,7 +266,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                 <h3 style={{ fontSize: '1.05rem', fontWeight: 600, margin: '0 0 2px 0', color: '#111827' }}>
                   Empty glass bottles returned
                 </h3>
-                <div style={{ fontSize: '0.82rem', color: '#6B7280' }}>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                   {o.bottlesReturned || 1} of {o.bottlesReturned || 1} expected · fully reconciled
                 </div>
               </div>
@@ -320,7 +320,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                         <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#111827' }}>
                           {item.product?.name || 'Item'}
                         </div>
-                        <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                           {item.quantity} x {item.product?.unit || ''}
                         </div>
                       </div>
@@ -331,7 +331,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                   </div>
                 ))
               ) : (
-                <div style={{ fontSize: '0.85rem', color: '#6B7280', marginBottom: '1rem' }}>No items recorded for this drop.</div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>No items recorded for this drop.</div>
               )}
 
               <div style={{ borderTop: '1px solid #F3F4F6', paddingTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.85rem' }}>
@@ -347,10 +347,10 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
 
               <div style={{
                 marginTop: '0.85rem',
-                backgroundColor: '#EFF6FF',
+                backgroundColor: '#F1F5F9',
                 borderRadius: '10px',
                 padding: '0.75rem 1rem',
-                color: '#1E40AF',
+                color: '#334155',
                 fontSize: '0.8rem',
                 fontWeight: 600
               }}>
@@ -392,7 +392,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                   <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#111827' }}>
                     {customerName}
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#6B7280', marginTop: '1px' }}>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '1px' }}>
                     {customerPhone}
                   </div>
                 </div>
@@ -404,7 +404,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
 
                 return (
                   <div style={{ borderTop: '1px solid var(--border-color, #E2E8F0)', paddingTop: '0.9rem', marginTop: '0.9rem' }}>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#00502A', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
                       DELIVERY ADDRESS DETAILS
                     </div>
                     
@@ -470,7 +470,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                         width: '100%',
                         padding: '0.65rem 1rem',
                         borderRadius: '10px',
-                        backgroundColor: '#047857',
+                        backgroundColor: '#00502A',
                         color: '#FFFFFF',
                         fontSize: '0.82rem',
                         fontWeight: 700,
@@ -503,7 +503,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                   height: '42px',
                   borderRadius: '50%',
                   backgroundColor: '#ECFDF5',
-                  color: '#047857',
+                  color: '#00502A',
                   border: '1px solid #A7F3D0',
                   display: 'flex',
                   alignItems: 'center',
@@ -547,7 +547,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                     title: 'Order Registered & Hub Queued',
                     subtitle: `Logged ${formatDateWithTime(o.deliveredAt || o.orderDate)} · Customer: ${customerName}`,
                     bg: '#ECFDF5',
-                    color: '#047857',
+                    color: '#00502A',
                     border: '#A7F3D0'
                   });
 
@@ -587,7 +587,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                         ? `Reason: "${(o as any).cancellationReason || 'Customer unreachable / Delivery issue'}"` 
                         : 'Completed dropoff',
                     bg: isDelivered ? '#ECFDF5' : isCancelled ? '#FEE2E2' : '#F1F5F9',
-                    color: isDelivered ? '#047857' : isCancelled ? '#DC2626' : '#64748B',
+                    color: isDelivered ? '#00502A' : isCancelled ? '#DC2626' : '#64748B',
                     border: isDelivered ? '#A7F3D0' : isCancelled ? '#FCA5A5' : '#E2E8F0'
                   });
 
@@ -650,10 +650,10 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
       {/* Top Action Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-            📜 Complete Delivery Log History
+          <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+            Complete Delivery Log History
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
             Full chronological log of all delivered orders in {selectedHubId}.
           </p>
         </div>
@@ -664,7 +664,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            backgroundColor: '#047857',
+            backgroundColor: '#00502A',
             color: '#FFFFFF',
             fontWeight: 600,
             fontSize: '0.82rem',
@@ -683,7 +683,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
         
         {/* Search */}
         <div style={{ position: 'relative', width: '100%', maxWidth: '280px' }}>
-          <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+          <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
           <input 
             type="text"
             placeholder="Search order ID, customer, address..."
@@ -698,7 +698,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
           
           {/* Status Filter */}
           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#64748B' }}>Status:</span>
+            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)' }}>Status:</span>
             {[
               { id: 'all', label: 'All Statuses' },
               { id: 'delivered', label: 'Delivered' },
@@ -711,7 +711,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                   padding: '0.38rem 0.75rem',
                   borderRadius: '8px',
                   border: '1px solid #CBD5E1',
-                  backgroundColor: statusFilter === st.id ? (st.id === 'cancelled' ? '#DC2626' : '#047857') : '#FFFFFF',
+                  backgroundColor: statusFilter === st.id ? (st.id === 'cancelled' ? '#DC2626' : '#00502A') : '#FFFFFF',
                   color: statusFilter === st.id ? '#FFFFFF' : '#475569',
                   fontWeight: 600,
                   fontSize: '0.82rem',
@@ -725,7 +725,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
 
           {/* Type Filter */}
           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#64748B' }}>Type:</span>
+            <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)' }}>Type:</span>
             {[
               { id: 'all', label: 'All Types' },
               { id: 'one-time', label: 'One-Time' },
@@ -738,7 +738,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                   padding: '0.38rem 0.75rem',
                   borderRadius: '8px',
                   border: '1px solid #CBD5E1',
-                  backgroundColor: filterType === t.id ? '#047857' : '#FFFFFF',
+                  backgroundColor: filterType === t.id ? '#00502A' : '#FFFFFF',
                   color: filterType === t.id ? '#FFFFFF' : '#475569',
                   fontWeight: 600,
                   fontSize: '0.82rem',
@@ -759,7 +759,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
         <div className="table-container" style={{ border: 'none' }}>
           <table>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>ORDER ID</th>
                 <th style={{ padding: '0.85rem 1rem' }}>STATUS</th>
                 <th style={{ padding: '0.85rem 1rem' }}>PHOTO PROOF</th>
@@ -774,7 +774,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
             <tbody>
               {paginatedOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: 'center', padding: '3rem', color: '#94A3B8' }}>
+                  <td colSpan={9} style={{ textAlign: 'center', padding: '3rem', color: '#5B6475' }}>
                     No delivery history records found.
                   </td>
                 </tr>
@@ -800,7 +800,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
 
                   return (
                     <tr key={o.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                      <td style={{ fontWeight: 700, color: '#044E35', padding: '0.85rem 1rem', fontSize: '0.85rem' }}>{o.id}</td>
+                      <td style={{ fontWeight: 700, color: '#003A1E', padding: '0.85rem 1rem', fontSize: '0.85rem' }}>{o.id}</td>
                       <td style={{ padding: '0.85rem 1rem' }}>
                         <span style={{
                           padding: '3px 8px',
@@ -825,23 +825,23 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                             <img
                               src={proofUrl}
                               alt="Proof"
-                              style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #047857' }}
+                              style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #00502A' }}
                             />
-                            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>View Photo ✓</span>
+                            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#00502A' }}>View Photo ✓</span>
                           </div>
                         ) : isCancelled ? (
                           <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#DC2626' }}>
                             {cancelReason ? `✕ ${cancelReason}` : '✕ Cancelled'}
                           </span>
                         ) : (
-                          <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>📷 No Photo</span>
+                          <span style={{ fontSize: '0.8rem', color: '#5B6475' }}>No Photo</span>
                         )}
                       </td>
 
-                      <td style={{ fontSize: '0.8rem', color: '#475569', padding: '0.85rem 1rem' }}>{formatDateWithTime(o.deliveredAt || o.orderDate)}</td>
+                      <td style={{ fontSize: '0.8rem', color: 'var(--text-muted)', padding: '0.85rem 1rem' }}>{formatDateWithTime(o.deliveredAt || o.orderDate)}</td>
                       <td style={{ fontWeight: 600, color: '#1E293B', padding: '0.85rem 1rem', fontSize: '0.85rem' }}>{customerName}</td>
-                      <td style={{ padding: '0.85rem 1rem', fontSize: '0.82rem', color: '#475569' }}>{agent?.name || 'Express Rider'}</td>
-                      <td style={{ fontSize: '0.8rem', color: '#475569', padding: '0.85rem 1rem', maxWidth: '260px' }}>
+                      <td style={{ padding: '0.85rem 1rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>{agent?.name || 'Express Rider'}</td>
+                      <td style={{ fontSize: '0.8rem', color: 'var(--text-muted)', padding: '0.85rem 1rem', maxWidth: '260px' }}>
                         {o.deliveryAddress || o.address || u?.savedAddresses?.[0] || 'Default Address'}
                       </td>
                       <td style={{ fontWeight: 600, color: '#1E293B', padding: '0.85rem 1rem', fontSize: '0.85rem' }}>₹{o.totalAmount || 0}</td>
@@ -852,7 +852,7 @@ export default function DispatchDeliveryHistoryPage({ hubOrders, users = [], del
                             padding: '0.35rem 0.75rem',
                             fontSize: '0.82rem',
                             fontWeight: 600,
-                            backgroundColor: '#044E35',
+                            backgroundColor: '#003A1E',
                             color: '#FFFFFF',
                             border: 'none',
                             borderRadius: '8px',

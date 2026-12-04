@@ -399,11 +399,11 @@ export default function MobileControlPage({
             borderRadius: '12px',
             border: activeTab === 'onboarding' ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB',
             backgroundColor: activeTab === 'onboarding' ? '#ECFDF5' : '#FFFFFF',
-            color: activeTab === 'onboarding' ? '#047857' : '#374151',
+            color: activeTab === 'onboarding' ? '#00502A' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
             cursor: 'pointer',
-            boxShadow: activeTab === 'onboarding' ? '0 2px 4px rgba(4,120,87,0.06)' : 'none'
+            boxShadow: activeTab === 'onboarding' ? '0 2px 4px rgba(0,80,42,0.06)' : 'none'
           }}
         >
           <Smartphone size={16} /> Onboarding Slides ({localSlides.length})
@@ -419,11 +419,11 @@ export default function MobileControlPage({
             borderRadius: '12px',
             border: activeTab === 'banners' ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB',
             backgroundColor: activeTab === 'banners' ? '#ECFDF5' : '#FFFFFF',
-            color: activeTab === 'banners' ? '#047857' : '#374151',
+            color: activeTab === 'banners' ? '#00502A' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
             cursor: 'pointer',
-            boxShadow: activeTab === 'banners' ? '0 2px 4px rgba(4,120,87,0.06)' : 'none'
+            boxShadow: activeTab === 'banners' ? '0 2px 4px rgba(0,80,42,0.06)' : 'none'
           }}
         >
           <ImageIcon size={16} /> Promotional Home Banners ({localBanners.length})
@@ -439,11 +439,11 @@ export default function MobileControlPage({
             borderRadius: '12px',
             border: activeTab === 'broadcast' ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB',
             backgroundColor: activeTab === 'broadcast' ? '#ECFDF5' : '#FFFFFF',
-            color: activeTab === 'broadcast' ? '#047857' : '#374151',
+            color: activeTab === 'broadcast' ? '#00502A' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
             cursor: 'pointer',
-            boxShadow: activeTab === 'broadcast' ? '0 2px 4px rgba(4,120,87,0.06)' : 'none'
+            boxShadow: activeTab === 'broadcast' ? '0 2px 4px rgba(0,80,42,0.06)' : 'none'
           }}
         >
           <Bell size={16} /> Broadcast Push Alerts
@@ -459,11 +459,11 @@ export default function MobileControlPage({
             borderRadius: '12px',
             border: activeTab === 'fssai-social' ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB',
             backgroundColor: activeTab === 'fssai-social' ? '#ECFDF5' : '#FFFFFF',
-            color: activeTab === 'fssai-social' ? '#047857' : '#374151',
+            color: activeTab === 'fssai-social' ? '#00502A' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
             cursor: 'pointer',
-            boxShadow: activeTab === 'fssai-social' ? '0 2px 4px rgba(4,120,87,0.06)' : 'none'
+            boxShadow: activeTab === 'fssai-social' ? '0 2px 4px rgba(0,80,42,0.06)' : 'none'
           }}
         >
           <ShieldCheck size={16} /> FSSAI &amp; Social Links
@@ -479,11 +479,11 @@ export default function MobileControlPage({
             borderRadius: '12px',
             border: activeTab === 'popup-ad' ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB',
             backgroundColor: activeTab === 'popup-ad' ? '#ECFDF5' : '#FFFFFF',
-            color: activeTab === 'popup-ad' ? '#047857' : '#374151',
+            color: activeTab === 'popup-ad' ? '#00502A' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
             cursor: 'pointer',
-            boxShadow: activeTab === 'popup-ad' ? '0 2px 4px rgba(4,120,87,0.06)' : 'none'
+            boxShadow: activeTab === 'popup-ad' ? '0 2px 4px rgba(0,80,42,0.06)' : 'none'
           }}
         >
           <Sparkles size={16} /> Pop-up Offer Ad Screen
@@ -499,11 +499,11 @@ export default function MobileControlPage({
             borderRadius: '12px',
             border: activeTab === 'help-desk' ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB',
             backgroundColor: activeTab === 'help-desk' ? '#ECFDF5' : '#FFFFFF',
-            color: activeTab === 'help-desk' ? '#047857' : '#374151',
+            color: activeTab === 'help-desk' ? '#00502A' : '#374151',
             fontWeight: 600,
             fontSize: '0.85rem',
             cursor: 'pointer',
-            boxShadow: activeTab === 'help-desk' ? '0 2px 4px rgba(4,120,87,0.06)' : 'none'
+            boxShadow: activeTab === 'help-desk' ? '0 2px 4px rgba(0,80,42,0.06)' : 'none'
           }}
         >
           <Headphones size={16} /> Help &amp; Support Desk
@@ -522,7 +522,7 @@ export default function MobileControlPage({
               <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
                 Onboarding Screen Presentation Slides
               </h2>
-              <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '3px' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '3px' }}>
                 Configure images, icons, tags, and taglines shown to first-time app installers.
               </p>
             </div>
@@ -533,7 +533,7 @@ export default function MobileControlPage({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                backgroundColor: '#047857',
+                backgroundColor: '#00502A',
                 color: '#FFFFFF',
                 fontWeight: 600,
                 fontSize: '0.85rem',
@@ -574,7 +574,7 @@ export default function MobileControlPage({
                       position: 'absolute',
                       top: '12px',
                       left: '12px',
-                      backgroundColor: '#044E35',
+                      backgroundColor: '#003A1E',
                       color: '#FFFFFF',
                       fontSize: '0.8rem',
                       fontWeight: 600,
@@ -592,7 +592,7 @@ export default function MobileControlPage({
                   <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     
                     {/* Icon Pill Identifier */}
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: '#ECFDF5', color: '#059669', fontSize: '0.8rem', fontWeight: 600, padding: '3px 10px', borderRadius: '8px', width: 'fit-content' }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: '#ECFDF5', color: '#0A6B3C', fontSize: '0.8rem', fontWeight: 600, padding: '3px 10px', borderRadius: '8px', width: 'fit-content' }}>
                       Icon: {slide.iconName || 'water_drop'}
                     </div>
 
@@ -602,7 +602,7 @@ export default function MobileControlPage({
                     </h3>
 
                     {/* Tagline Details */}
-                    <p style={{ fontSize: '0.82rem', color: '#6B7280', margin: 0, lineHeight: '1.45' }}>
+                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, lineHeight: '1.45' }}>
                       {slide.description}
                     </p>
                   </div>
@@ -610,7 +610,7 @@ export default function MobileControlPage({
 
                 {/* Card Footer Bar */}
                 <div style={{ padding: '0.85rem 1.25rem', borderTop: '1px solid #F3F4F6', backgroundColor: '#FAFAFA', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A' }}>
                     Rank Order: #{slide.displayOrder}
                   </span>
                   
@@ -665,7 +665,7 @@ export default function MobileControlPage({
               <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
                 Active Promo Banners (Max 5)
               </h2>
-              <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '3px' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '3px' }}>
                 Configure promotional banners displayed on the mobile app home screen
               </p>
             </div>
@@ -676,7 +676,7 @@ export default function MobileControlPage({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                backgroundColor: '#047857',
+                backgroundColor: '#00502A',
                 color: '#FFFFFF',
                 fontWeight: 600,
                 fontSize: '0.85rem',
@@ -717,7 +717,7 @@ export default function MobileControlPage({
                       position: 'absolute',
                       top: '12px',
                       right: '12px',
-                      backgroundColor: banner.active ? '#059669' : '#6B7280',
+                      backgroundColor: banner.active ? '#0A6B3C' : '#6B7280',
                       color: '#FFFFFF',
                       fontSize: '0.76rem',
                       fontWeight: 700,
@@ -735,7 +735,7 @@ export default function MobileControlPage({
                     <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, color: '#111827', margin: 0 }}>
                       {banner.title}
                     </h3>
-                    <p style={{ fontSize: '0.82rem', color: '#6B7280', margin: 0, lineHeight: '1.4' }}>
+                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, lineHeight: '1.4' }}>
                       {banner.description}
                     </p>
                   </div>
@@ -743,7 +743,7 @@ export default function MobileControlPage({
 
                 {/* Card Footer Bar */}
                 <div style={{ padding: '0.85rem 1.25rem', borderTop: '1px solid #F3F4F6', backgroundColor: '#FAFAFA', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A' }}>
                     Display Rank: #{banner.displayOrder}
                   </span>
                   
@@ -795,9 +795,9 @@ export default function MobileControlPage({
           {/* Header Title matching Screenshot 5 */}
           <div>
             <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 600, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Bell size={20} style={{ color: '#047857' }} /> System Campaigns &amp; Broadcast Center
+              <Bell size={20} style={{ color: '#00502A' }} /> System Campaigns &amp; Broadcast Center
             </h2>
-            <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '3px' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '3px' }}>
               Send instant manual pushes (offers, wishes, alerts) directly to MilkyLush client app users and their email inboxes simultaneously.
             </p>
           </div>
@@ -831,17 +831,17 @@ export default function MobileControlPage({
                   >
                     {selectedHubId.includes('hosur') ? (
                       <>
-                        <option value="All Registered Users (Hosur)">📢 All Registered Users (Hosur Hub)</option>
-                        <option value="Hosur Hub Only">📍 Hosur Hub Only</option>
-                        <option value="Single User 👤">👤 Single User</option>
-                        <option value="Active Subscribers Only">📅 Active Subscribers Only</option>
+                        <option value="All Registered Users (Hosur)">All Registered Users (Hosur Hub)</option>
+                        <option value="Hosur Hub Only">Hosur Hub Only</option>
+                        <option value="Single User 👤">Single User</option>
+                        <option value="Active Subscribers Only">Active Subscribers Only</option>
                       </>
                     ) : (
                       <>
-                        <option value="All Registered Users (Bangalore)">📢 All Registered Users (Bangalore Hub)</option>
-                        <option value="Bangalore Hub Only">📍 Bangalore Hub Only</option>
-                        <option value="Single User 👤">👤 Single User</option>
-                        <option value="Active Subscribers Only">📅 Active Subscribers Only</option>
+                        <option value="All Registered Users (Bangalore)">All Registered Users (Bangalore Hub)</option>
+                        <option value="Bangalore Hub Only">Bangalore Hub Only</option>
+                        <option value="Single User 👤">Single User</option>
+                        <option value="Active Subscribers Only">Active Subscribers Only</option>
                       </>
                     )}
                   </select>
@@ -862,7 +862,7 @@ export default function MobileControlPage({
                         borderRadius: '10px',
                         border: alertCategory === 'Special Offer' ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB',
                         backgroundColor: alertCategory === 'Special Offer' ? '#ECFDF5' : '#FFFFFF',
-                        color: alertCategory === 'Special Offer' ? '#047857' : '#374151',
+                        color: alertCategory === 'Special Offer' ? '#00502A' : '#374151',
                         fontSize: '0.82rem',
                         fontWeight: 600,
                         cursor: 'pointer',
@@ -872,7 +872,7 @@ export default function MobileControlPage({
                         gap: '6px'
                       }}
                     >
-                      📌 Special Offer
+                      Special Offer
                     </button>
 
                     <button
@@ -884,7 +884,7 @@ export default function MobileControlPage({
                         borderRadius: '10px',
                         border: alertCategory === 'Wishes & Info' ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB',
                         backgroundColor: alertCategory === 'Wishes & Info' ? '#ECFDF5' : '#FFFFFF',
-                        color: alertCategory === 'Wishes & Info' ? '#047857' : '#374151',
+                        color: alertCategory === 'Wishes & Info' ? '#00502A' : '#374151',
                         fontSize: '0.82rem',
                         fontWeight: 600,
                         cursor: 'pointer',
@@ -894,7 +894,7 @@ export default function MobileControlPage({
                         gap: '6px'
                       }}
                     >
-                      👍 Wishes &amp; Info
+                      Wishes &amp; Info
                     </button>
                   </div>
                 </div>
@@ -905,7 +905,7 @@ export default function MobileControlPage({
                     <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase' }}>
                       Headline / Title
                     </label>
-                    <span style={{ fontSize: '0.78rem', color: '#9CA3AF' }}>
+                    <span style={{ fontSize: '0.78rem', color: '#5B6475' }}>
                       {broadcastTitle.length}/50 chars
                     </span>
                   </div>
@@ -934,7 +934,7 @@ export default function MobileControlPage({
                     <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase' }}>
                       Message Content / Body
                     </label>
-                    <span style={{ fontSize: '0.78rem', color: '#9CA3AF' }}>
+                    <span style={{ fontSize: '0.78rem', color: '#5B6475' }}>
                       {broadcastBody.length}/150 chars
                     </span>
                   </div>
@@ -963,7 +963,7 @@ export default function MobileControlPage({
                   style={{
                     padding: '0.75rem 1.25rem',
                     borderRadius: '10px',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     fontWeight: 600,
                     fontSize: '0.88rem',
@@ -987,7 +987,7 @@ export default function MobileControlPage({
               backgroundColor: '#FFFFFF',
               borderRadius: '16px',
               padding: '1.5rem',
-              border: '2px dashed #059669',
+              border: '2px dashed #0A6B3C',
               display: 'flex',
               flexDirection: 'column',
               gap: '1rem'
@@ -1016,12 +1016,12 @@ export default function MobileControlPage({
                       <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#111827' }}>
                         {broadcastTitle || 'MilkyLush App Update'}
                       </span>
-                      <span style={{ fontSize: '0.78rem', color: '#9CA3AF' }}>now</span>
+                      <span style={{ fontSize: '0.78rem', color: '#5B6475' }}>now</span>
                     </div>
                   </div>
                 </div>
 
-                <div style={{ fontSize: '0.84rem', color: '#6B7280', lineHeight: '1.4', paddingLeft: '38px' }}>
+                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.4', paddingLeft: '38px' }}>
                   {broadcastBody || 'Type message body to see live smartphone layout preview.'}
                 </div>
 
@@ -1030,20 +1030,20 @@ export default function MobileControlPage({
                   marginTop: '0.5rem',
                   padding: '0.85rem',
                   borderRadius: '10px',
-                  backgroundColor: '#F9FAFB',
+                  backgroundColor: '#F8FAFC',
                   border: '1px solid #F3F4F6',
                   fontSize: '0.84rem',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '4px'
                 }}>
-                  <div style={{ color: '#6B7280' }}>
+                  <div style={{ color: 'var(--text-muted)' }}>
                     To: <span style={{ color: '#374151' }}>All Active Customers</span>
                   </div>
-                  <div style={{ fontWeight: 700, color: '#047857', marginTop: '2px' }}>
+                  <div style={{ fontWeight: 700, color: '#00502A', marginTop: '2px' }}>
                     Subject: {broadcastTitle || 'MilkyLush Update'}
                   </div>
-                  <div style={{ backgroundColor: '#FFFFFF', padding: '0.5rem 0.75rem', borderRadius: '6px', border: '1px solid #E5E7EB', color: '#6B7280', marginTop: '4px' }}>
+                  <div style={{ backgroundColor: '#FFFFFF', padding: '0.5rem 0.75rem', borderRadius: '6px', border: '1px solid #E5E7EB', color: 'var(--text-muted)', marginTop: '4px' }}>
                     {broadcastBody || 'Message content body template...'}
                   </div>
                 </div>
@@ -1056,13 +1056,13 @@ export default function MobileControlPage({
           {/* BOTTOM SECTION: Campaign & Broadcast History Log Table matching Screenshot 5 */}
           <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E5E7EB', overflow: 'hidden', marginTop: '0.5rem' }}>
             <div style={{ padding: '1.25rem', borderBottom: '1px solid #F3F4F6', fontSize: '0.95rem', fontWeight: 600, color: '#111827', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <History size={18} style={{ color: '#047857' }} /> Campaign &amp; Broadcast History Log
+              <History size={18} style={{ color: '#00502A' }} /> Campaign &amp; Broadcast History Log
             </div>
 
             <div className="table-container" style={{ border: 'none', borderRadius: '0' }}>
               <table className="admin-table" style={{ width: '100%', fontSize: '0.8rem' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.76rem', color: '#6B7280' }}>
+                  <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                     <th style={{ padding: '0.85rem 1rem' }}>CAMPAIGN TITLE</th>
                     <th style={{ padding: '0.85rem 1rem' }}>TARGET</th>
                     <th style={{ padding: '0.85rem 1rem' }}>TYPE</th>
@@ -1078,14 +1078,14 @@ export default function MobileControlPage({
                       <td style={{ fontWeight: 700, color: '#111827', padding: '0.85rem 1rem' }}>
                         {log.title}
                       </td>
-                      <td style={{ color: '#4B5563', padding: '0.85rem 1rem' }}>
+                      <td style={{ color: 'var(--text-muted)', padding: '0.85rem 1rem' }}>
                         {log.target}
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>
                         <span style={{
                           fontSize: '0.78rem',
                           fontWeight: 600,
-                          color: '#059669',
+                          color: '#0A6B3C',
                           backgroundColor: '#ECFDF5',
                           padding: '2px 8px',
                           borderRadius: '10px'
@@ -1096,10 +1096,10 @@ export default function MobileControlPage({
                       <td style={{ fontWeight: 700, color: '#111827', padding: '0.85rem 1rem' }}>
                         {log.recipients}
                       </td>
-                      <td style={{ color: '#6B7280', padding: '0.85rem 1rem' }}>
+                      <td style={{ color: 'var(--text-muted)', padding: '0.85rem 1rem' }}>
                         {log.sentAt}
                       </td>
-                      <td style={{ color: '#6B7280', padding: '0.85rem 1rem', maxWidth: '260px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <td style={{ color: 'var(--text-muted)', padding: '0.85rem 1rem', maxWidth: '260px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {log.bodyPreview}
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>
@@ -1138,9 +1138,9 @@ export default function MobileControlPage({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div>
             <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 600, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <ShieldCheck size={22} style={{ color: '#047857' }} /> Customer Mobile App FSSAI &amp; Social Links Manager
+              <ShieldCheck size={22} style={{ color: '#00502A' }} /> Customer Mobile App FSSAI &amp; Social Links Manager
             </h2>
-            <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '3px' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '3px' }}>
               Update the FSSAI License number and official social media channel links (Instagram, YouTube, Facebook, WhatsApp) shown on the Customer App Profile screen footer.
             </p>
           </div>
@@ -1219,7 +1219,7 @@ export default function MobileControlPage({
                   style={{
                     padding: '0.75rem 1.25rem',
                     borderRadius: '10px',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     fontWeight: 600,
                     fontSize: '0.88rem',
@@ -1238,7 +1238,7 @@ export default function MobileControlPage({
             </div>
 
             {/* Live Mobile Profile Footer Preview */}
-            <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '2px dashed #047857', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '2px dashed #00502A', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#111827' }}>
                 App Profile Footer Live Preview
               </div>
@@ -1256,17 +1256,17 @@ export default function MobileControlPage({
                       if (fallback) (fallback as HTMLElement).style.display = 'block';
                     }}
                   />
-                  <div style={{ display: 'none', fontSize: '1.1rem', fontWeight: 700, fontStyle: 'italic', fontFamily: 'serif', color: '#1E3A8A', letterSpacing: '-0.5px' }}>
+                  <div style={{ display: 'none', fontSize: '1.1rem', fontWeight: 700, fontStyle: 'italic', fontFamily: 'serif', color: '#1E293B', letterSpacing: '-0.5px' }}>
                     fssa<span style={{ color: '#EA580C' }}>i</span>
                   </div>
                   <div style={{ width: '1px', height: '18px', backgroundColor: '#CBD5E1' }} />
                   <div style={{ textAlign: 'left' }}>
-                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>Food Safety License</div>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>Food Safety License</div>
                     <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0F3A2C' }}>Lic No. {fssaiNumber || '12423999000123'}</div>
                   </div>
                 </div>
 
-                <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#4B5563' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                   Connect with MilkyLush
                 </div>
 
@@ -1278,7 +1278,7 @@ export default function MobileControlPage({
                   <div style={{ width: '38px', height: '38px', borderRadius: '50%', backgroundColor: '#FFFFFF', border: '1.2px solid #E5E7EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', color: '#0F3A2C' }}>💬</div>
                 </div>
 
-                <div style={{ fontSize: '0.78rem', color: '#9CA3AF', marginTop: '0.5rem' }}>
+                <div style={{ fontSize: '0.78rem', color: '#5B6475', marginTop: '0.5rem' }}>
                   MilkyLush Organic Farms &amp; Pure Glass Bottle Delivery v2.4.0
                 </div>
               </div>
@@ -1292,9 +1292,9 @@ export default function MobileControlPage({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div>
             <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 600, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Sparkles size={22} style={{ color: '#047857' }} /> Home Screen In-App Pop-up Offer Ad Manager
+              <Sparkles size={22} style={{ color: '#00502A' }} /> Home Screen In-App Pop-up Offer Ad Manager
             </h2>
-            <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '3px' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '3px' }}>
               Manage promotional dialog ads shown when users open the customer mobile app home screen. Supports timed auto-close (3s) or manual dismiss.
             </p>
           </div>
@@ -1305,12 +1305,12 @@ export default function MobileControlPage({
               <form onSubmit={handleSavePopupAd} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 
                 {/* Active Toggle Switch */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.85rem 1rem', backgroundColor: popupActive ? '#ECFDF5' : '#F9FAFB', borderRadius: '12px', border: popupActive ? '1px solid #A7F3D0' : '1px solid #E5E7EB' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.85rem 1rem', backgroundColor: popupActive ? '#ECFDF5' : '#F8FAFC', borderRadius: '12px', border: popupActive ? '1px solid #A7F3D0' : '1px solid #E5E7EB' }}>
                   <div>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: popupActive ? '#047857' : '#374151' }}>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: popupActive ? '#00502A' : '#374151' }}>
                       Pop-up Offer Ad Status: {popupActive ? 'ACTIVE (LIVE)' : 'DISABLED'}
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: '#6B7280' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                       Show offer dialog on app start
                     </div>
                   </div>
@@ -1319,7 +1319,7 @@ export default function MobileControlPage({
                     type="checkbox"
                     checked={popupActive}
                     onChange={(e) => setPopupActive(e.target.checked)}
-                    style={{ width: '20px', height: '20px', accentColor: '#047857', cursor: 'pointer' }}
+                    style={{ width: '20px', height: '20px', accentColor: '#00502A', cursor: 'pointer' }}
                   />
                 </div>
 
@@ -1369,7 +1369,7 @@ export default function MobileControlPage({
                       onClick={() => showToast('Selected offer image.', 'info')}
                       style={{ padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', backgroundColor: '#FFFFFF', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer' }}
                     >
-                      📷 Choose
+                      Choose
                     </button>
                   </div>
                 </div>
@@ -1380,7 +1380,7 @@ export default function MobileControlPage({
                     <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase' }}>
                       CTA Button Text (Optional)
                     </label>
-                    <span style={{ fontSize: '0.78rem', color: '#6B7280' }}>Leave blank to hide button</span>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Leave blank to hide button</span>
                   </div>
                   <input
                     type="text"
@@ -1415,7 +1415,7 @@ export default function MobileControlPage({
                   style={{
                     padding: '0.75rem 1.25rem',
                     borderRadius: '10px',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     fontWeight: 600,
                     fontSize: '0.88rem',
@@ -1434,7 +1434,7 @@ export default function MobileControlPage({
             </div>
 
             {/* Right Interactive Mobile Screen Mockup Preview */}
-            <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '2px dashed #047857', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
+            <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '2px dashed #00502A', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#111827', width: '100%', textAlign: 'left' }}>
                 Live Pop-up Offer Ad Screen Preview
               </div>
@@ -1523,7 +1523,7 @@ export default function MobileControlPage({
                       <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#111827', margin: 0 }}>
                         {popupTitle || 'Special Offer Title'}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '4px', lineHeight: '1.3' }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: '1.3' }}>
                         {popupSubtitle || 'Offer description text goes here.'}
                       </div>
 
@@ -1534,7 +1534,7 @@ export default function MobileControlPage({
                           width: '100%',
                           padding: '0.5rem',
                           borderRadius: '10px',
-                          backgroundColor: '#047857',
+                          backgroundColor: '#00502A',
                           color: '#FFFFFF',
                           fontWeight: 600,
                           fontSize: '0.8rem',
@@ -1559,9 +1559,9 @@ export default function MobileControlPage({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div>
             <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Headphones size={22} style={{ color: '#047857' }} /> Help &amp; Support Desk Management
+              <Headphones size={22} style={{ color: '#00502A' }} /> Help &amp; Support Desk Management
             </h2>
-            <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '3px' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '3px' }}>
               Configure customer care contact channels (Phone, WhatsApp, Email, Location) and dynamic FAQs displayed in the customer mobile app.
             </p>
           </div>
@@ -1570,7 +1570,7 @@ export default function MobileControlPage({
             {/* LEFT COLUMN: Support Contact Channels */}
             <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E5E7EB' }}>
               <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, color: '#111827', marginTop: 0, marginBottom: '1.25rem', borderBottom: '1px solid #F3F4F6', paddingBottom: '0.5rem' }}>
-                📞 Support Contact Channels
+                Support Contact Channels
               </h3>
 
               <form onSubmit={handleSaveHelpSupport} style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
@@ -1637,7 +1637,7 @@ export default function MobileControlPage({
                     placeholder="Leave empty if location card should be hidden"
                     style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.85rem', outline: 'none' }}
                   />
-                  <span style={{ fontSize: '0.78rem', color: '#9CA3AF', marginTop: '2px', display: 'block' }}>
+                  <span style={{ fontSize: '0.78rem', color: '#5B6475', marginTop: '2px', display: 'block' }}>
                     If left blank, the office location card will be hidden in the mobile app.
                   </span>
                 </div>
@@ -1648,7 +1648,7 @@ export default function MobileControlPage({
                     padding: '0.75rem 1.25rem',
                     borderRadius: '10px',
                     border: 'none',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     fontWeight: 600,
                     fontSize: '0.85rem',
@@ -1668,12 +1668,12 @@ export default function MobileControlPage({
             {/* RIGHT COLUMN: Manage Dynamic FAQs */}
             <div style={{ backgroundColor: '#FFFFFF', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.1rem', fontWeight: 700, color: '#111827', marginTop: 0, marginBottom: 0, borderBottom: '1px solid #F3F4F6', paddingBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <HelpCircle size={18} style={{ color: '#047857' }} /> Manage Frequently Asked Questions (FAQs)
+                <HelpCircle size={18} style={{ color: '#00502A' }} /> Manage Frequently Asked Questions (FAQs)
               </h3>
 
               {/* Add New FAQ Form */}
-              <div style={{ backgroundColor: '#F9FAFB', padding: '1rem', borderRadius: '12px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+              <div style={{ backgroundColor: '#F8FAFC', padding: '1rem', borderRadius: '12px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', textTransform: 'uppercase' }}>
                   + Add New FAQ Item
                 </span>
                 
@@ -1701,7 +1701,7 @@ export default function MobileControlPage({
                     padding: '0.55rem 1rem',
                     borderRadius: '8px',
                     border: 'none',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     fontWeight: 600,
                     fontSize: '0.8rem',
@@ -1723,7 +1723,7 @@ export default function MobileControlPage({
                       <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#111827' }}>
                         {idx + 1}. {faq.question}
                       </span>
-                      <span style={{ fontSize: '0.84rem', color: '#4B5563', lineHeight: '1.4' }}>
+                      <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
                         {faq.answer}
                       </span>
                     </div>
@@ -1886,7 +1886,7 @@ export default function MobileControlPage({
                       gap: '4px'
                     }}
                   >
-                    📷 Upload Image
+                    Upload Image
                   </button>
                 </div>
               </div>
@@ -1903,7 +1903,7 @@ export default function MobileControlPage({
                 <button
                   type="button"
                   onClick={handleSaveSlide}
-                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Save Slide
                 </button>
@@ -1984,7 +1984,7 @@ export default function MobileControlPage({
                   onChange={(e) => setEditingBanner({ ...editingBanner, badge: e.target.value })}
                   style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #D1D5DB', fontSize: '0.85rem', outline: 'none' }}
                 />
-                <div style={{ fontSize: '0.78rem', color: '#6B7280', marginTop: '4px' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                   e.g. NOW IN HOSUR, NEW, NOTICE, COMING SOON. Leave empty to show SPECIAL OFFER.
                 </div>
               </div>
@@ -2002,7 +2002,7 @@ export default function MobileControlPage({
                   <option value="">Nothing (notice only)</option>
                   {editingBanner.targetProductId && !editingBanner.targetProductId.startsWith('category:')
                     && !hubProducts.data.some((p) => p.id === editingBanner.targetProductId) && (
-                    <option value={editingBanner.targetProductId}>⚠ Deleted product — choose another</option>
+                    <option value={editingBanner.targetProductId}>Deleted product — choose another</option>
                   )}
                   {bannerCategories.length > 0 && (
                     <optgroup label="Shop category">
@@ -2041,11 +2041,11 @@ export default function MobileControlPage({
                   borderRadius: '10px',
                   backgroundColor: '#ECFDF5',
                   border: '1px solid #A7F3D0',
-                  color: '#047857',
+                  color: '#00502A',
                   fontSize: '0.82rem',
                   fontWeight: 700
                 }}>
-                  <span>📍 Locked to {selectedHubId === 'hosur' ? 'Hosur Central Hub (hub_hosur_main)' : 'Bangalore Electronic City Hub (hub_blr_ecity)'}</span>
+                  <span>Locked to {selectedHubId === 'hosur' ? 'Hosur Central Hub (hub_hosur_main)' : 'Bangalore Electronic City Hub (hub_blr_ecity)'}</span>
                 </div>
               </div>
 
@@ -2056,7 +2056,7 @@ export default function MobileControlPage({
                   id="showBannerCheck"
                   checked={editingBanner.active}
                   onChange={(e) => setEditingBanner({ ...editingBanner, active: e.target.checked })}
-                  style={{ width: '18px', height: '18px', accentColor: '#047857', cursor: 'pointer' }}
+                  style={{ width: '18px', height: '18px', accentColor: '#00502A', cursor: 'pointer' }}
                 />
                 <label htmlFor="showBannerCheck" style={{ fontSize: '0.88rem', fontWeight: 600, color: '#111827', cursor: 'pointer' }}>
                   Show Banner on App
@@ -2064,7 +2064,7 @@ export default function MobileControlPage({
               </div>
 
               {/* Graphic Link / File Upload box matching Screenshot 4 */}
-              <div style={{ border: '1px dashed #D1D5DB', borderRadius: '12px', padding: '1rem', backgroundColor: '#F9FAFB', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div style={{ border: '1px dashed #D1D5DB', borderRadius: '12px', padding: '1rem', backgroundColor: '#F8FAFC', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#374151', textTransform: 'uppercase' }}>
                   Banner Graphic Link / File Upload
                 </label>
@@ -2081,7 +2081,7 @@ export default function MobileControlPage({
                     style={{
                       padding: '0.6rem 1.25rem',
                       borderRadius: '10px',
-                      backgroundColor: '#3B82F6',
+                      backgroundColor: '#0A6B3C',
                       color: '#FFFFFF',
                       fontWeight: 600,
                       fontSize: '0.82rem',
@@ -2092,7 +2092,7 @@ export default function MobileControlPage({
                       gap: '6px'
                     }}
                   >
-                    📁 Choose Image File to Upload
+                    Choose Image File to Upload
                   </button>
                 </div>
 
@@ -2116,7 +2116,7 @@ export default function MobileControlPage({
                 <button
                   type="button"
                   onClick={handleSaveBanner}
-                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#047857', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none', backgroundColor: '#00502A', color: '#FFFFFF', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Save Banner
                 </button>

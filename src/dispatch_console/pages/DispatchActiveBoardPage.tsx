@@ -99,10 +99,10 @@ export default function DispatchActiveBoardPage({
       {/* Page Title & Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-            📋 Active Dispatch Table Board
+          <h2 className="page-heading" style={{ fontSize: '1.5rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+            Active Dispatch Table Board
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
             Comprehensive filterable manifest of active package dispatches in {selectedHubId}.
           </p>
         </div>
@@ -116,7 +116,7 @@ export default function DispatchActiveBoardPage({
           
           {/* Search Box */}
           <div style={{ position: 'relative', width: '100%', maxWidth: '320px' }}>
-            <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+            <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
             <input
               type="text"
               placeholder="Search order ID, customer name, address..."
@@ -128,7 +128,7 @@ export default function DispatchActiveBoardPage({
 
           {/* Date Filter Pills */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <Calendar size={14} /> Date Range:
             </span>
             {(['today', 'week', 'all'] as const).map(d => (
@@ -139,7 +139,7 @@ export default function DispatchActiveBoardPage({
                   padding: '0.4rem 0.85rem',
                   borderRadius: '8px',
                   border: dateFilter === d ? 'none' : '1px solid #E2E8F0',
-                  backgroundColor: dateFilter === d ? '#044E35' : '#FFFFFF',
+                  backgroundColor: dateFilter === d ? '#003A1E' : '#FFFFFF',
                   color: dateFilter === d ? '#FFFFFF' : '#475569',
                   fontWeight: dateFilter === d ? 700 : 500,
                   fontSize: '0.84rem',
@@ -159,7 +159,7 @@ export default function DispatchActiveBoardPage({
           
           {/* Order Type Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#64748B' }}>Order Type:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)' }}>Order Type:</span>
             {(['all', 'one-time', 'subscription'] as const).map(type => (
               <button
                 key={type}
@@ -167,23 +167,23 @@ export default function DispatchActiveBoardPage({
                 style={{
                   padding: '0.35rem 0.75rem',
                   borderRadius: '6px',
-                  border: typeFilter === type ? '1px solid #047857' : '1px solid #E2E8F0',
+                  border: typeFilter === type ? '1px solid #00502A' : '1px solid #E2E8F0',
                   backgroundColor: typeFilter === type ? '#ECFDF5' : '#FFFFFF',
-                  color: typeFilter === type ? '#047857' : '#475569',
+                  color: typeFilter === type ? '#00502A' : '#475569',
                   fontWeight: typeFilter === type ? 700 : 500,
                   fontSize: '0.82rem',
                   cursor: 'pointer',
                   textTransform: 'capitalize'
                 }}
               >
-                {type === 'all' ? 'All Types' : type === 'one-time' ? '📦 One-Time Order' : '🔁 Subscription Drop'}
+                {type === 'all' ? 'All Types' : type === 'one-time' ? 'One-Time Order' : 'Subscription Drop'}
               </button>
             ))}
           </div>
 
           {/* Status Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#64748B' }}>Status:</span>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)' }}>Status:</span>
             {(['all', 'packed', 'outForDelivery', 'delivered', 'cancelled'] as const).map(st => (
               <button
                 key={st}
@@ -191,8 +191,8 @@ export default function DispatchActiveBoardPage({
                 style={{
                   padding: '0.35rem 0.75rem',
                   borderRadius: '6px',
-                  border: statusFilter === st ? (st === 'cancelled' ? '1px solid #DC2626' : '1px solid #047857') : '1px solid #E2E8F0',
-                  backgroundColor: statusFilter === st ? (st === 'cancelled' ? '#DC2626' : '#047857') : '#FFFFFF',
+                  border: statusFilter === st ? (st === 'cancelled' ? '1px solid #DC2626' : '1px solid #00502A') : '1px solid #E2E8F0',
+                  backgroundColor: statusFilter === st ? (st === 'cancelled' ? '#DC2626' : '#00502A') : '#FFFFFF',
                   color: statusFilter === st ? '#FFFFFF' : '#475569',
                   fontWeight: statusFilter === st ? 700 : 500,
                   fontSize: '0.82rem',
@@ -220,7 +220,7 @@ export default function DispatchActiveBoardPage({
         <div className="table-container" style={{ border: 'none' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: '#64748B' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1.25rem' }}>ORDER ID</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>CUSTOMER DETAILS</th>
                 <th style={{ padding: '0.85rem 1.25rem' }}>TYPE</th>
@@ -233,7 +233,7 @@ export default function DispatchActiveBoardPage({
             <tbody>
               {filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '3rem', color: '#94A3B8' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '3rem', color: '#5B6475' }}>
                     No active dispatches found matching filters.
                   </td>
                 </tr>
@@ -261,13 +261,13 @@ export default function DispatchActiveBoardPage({
 
                   return (
                     <tr key={order.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '0.85rem 1.25rem', fontWeight: 700, color: '#044E35', fontSize: '0.88rem' }}>
+                      <td style={{ padding: '0.85rem 1.25rem', fontWeight: 700, color: '#003A1E', fontSize: '0.88rem' }}>
                         {order.id}
                       </td>
 
                       <td style={{ padding: '0.85rem 1.25rem' }}>
                         <div style={{ fontWeight: 600, color: '#1E293B', fontSize: '0.85rem' }}>{customerName}</div>
-                        <div style={{ fontSize: '0.8rem', color: '#64748B' }}>📞 {customerPhone}</div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{customerPhone}</div>
                       </td>
 
                       <td style={{ padding: '0.85rem 1.25rem' }}>
@@ -276,11 +276,11 @@ export default function DispatchActiveBoardPage({
                           fontWeight: 700,
                           padding: '3px 8px',
                           borderRadius: '6px',
-                          backgroundColor: isSub ? '#EFF6FF' : '#FDF4FF',
-                          color: isSub ? '#1D4ED8' : '#A21CAF',
-                          border: isSub ? '1px solid #BFDBFE' : '1px solid #F5D0FE'
+                          backgroundColor: isSub ? '#F1F5F9' : '#FDF4FF',
+                          color: isSub ? '#334155' : '#A21CAF',
+                          border: isSub ? '1px solid #E2E8F0' : '1px solid #F5D0FE'
                         }}>
-                          {isSub ? '🔁 Subscription' : '📦 One-Time'}
+                          {isSub ? 'Subscription' : 'One-Time'}
                         </span>
                       </td>
 
@@ -294,8 +294,8 @@ export default function DispatchActiveBoardPage({
                           fontWeight: 700,
                           padding: '3px 10px',
                           borderRadius: '12px',
-                          backgroundColor: isDelivered ? '#DCFCE7' : order.status === 'outForDelivery' ? '#DBEAFE' : isCancelled ? '#FEE2E2' : '#FEF3C7',
-                          color: isDelivered ? '#047857' : order.status === 'outForDelivery' ? '#1E40AF' : isCancelled ? '#DC2626' : '#B45309'
+                          backgroundColor: isDelivered ? '#DCFCE7' : order.status === 'outForDelivery' ? '#F1F5F9' : isCancelled ? '#FEE2E2' : '#FEF3C7',
+                          color: isDelivered ? '#00502A' : order.status === 'outForDelivery' ? '#334155' : isCancelled ? '#DC2626' : '#B45309'
                         }}>
                           {(order.status || 'PACKED').toUpperCase()}
                         </span>
@@ -311,16 +311,16 @@ export default function DispatchActiveBoardPage({
                             <img
                               src={proofUrl}
                               alt="Proof"
-                              style={{ width: '46px', height: '46px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #047857' }}
+                              style={{ width: '46px', height: '46px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #00502A' }}
                             />
-                            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#047857' }}>View Photo ✓</span>
+                            <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#00502A' }}>View Photo ✓</span>
                           </div>
                         ) : isCancelled ? (
                           <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#DC2626' }}>
                             {cancelReason ? `✕ ${cancelReason}` : '✕ Cancelled'}
                           </span>
                         ) : (
-                          <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>📷 Pending Photo</span>
+                          <span style={{ fontSize: '0.8rem', color: '#5B6475' }}>Pending Photo</span>
                         )}
                       </td>
 
@@ -328,7 +328,7 @@ export default function DispatchActiveBoardPage({
                         <button
                           onClick={() => setSelectedFulfillmentOrder(order)}
                           style={{
-                            backgroundColor: '#044E35',
+                            backgroundColor: '#003A1E',
                             border: 'none',
                             padding: '0.4rem 0.8rem',
                             borderRadius: '6px',

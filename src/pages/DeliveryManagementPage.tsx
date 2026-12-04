@@ -135,7 +135,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                 width: '52px',
                 height: '52px',
                 borderRadius: '50%',
-                backgroundColor: isOnline ? '#047857' : '#6B7280',
+                backgroundColor: isOnline ? '#00502A' : '#6B7280',
                 color: '#FFFFFF',
                 fontWeight: 700,
                 fontSize: '1.2rem',
@@ -151,7 +151,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                 <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
                   {selectedAgent.name} Profile
                   <span className={`badge ${isOnline ? 'badge-success' : 'badge-neutral'}`}>
-                    {isOnline ? '🟢 On Duty (Online)' : '⚪ Off Duty (Offline)'}
+                    {isOnline ? 'On Duty (Online)' : 'Off Duty (Offline)'}
                   </span>
                 </h2>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
@@ -195,7 +195,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem' }}>
                 <div style={{ backgroundColor: 'var(--bg-main)', padding: '0.85rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
                   <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600 }}>TODAY'S DELIVERIES</div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>{todayDrops.data.filter(d => d.riderUid === selectedAgent.id).length} Doorsteps</div>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#00502A', marginTop: '4px' }}>{todayDrops.data.filter(d => d.riderUid === selectedAgent.id).length} Doorsteps</div>
                 </div>
 
                 <div style={{ backgroundColor: 'var(--bg-main)', padding: '0.85rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
@@ -204,10 +204,10 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                 </div>
 
                 <div style={{ backgroundColor: '#ECFDF5', padding: '0.85rem', borderRadius: '12px', border: '1px solid #A7F3D0' }}>
-                  <div style={{ fontSize: '0.76rem', color: '#047857', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Star size={13} fill="#047857" /> RATING SCORE
+                  <div style={{ fontSize: '0.76rem', color: '#00502A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <Star size={13} fill="#00502A" /> RATING SCORE
                   </div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#047857', marginTop: '4px' }}>No ratings yet</div>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#00502A', marginTop: '4px' }}>No ratings yet</div>
                 </div>
               </div>
             </div>
@@ -229,7 +229,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                   .map((d, i) => (
                   <div key={d.id} style={{ padding: '0.85rem', borderRadius: '12px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: d.status === 'delivered' ? '#D1FAE5' : '#FEF3C7', color: d.status === 'delivered' ? '#047857' : '#D97706', fontWeight: 700, fontSize: '0.8rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</div>
+                      <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: d.status === 'delivered' ? '#D1FAE5' : '#FEF3C7', color: d.status === 'delivered' ? '#00502A' : '#D97706', fontWeight: 700, fontSize: '0.8rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</div>
                       <div>
                         <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)' }}>{d.customerName}</div>
                         <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{d.addressText.slice(0, 40)} • {d.items.map(it => `${it.qty}x ${it.name}`).join(', ')}</div>
@@ -265,7 +265,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.85rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem', borderRadius: '8px', backgroundColor: 'var(--bg-main)' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Vehicle Type:</span>
-                  <span style={{ fontWeight: 600 }}>⚡ Electric EV Scooter</span>
+                  <span style={{ fontWeight: 600 }}>Electric EV Scooter</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem', borderRadius: '8px', backgroundColor: 'var(--bg-main)' }}>
                   <span style={{ color: 'var(--text-muted)' }}>License Plate:</span>
@@ -323,7 +323,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
             <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
               Active Delivery Fleet
             </h2>
-            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#047857', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 10px', borderRadius: '12px' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#00502A', backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 10px', borderRadius: '12px' }}>
               Total Fleet: {totalFleetCount} | Online: {activeAgentsCount}
             </span>
           </div>
@@ -342,9 +342,9 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
       </div>
 
       {/* 3 Fleet Summary Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
         <div className="card-panel" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ padding: '0.85rem', borderRadius: '14px', backgroundColor: '#ECFDF5', color: '#047857' }}>
+          <div style={{ padding: '0.85rem', borderRadius: '14px', backgroundColor: '#ECFDF5', color: '#00502A' }}>
             <Truck size={24} />
           </div>
           <div>
@@ -364,12 +364,12 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
         </div>
 
         <div className="card-panel" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ padding: '0.85rem', borderRadius: '14px', backgroundColor: '#D1FAE5', color: '#047857' }}>
+          <div style={{ padding: '0.85rem', borderRadius: '14px', backgroundColor: '#D1FAE5', color: '#00502A' }}>
             <CheckCircle size={24} />
           </div>
           <div>
             <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>DELIVERED TODAY</div>
-            <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#047857' }}>{deliveredOrders} Doorsteps Fulfilled</div>
+            <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#00502A' }}>{deliveredOrders} Doorsteps Fulfilled</div>
           </div>
         </div>
       </div>
@@ -396,7 +396,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                         width: '38px',
                         height: '38px',
                         borderRadius: '50%',
-                        backgroundColor: agent.isOnline ? '#047857' : '#6B7280',
+                        backgroundColor: agent.isOnline ? '#00502A' : '#6B7280',
                         color: '#FFFFFF',
                         fontWeight: 700,
                         fontSize: '0.85rem',
@@ -481,7 +481,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
               <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.4rem', color: '#111827', margin: 0 }}>
                 Register New Delivery Partner
               </h3>
-              <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280' }}>
+              <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}>
                 <X size={20} />
               </button>
             </div>
@@ -606,7 +606,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                   alignItems: 'center',
                   gap: '8px'
                 }}>
-                  <MapPin size={16} style={{ color: '#047857' }} />
+                  <MapPin size={16} style={{ color: '#00502A' }} />
                   {targetHubName}
                 </div>
               </div>
@@ -625,7 +625,7 @@ export default function DeliveryManagementPage({ hubDeliveryAgents, selectedHubI
                   type="submit"
                   className="btn-primary"
                   disabled={isSaving}
-                  style={{ flex: 1, padding: '0.65rem', borderRadius: '8px', backgroundColor: '#044E35', color: '#FFFFFF', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+                  style={{ flex: 1, padding: '0.65rem', borderRadius: '8px', backgroundColor: '#003A1E', color: '#FFFFFF', border: 'none', cursor: 'pointer', fontWeight: 600 }}
                 >
                   {isSaving ? 'Registering...' : 'Create Delivery Partner'}
                 </button>

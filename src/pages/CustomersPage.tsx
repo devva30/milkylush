@@ -5,8 +5,12 @@ import {
   addCustomerAddress, deleteCustomerAddress, addressText,
 } from '../data/customers';
 import { DataState, LoadMore } from '../components/common/DataState';
+import { useActivePlans } from '../data/deliveryExtras';
+import { formatDay, todayKey } from '../data/dates';
+import { daysLeftLabel } from '../utils/deliverySummary';
+import type { HubId } from '../data/hubs';
 import { 
-  Search, Plus, Download, MapPin, ArrowLeft, ChevronLeft, ChevronRight,
+  ChevronDown, Search, Plus, Download, MapPin, ArrowLeft, ChevronLeft, ChevronRight,
   User as UserIcon, Phone, Mail, CreditCard, Package, Calendar,
   CheckCircle2, PauseCircle, Clock, ExternalLink, ShieldAlert, Trash2
 } from 'lucide-react';
@@ -35,6 +39,9 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
   const { showToast } = useToast();
   const { selectedHubId: hubId } = useHubContext();
   const customersQuery = useHubCustomers(hubId);
+  const activePlans = useActivePlans(hubId as HubId);
+  // Which customers have their subscription details opened.
+  const [openPlans, setOpenPlans] = useState<Record<string, boolean>>({});
   const [searchQuery, setSearchQuery] = useState('');
   const [activeStatusFilter, setActiveStatusFilter] = useState<'all' | 'active' | 'inactive' | 'vacation' | 'skipped'>('all');
   const [activeTypeFilter, setActiveTypeFilter] = useState<'all' | 'subscription' | 'onetime' | 'both' | 'new'>('all');
@@ -122,6 +129,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
       // Search text filter
       const matchesSearch = user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             user.phone.includes(searchQuery) ||
+                            (user.email || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
                             (user.address && user.address.toLowerCase().includes(searchQuery.toLowerCase()));
       if (!matchesSearch) return false;
 
@@ -236,7 +244,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 height: '40px',
                 borderRadius: '50%',
                 border: '1px solid #E5E7EB',
-                backgroundColor: '#F9FAFB',
+                backgroundColor: '#F8FAFC',
                 color: '#111827',
                 display: 'flex',
                 alignItems: 'center',
@@ -247,7 +255,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
               <ArrowLeft size={18} />
             </button>
             <div>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
                 CUSTOMER PROFILE &amp; REGISTRY
               </div>
               <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.4rem', fontWeight: 700, color: '#111827', margin: 0 }}>
@@ -262,8 +270,8 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
               fontWeight: 700,
               padding: '4px 12px',
               borderRadius: '20px',
-              backgroundColor: selectedCustomer.status === 'active' ? '#DCFCE7' : selectedCustomer.status === 'vacation' ? '#FEF3C7' : selectedCustomer.status === 'skipped' ? '#DBEAFE' : '#F3F4F6',
-              color: selectedCustomer.status === 'active' ? '#059669' : selectedCustomer.status === 'vacation' ? '#D97706' : selectedCustomer.status === 'skipped' ? '#2563EB' : '#6B7280'
+              backgroundColor: selectedCustomer.status === 'active' ? '#DCFCE7' : selectedCustomer.status === 'vacation' ? '#FEF3C7' : selectedCustomer.status === 'skipped' ? '#F1F5F9' : '#F3F4F6',
+              color: selectedCustomer.status === 'active' ? '#0A6B3C' : selectedCustomer.status === 'vacation' ? '#D97706' : selectedCustomer.status === 'skipped' ? '#00502A' : '#6B7280'
             }}>
               STATUS: {selectedCustomer.status.toUpperCase()}
             </span>
@@ -272,8 +280,8 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
               fontWeight: 700,
               padding: '4px 12px',
               borderRadius: '20px',
-              backgroundColor: selectedCustomer.customerType === 'new' ? '#EFF6FF' : '#F3F4F6',
-              color: selectedCustomer.customerType === 'new' ? '#2563EB' : '#374151'
+              backgroundColor: selectedCustomer.customerType === 'new' ? '#F1F5F9' : '#F3F4F6',
+              color: selectedCustomer.customerType === 'new' ? '#00502A' : '#374151'
             }}>
               TYPE: {selectedCustomer.customerType === 'new' ? 'NEW CUSTOMER' : selectedCustomer.customerType === 'subscription' ? 'SUBSCRIPTION CUSTOMER' : selectedCustomer.customerType === 'onetime' ? 'ONE-TIME BUYER' : 'SUBSCRIPTION & ONE-TIME'}
             </span>
@@ -288,7 +296,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
               height: '60px',
               borderRadius: '50%',
               backgroundColor: '#ECFDF5',
-              color: '#047857',
+              color: '#00502A',
               border: '1.5px solid #A7F3D0',
               fontWeight: 700,
               fontSize: '1.4rem',
@@ -303,22 +311,22 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
               <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.35rem', fontWeight: 700, color: '#111827', margin: 0 }}>
                 {selectedCustomer.name}
               </h3>
-              <div style={{ fontSize: '0.85rem', color: '#4B5563', marginTop: '6px', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '6px', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
                 <a
                   href={`tel:${selectedCustomer.phone}`}
-                  style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#047857', fontWeight: 600, textDecoration: 'none' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#00502A', fontWeight: 600, textDecoration: 'none' }}
                 >
                   <Phone size={14} /> {selectedCustomer.phone}
                 </a>
                 {selectedCustomer.email && (
                   <a
                     href={`mailto:${selectedCustomer.email}`}
-                    style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#047857', fontWeight: 600, textDecoration: 'none' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#00502A', fontWeight: 600, textDecoration: 'none' }}
                   >
                     <Mail size={14} /> {selectedCustomer.email}
                   </a>
                 )}
-                <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#64748B' }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-muted)' }}>
                   <UserIcon size={14} /> ID: {selectedCustomer.id}
                 </span>
               </div>
@@ -340,8 +348,8 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
           
           <div style={{ backgroundColor: '#FFFFFF', padding: '1.25rem', borderRadius: '14px', border: '1px solid #E5E7EB' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>BOTTLES RETURNED</span>
-              <CheckCircle2 size={18} style={{ color: '#059669' }} />
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>BOTTLES RETURNED</span>
+              <CheckCircle2 size={18} style={{ color: '#0A6B3C' }} />
             </div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#111827', marginTop: '6px' }}>
               {selectedCustomer.emptyBottlesReturned || 0} units
@@ -350,7 +358,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
 
           <div style={{ backgroundColor: '#FFFFFF', padding: '1.25rem', borderRadius: '14px', border: '1px solid #E5E7EB' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase' }}>BOTTLES AT HOME</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>BOTTLES AT HOME</span>
               <Clock size={18} style={{ color: '#D97706' }} />
             </div>
             <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#111827', marginTop: '6px' }}>
@@ -369,18 +377,18 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
             {/* Top Left: Order & Delivery History Card */}
             <div style={{ backgroundColor: '#FFFFFF', padding: '1.25rem', borderRadius: '16px', border: '1px solid #E5E7EB' }}>
               <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#111827', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Package size={18} style={{ color: '#047857' }} /> Order &amp; Delivery History
+                <Package size={18} style={{ color: '#00502A' }} /> Order &amp; Delivery History
               </div>
 
               {displayOrders.length === 0 ? (
-                <div style={{ padding: '1.25rem', textAlign: 'center', color: '#6B7280', fontSize: '0.85rem', backgroundColor: '#F9FAFB', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
+                <div style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
                   No orders placed yet by this customer.
                 </div>
               ) : (
                 <div className="table-container" style={{ border: '1px solid #F3F4F6', borderRadius: '10px' }}>
                   <table className="admin-table" style={{ width: '100%', fontSize: '0.8rem' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.76rem', color: '#6B7280' }}>
+                      <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                         <th>ORDER ID</th>
                         <th>DATE</th>
                         <th>AMOUNT</th>
@@ -393,15 +401,15 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                           <td>
                             <button 
                               onClick={() => onNavigateTab('orders', order.id)}
-                              style={{ padding: '3px 8px', borderRadius: '8px', border: '1px solid #E5E7EB', backgroundColor: '#F9FAFB', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer', color: '#047857' }}
+                              style={{ padding: '3px 8px', borderRadius: '8px', border: '1px solid #E5E7EB', backgroundColor: '#F8FAFC', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer', color: '#00502A' }}
                             >
                               {order.id} →
                             </button>
                           </td>
-                          <td style={{ color: '#6B7280' }}>{order.orderDate}</td>
+                          <td style={{ color: 'var(--text-muted)' }}>{order.orderDate}</td>
                           <td style={{ fontWeight: 700, color: '#111827' }}>₹{order.totalAmount}</td>
                           <td>
-                            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#059669', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '10px' }}>
+                            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0A6B3C', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '10px' }}>
                               {order.status.toUpperCase()}
                             </span>
                           </td>
@@ -412,11 +420,11 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 </div>
               )}
 
-              <div style={{ marginTop: '1.25rem', padding: '1rem', borderRadius: '12px', backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB' }}>
+              <div style={{ marginTop: '1.25rem', padding: '1rem', borderRadius: '12px', backgroundColor: '#F8FAFC', border: '1px solid #E5E7EB' }}>
                 <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#111827', marginBottom: '4px' }}>
                   Customer Account Notes
                 </div>
-                <div style={{ fontSize: '0.84rem', color: '#6B7280', lineHeight: '1.4' }}>
+                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
                   {(() => {
                     let formattedDate = 'recently';
                     if (selectedCustomer.createdAt) {
@@ -443,7 +451,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
             {/* Bottom Left: Delivery Address Registry Card with Cover Button */}
             <div style={{ backgroundColor: '#FFFFFF', padding: '1.25rem', borderRadius: '16px', border: '1px solid #E5E7EB' }}>
               <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#111827', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <MapPin size={18} style={{ color: '#047857' }} /> Delivery Address Registry ({addresses.length})
+                <MapPin size={18} style={{ color: '#00502A' }} /> Delivery Address Registry ({addresses.length})
               </div>
 
               {/* Address Cards List */}
@@ -452,11 +460,11 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                   const formatted = formatAddressDetails(addr);
                   const googleMapsLink = getGoogleMapsUrl(formatted);
                   return (
-                    <div key={idx} style={{ padding: '1rem', borderRadius: '14px', border: idx === 0 ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB', backgroundColor: idx === 0 ? '#ECFDF5' : '#F9FAFB', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    <div key={idx} style={{ padding: '1rem', borderRadius: '14px', border: idx === 0 ? '1.5px solid #A7F3D0' : '1px solid #E5E7EB', backgroundColor: idx === 0 ? '#ECFDF5' : '#F8FAFC', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <MapPin size={16} style={{ color: '#047857' }} />
-                          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+                          <MapPin size={16} style={{ color: '#00502A' }} />
+                          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#00502A', textTransform: 'uppercase' }}>
                             ADDRESS {idx + 1} {idx === 0 ? '· PRIMARY' : ''}
                           </span>
                         </div>
@@ -474,43 +482,43 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '0.65rem', fontSize: '0.8rem', backgroundColor: '#FFFFFF', padding: '0.75rem', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
                         {formatted.doorNo && (
                           <div>
-                            <span style={{ fontSize: '0.76rem', color: '#64748B', display: 'block', fontWeight: 600 }}>Door no.</span>
+                            <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>Door no.</span>
                             <span style={{ fontWeight: 700, color: '#0F172A' }}>{formatted.doorNo}</span>
                           </div>
                         )}
                         {formatted.street && (
                           <div>
-                            <span style={{ fontSize: '0.76rem', color: '#64748B', display: 'block', fontWeight: 600 }}>Street / road</span>
+                            <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>Street / road</span>
                             <span style={{ fontWeight: 700, color: '#0F172A' }}>{formatted.street}</span>
                           </div>
                         )}
                         {formatted.building && (
                           <div>
-                            <span style={{ fontSize: '0.76rem', color: '#64748B', display: 'block', fontWeight: 600 }}>Building</span>
+                            <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>Building</span>
                             <span style={{ fontWeight: 700, color: '#0F172A' }}>{formatted.building}</span>
                           </div>
                         )}
                         {formatted.floor && (
                           <div>
-                            <span style={{ fontSize: '0.76rem', color: '#64748B', display: 'block', fontWeight: 600 }}>Floor</span>
+                            <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>Floor</span>
                             <span style={{ fontWeight: 700, color: '#0F172A' }}>{formatted.floor}</span>
                           </div>
                         )}
                         {formatted.area && (
                           <div>
-                            <span style={{ fontSize: '0.76rem', color: '#64748B', display: 'block', fontWeight: 600 }}>Area / locality</span>
+                            <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>Area / locality</span>
                             <span style={{ fontWeight: 700, color: '#0F172A' }}>{formatted.area}</span>
                           </div>
                         )}
                         {formatted.landmark && (
                           <div>
-                            <span style={{ fontSize: '0.76rem', color: '#64748B', display: 'block', fontWeight: 600 }}>Landmark</span>
+                            <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>Landmark</span>
                             <span style={{ fontWeight: 700, color: '#0F172A' }}>{formatted.landmark}</span>
                           </div>
                         )}
                         {(formatted.city || formatted.pincode) && (
                           <div>
-                            <span style={{ fontSize: '0.76rem', color: '#64748B', display: 'block', fontWeight: 600 }}>City / PIN</span>
+                            <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', display: 'block', fontWeight: 600 }}>City / PIN</span>
                             <span style={{ fontWeight: 700, color: '#0F172A' }}>
                               {[formatted.city, formatted.pincode].filter(Boolean).join(' · ')}
                             </span>
@@ -518,7 +526,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                         )}
                       </div>
 
-                      <div style={{ fontSize: '0.84rem', color: '#475569', lineHeight: '1.4' }}>
+                      <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>
                         <strong>Full Address Text:</strong> {formatted.cleanAddress}
                       </div>
 
@@ -531,7 +539,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                           width: '100%', 
                           padding: '0.55rem 1rem', 
                           borderRadius: '10px', 
-                          backgroundColor: '#047857', 
+                          backgroundColor: '#00502A', 
                           color: '#FFFFFF', 
                           fontWeight: 700, 
                           fontSize: '0.8rem', 
@@ -553,9 +561,9 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
               {/* Assigned Rider Profile Section */}
               <div style={{ marginTop: '1rem', padding: '0.85rem 1rem', borderRadius: '12px', backgroundColor: (selectedCustomer as any).riderName || (selectedCustomer as any).routeId ? '#ECFDF5' : '#FFFBEB', border: (selectedCustomer as any).riderName || (selectedCustomer as any).routeId ? '1px solid #A7F3D0' : '1px solid #FDE68A', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <UserIcon size={18} style={{ color: (selectedCustomer as any).riderName || (selectedCustomer as any).routeId ? '#047857' : '#D97706' }} />
+                  <UserIcon size={18} style={{ color: (selectedCustomer as any).riderName || (selectedCustomer as any).routeId ? '#00502A' : '#D97706' }} />
                   <div>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>ASSIGNED RIDER / DELIVERY PERSON</div>
+                    <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>ASSIGNED RIDER / DELIVERY PERSON</div>
                     <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#111827', marginTop: '2px' }}>
                       {(selectedCustomer as any).riderName
                         ? `${(selectedCustomer as any).riderName} (${(selectedCustomer as any).riderPhone || 'Assigned'})`
@@ -585,9 +593,9 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                       width: '100%',
                       padding: '0.65rem 1rem',
                       borderRadius: '10px',
-                      border: '1.5px dashed #047857',
+                      border: '1.5px dashed #00502A',
                       backgroundColor: '#ECFDF5',
-                      color: '#047857',
+                      color: '#00502A',
                       fontSize: '0.82rem',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -600,10 +608,10 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                     <Plus size={16} /> + Add New Delivery Address (App Fields)
                   </button>
                 ) : (
-                  <div style={{ backgroundColor: '#F9FAFB', border: '1px solid #D1D5DB', borderRadius: '12px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                  <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #D1D5DB', borderRadius: '12px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                     <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#111827', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span>📍 Add New Address (App Fields)</span>
-                      <button onClick={() => setShowAddAddressForm(false)} style={{ background: 'none', border: 'none', color: '#6B7280', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>✕ Cancel</button>
+                      <span>Add New Address (App Fields)</span>
+                      <button onClick={() => setShowAddAddressForm(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600 }}>✕ Cancel</button>
                     </div>
 
                     {/* Field 1: City Dropdown */}
@@ -741,9 +749,9 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                             style={{
                               padding: '0.3rem 0.75rem',
                               borderRadius: '6px',
-                              border: addAddressType === t ? '1.5px solid #047857' : '1px solid #D1D5DB',
+                              border: addAddressType === t ? '1.5px solid #00502A' : '1px solid #D1D5DB',
                               backgroundColor: addAddressType === t ? '#ECFDF5' : '#FFFFFF',
-                              color: addAddressType === t ? '#047857' : '#374151',
+                              color: addAddressType === t ? '#00502A' : '#374151',
                               fontSize: '0.82rem',
                               fontWeight: 600,
                               cursor: 'pointer'
@@ -764,7 +772,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                           flex: 1,
                           padding: '0.55rem 1rem',
                           borderRadius: '8px',
-                          backgroundColor: '#047857',
+                          backgroundColor: '#00502A',
                           color: '#FFFFFF',
                           border: 'none',
                           fontWeight: 600,
@@ -786,18 +794,18 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
           {/* RIGHT COLUMN: Active Subscriptions Card */}
           <div style={{ backgroundColor: '#FFFFFF', padding: '1.25rem', borderRadius: '16px', border: '1px solid #E5E7EB', minWidth: 0, height: 'fit-content' }}>
             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#111827', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Calendar size={18} style={{ color: '#047857' }} /> Active Subscriptions ({displaySubs.length})
+              <Calendar size={18} style={{ color: '#00502A' }} /> Active Subscriptions ({displaySubs.length})
             </div>
 
             {displaySubs.length === 0 ? (
-              <div style={{ padding: '1.25rem', textAlign: 'center', color: '#6B7280', fontSize: '0.85rem', backgroundColor: '#F9FAFB', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
+              <div style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
                 No active subscriptions for this customer.
               </div>
             ) : (
               <div className="table-container" style={{ border: '1px solid #F3F4F6', borderRadius: '10px' }}>
                 <table className="admin-table" style={{ width: '100%', fontSize: '0.8rem' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.76rem', color: '#6B7280' }}>
+                    <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                       <th>SUB ID</th>
                       <th>PRODUCT</th>
                       <th>FREQUENCY</th>
@@ -810,15 +818,15 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                         <td>
                           <button 
                             onClick={() => onNavigateTab('subscriptions', sub.id)}
-                            style={{ padding: '3px 8px', borderRadius: '8px', border: '1px solid #E5E7EB', backgroundColor: '#F9FAFB', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer', color: '#047857' }}
+                            style={{ padding: '3px 8px', borderRadius: '8px', border: '1px solid #E5E7EB', backgroundColor: '#F8FAFC', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer', color: '#00502A' }}
                           >
                             {sub.id} →
                           </button>
                         </td>
                         <td style={{ fontWeight: 600, color: '#111827' }}>{sub.productName}</td>
-                        <td style={{ color: '#6B7280' }}>{sub.frequency}</td>
+                        <td style={{ color: 'var(--text-muted)' }}>{sub.frequency}</td>
                         <td>
-                          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#059669', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '10px' }}>
+                          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0A6B3C', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '10px' }}>
                             ACTIVE
                           </span>
                         </td>
@@ -843,17 +851,17 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
       {/* Header Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
+          <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, color: '#111827', margin: 0 }}>
             Customer Directory
           </h2>
-          <p style={{ fontSize: '0.85rem', color: '#6B7280', marginTop: '2px' }}>
+          <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Manage customer profiles, subscription states, and address registries.
           </p>
         </div>
       </div>
 
       {/* 2 Top Metric Counter Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
         
         {/* Card 1: TOTAL REGISTERED */}
         <div style={{
@@ -866,14 +874,14 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
           alignItems: 'center'
         }}>
           <div>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
               TOTAL REGISTERED CUSTOMERS
             </div>
             <div style={{ fontSize: '2rem', fontWeight: 700, color: '#111827', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
               {totalRegistered}
             </div>
           </div>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#ECFDF5', color: '#047857', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#ECFDF5', color: '#00502A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <UserIcon size={22} />
           </div>
         </div>
@@ -889,14 +897,14 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
           alignItems: 'center'
         }}>
           <div>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
               ACTIVE SUBSCRIPTION CUSTOMERS
             </div>
             <div style={{ fontSize: '2rem', fontWeight: 700, color: '#111827', fontFamily: 'var(--font-title)', marginTop: '4px' }}>
               {activeSubsCount}
             </div>
           </div>
-          <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#F1F5F9', color: '#00502A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Calendar size={22} />
           </div>
         </div>
@@ -910,15 +918,15 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
           
           {/* Status Filter Pills */}
-          <div style={{ display: 'flex', gap: '4px', alignItems: 'center', backgroundColor: '#F9FAFB', padding: '4px', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', padding: '0 6px', textTransform: 'uppercase' }}>STATUS:</span>
+          <div style={{ display: 'flex', gap: '4px', alignItems: 'center', backgroundColor: '#F8FAFC', padding: '4px', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', padding: '0 6px', textTransform: 'uppercase' }}>STATUS:</span>
             <button 
               onClick={() => setActiveStatusFilter('all')}
               style={{
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeStatusFilter === 'all' ? '#047857' : 'transparent',
+                backgroundColor: activeStatusFilter === 'all' ? '#00502A' : 'transparent',
                 color: activeStatusFilter === 'all' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -933,7 +941,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeStatusFilter === 'active' ? '#047857' : 'transparent',
+                backgroundColor: activeStatusFilter === 'active' ? '#00502A' : 'transparent',
                 color: activeStatusFilter === 'active' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -951,7 +959,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeStatusFilter === 'vacation' ? '#047857' : 'transparent',
+                backgroundColor: activeStatusFilter === 'vacation' ? '#00502A' : 'transparent',
                 color: activeStatusFilter === 'vacation' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -969,7 +977,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeStatusFilter === 'skipped' ? '#047857' : 'transparent',
+                backgroundColor: activeStatusFilter === 'skipped' ? '#00502A' : 'transparent',
                 color: activeStatusFilter === 'skipped' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -987,7 +995,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeStatusFilter === 'inactive' ? '#047857' : 'transparent',
+                backgroundColor: activeStatusFilter === 'inactive' ? '#00502A' : 'transparent',
                 color: activeStatusFilter === 'inactive' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -1002,15 +1010,15 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
           </div>
 
           {/* Type Filter Pills */}
-          <div style={{ display: 'flex', gap: '4px', alignItems: 'center', backgroundColor: '#F9FAFB', padding: '4px', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', padding: '0 6px', textTransform: 'uppercase' }}>TYPE:</span>
+          <div style={{ display: 'flex', gap: '4px', alignItems: 'center', backgroundColor: '#F8FAFC', padding: '4px', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', padding: '0 6px', textTransform: 'uppercase' }}>TYPE:</span>
             <button 
               onClick={() => setActiveTypeFilter('all')}
               style={{
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeTypeFilter === 'all' ? '#0284C7' : 'transparent',
+                backgroundColor: activeTypeFilter === 'all' ? '#00502A' : 'transparent',
                 color: activeTypeFilter === 'all' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -1025,7 +1033,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeTypeFilter === 'subscription' ? '#0284C7' : 'transparent',
+                backgroundColor: activeTypeFilter === 'subscription' ? '#00502A' : 'transparent',
                 color: activeTypeFilter === 'subscription' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -1040,7 +1048,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeTypeFilter === 'onetime' ? '#0284C7' : 'transparent',
+                backgroundColor: activeTypeFilter === 'onetime' ? '#00502A' : 'transparent',
                 color: activeTypeFilter === 'onetime' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -1055,7 +1063,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeTypeFilter === 'both' ? '#0284C7' : 'transparent',
+                backgroundColor: activeTypeFilter === 'both' ? '#00502A' : 'transparent',
                 color: activeTypeFilter === 'both' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -1070,7 +1078,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
                 border: 'none',
-                backgroundColor: activeTypeFilter === 'new' ? '#0284C7' : 'transparent',
+                backgroundColor: activeTypeFilter === 'new' ? '#00502A' : 'transparent',
                 color: activeTypeFilter === 'new' ? '#FFFFFF' : '#374151',
                 fontSize: '0.84rem',
                 fontWeight: 600,
@@ -1082,8 +1090,8 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
           </div>
 
           {/* Free Sample Filter Pills */}
-          <div style={{ display: 'flex', gap: '4px', alignItems: 'center', backgroundColor: '#F9FAFB', padding: '4px', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', padding: '0 6px', textTransform: 'uppercase' }}>FREE SAMPLE:</span>
+          <div style={{ display: 'flex', gap: '4px', alignItems: 'center', backgroundColor: '#F8FAFC', padding: '4px', borderRadius: '10px', border: '1px solid #E5E7EB' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', padding: '0 6px', textTransform: 'uppercase' }}>FREE SAMPLE:</span>
             {[
               { id: 'all', label: 'All' },
               { id: 'claimed', label: 'Claimed Sample' },
@@ -1112,10 +1120,10 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
         {/* Right Search Box & Export Button */}
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flex: 1, justifyContent: 'flex-end', minWidth: '260px' }}>
           <div style={{ position: 'relative', width: '260px' }}>
-            <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#9CA3AF' }} />
+            <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5B6475' }} />
             <input 
               type="text" 
-              placeholder="Search by name, phone or address..." 
+              placeholder="Search name, phone, email or address" 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -1123,7 +1131,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 padding: '0.45rem 0.85rem 0.45rem 34px',
                 borderRadius: '8px',
                 border: '1px solid #E5E7EB',
-                backgroundColor: '#F9FAFB',
+                backgroundColor: '#F8FAFC',
                 color: '#111827',
                 fontSize: '0.82rem',
                 outline: 'none'
@@ -1141,7 +1149,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
               fontWeight: 600,
               padding: '0.45rem 1rem',
               borderRadius: '8px',
-              backgroundColor: '#047857',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               border: 'none',
               cursor: 'pointer'
@@ -1154,11 +1162,11 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
       </div>
 
       {/* Main Customers Data Table */}
-      <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid #E5E7EB', overflow: 'hidden' }}>
-        <div className="table-container" style={{ border: 'none', borderRadius: '0' }}>
-          <table className="admin-table" style={{ width: '100%' }}>
+      <div>
+        <div className="table-container dl-table-wrap" style={{ overflowX: 'auto' }}>
+          <table className="admin-table flat-table subs-table customers-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F9FAFB', textTransform: 'uppercase', fontSize: '0.78rem', color: '#6B7280' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.85rem 1rem' }}>CUSTOMER</th>
                 <th style={{ padding: '0.85rem 1rem' }}>TYPE</th>
                 <th style={{ padding: '0.85rem 1rem' }}>PRIMARY ADDRESS</th>
@@ -1179,7 +1187,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                           width: '38px',
                           height: '38px',
                           borderRadius: '50%',
-                          backgroundColor: '#047857',
+                          backgroundColor: '#00502A',
                           color: '#FFFFFF',
                           fontWeight: 600,
                           fontSize: '0.85rem',
@@ -1191,7 +1199,46 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                         </div>
                         <div>
                           <div style={{ fontWeight: 600, color: '#111827', fontSize: '0.88rem' }}>{user.name}</div>
-                          <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '1px' }}>{user.phone}</div>
+                          {(() => {
+                            const line = { fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' as const };
+                            const plans = activePlans.plans[user.id] ?? [];
+                            return (
+                              <>
+                                <div style={line}><Phone size={12} style={{ flexShrink: 0 }} />{user.phone || 'No phone'}</div>
+                                <div style={line}><Mail size={12} style={{ flexShrink: 0 }} />{user.email || 'No email'}</div>
+                                {plans.length > 0 && (
+                                  <button
+                                    type="button"
+                                    data-testid="plan-toggle"
+                                    aria-expanded={!!openPlans[user.id]}
+                                    onClick={() => setOpenPlans((o) => ({ ...o, [user.id]: !o[user.id] }))}
+                                    style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', marginTop: '6px', padding: '3px 10px', borderRadius: '999px', border: '1px solid #CFE8DA', backgroundColor: '#EDF7F1', color: '#00502A', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}
+                                  >
+                                    Subscription{plans.length > 1 ? `s (${plans.length})` : ''}
+                                    <ChevronDown size={13} style={{ transform: openPlans[user.id] ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+                                  </button>
+                                )}
+                                {openPlans[user.id] && plans.map((plan) => {
+                                  const left = daysLeftLabel(todayKey(), plan.endDate);
+                                  const soon = /^(Ended|Ends today|[1-3] days? left)$/.test(left);
+                                  return (
+                                    <div key={plan.id} data-testid="plan" style={{ marginTop: '7px', paddingTop: '6px', borderTop: '1px dashed var(--border-color)' }}>
+                                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                                        {plan.productName}{plan.quantity > 1 ? ` x${plan.quantity}` : ''}{plan.paused ? ' (paused)' : ''}
+                                      </div>
+                                      <div style={line}><Calendar size={12} style={{ flexShrink: 0 }} />Start: {formatDay(plan.startDate)}</div>
+                                      <div style={{ ...line, paddingLeft: '18px' }}>Approx. end: {plan.endDate ? formatDay(plan.endDate) : 'not set'}</div>
+                                      {plan.endDate && (
+                                        <span style={{ display: 'inline-block', marginTop: '3px', marginLeft: '18px', padding: '1px 8px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 700, backgroundColor: soon ? '#FEF3C7' : '#ECFDF5', color: soon ? '#92400E' : '#00421F' }}>
+                                          {left}
+                                        </span>
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </>
+                            );
+                          })()}
                         </div>
                       </div>
                     </td>
@@ -1202,8 +1249,8 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                         <span style={{
                           fontSize: '0.78rem',
                           fontWeight: 600,
-                          color: user.customerType === 'new' ? '#2563EB' : user.customerType === 'subscription' ? '#0369A1' : '#475569',
-                          backgroundColor: user.customerType === 'new' ? '#EFF6FF' : user.customerType === 'subscription' ? '#E0F2FE' : '#F1F5F9',
+                          color: user.customerType === 'new' ? '#00502A' : user.customerType === 'subscription' ? '#00502A' : '#475569',
+                          backgroundColor: user.customerType === 'new' ? '#F1F5F9' : user.customerType === 'subscription' ? '#F1F5F9' : '#F1F5F9',
                           padding: '3px 8px',
                           borderRadius: '8px'
                         }}>
@@ -1211,11 +1258,11 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                         </span>
                         {user.hasClaimedFreeSample ? (
                           <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#D97706', backgroundColor: '#FEF3C7', padding: '2px 6px', borderRadius: '6px' }}>
-                            🎁 Free Sample Claimed
+                            Free Sample Claimed
                           </span>
                         ) : (
-                          <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6B7280', backgroundColor: '#F3F4F6', padding: '2px 6px', borderRadius: '6px' }}>
-                            ⭕ Sample Not Claimed
+                          <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', backgroundColor: '#F3F4F6', padding: '2px 6px', borderRadius: '6px' }}>
+                            Sample Not Claimed
                           </span>
                         )}
                       </div>
@@ -1233,7 +1280,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                       <div style={{ fontSize: '0.84rem', color: '#374151' }}>
                         <span style={{ fontWeight: 600 }}>Returned: {user.emptyBottlesReturned || 0}</span>
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#6B7280' }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                         At Home: {user.bottlesAtHome || 0}
                       </div>
                     </td>
@@ -1243,8 +1290,8 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                       <span style={{
                         fontSize: '0.78rem',
                         fontWeight: 700,
-                        color: user.status === 'active' ? '#059669' : user.status === 'vacation' ? '#D97706' : user.status === 'skipped' ? '#2563EB' : '#6B7280',
-                        backgroundColor: user.status === 'active' ? '#DCFCE7' : user.status === 'vacation' ? '#FEF3C7' : user.status === 'skipped' ? '#DBEAFE' : '#F3F4F6',
+                        color: user.status === 'active' ? '#0A6B3C' : user.status === 'vacation' ? '#D97706' : user.status === 'skipped' ? '#00502A' : '#6B7280',
+                        backgroundColor: user.status === 'active' ? '#DCFCE7' : user.status === 'vacation' ? '#FEF3C7' : user.status === 'skipped' ? '#F1F5F9' : '#F3F4F6',
                         padding: '3px 10px',
                         borderRadius: '12px'
                       }}>
@@ -1268,7 +1315,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                             cursor: 'pointer'
                           }}
                         >
-                          View Details
+                          View
                         </button>
                         <button 
                           onClick={() => handleOpenDeleteCustomerModal(user.id, user.name)}
@@ -1293,7 +1340,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
               })}
               {paginatedUsers.length === 0 && (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: '#9CA3AF' }}>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: '#5B6475' }}>
                     No customer accounts match the selected filters.
                   </td>
                 </tr>
@@ -1411,20 +1458,20 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
             boxShadow: 'var(--shadow-lg)'
           }}>
             <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, marginBottom: '0.5rem' }}>+ Register New Customer Account</h3>
-            <p style={{ fontSize: '0.85rem', color: '#6B7280', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               Add a new subscriber account to the selected hub directory.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', textAlign: 'left' }}>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>FULL NAME</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>FULL NAME</label>
                 <input type="text" placeholder="e.g. Ramesh Kumar" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>MOBILE NUMBER</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>MOBILE NUMBER</label>
                 <input type="text" placeholder="+91 98765 43210" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B7280' }}>DELIVERY ADDRESS &amp; FLAT</label>
+                <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>DELIVERY ADDRESS &amp; FLAT</label>
                 <input type="text" placeholder="Flat 204, Green Heights, Hosur" style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid #E5E7EB', marginTop: '4px', outline: 'none' }} />
               </div>
               <div style={{ display: 'flex', gap: '0.85rem', marginTop: '1rem' }}>
@@ -1440,7 +1487,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                     setShowAddModal(false);
                     showToast("New customer account registered successfully!", "success");
                   }}
-                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', backgroundColor: '#047857', color: '#FFFFFF', border: 'none', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ flex: 1, padding: '0.75rem', borderRadius: '12px', backgroundColor: '#00502A', color: '#FFFFFF', border: 'none', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Save Account
                 </button>
@@ -1482,7 +1529,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
                 <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.2rem', margin: 0, color: '#111827' }}>
                   Delete Customer Profile
                 </h3>
-                <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: '2px 0 0 0' }}>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                   Permanent Account Removal
                 </p>
               </div>
@@ -1490,7 +1537,7 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
 
             <div style={{ backgroundColor: '#FEF2F2', padding: '1rem', borderRadius: '12px', border: '1px solid #FCA5A5', marginBottom: '1.25rem' }}>
               <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#991B1B' }}>
-                ⚠️ Warning: Deleting Customer "{deleteCustomerModal.name}"
+                Warning: Deleting Customer "{deleteCustomerModal.name}"
               </div>
               <div style={{ fontSize: '0.84rem', color: '#B91C1C', marginTop: '4px', lineHeight: '1.4' }}>
                 This will permanently delete the customer profile, saved addresses, and Firestore user document. This operation cannot be undone.
@@ -1499,10 +1546,10 @@ export default function CustomersPage({ targetCustomerId, onNavigateTab }: Custo
 
             {deleteCustCountdown > 0 ? (
               <div style={{ padding: '0.85rem', borderRadius: '12px', backgroundColor: '#FEF3C7', color: '#D97706', fontSize: '0.82rem', fontWeight: 600, textAlign: 'center', marginBottom: '1.25rem' }}>
-                ⏳ Delete action enabled in {deleteCustCountdown} seconds...
+                Delete action enabled in {deleteCustCountdown} seconds...
               </div>
             ) : (
-              <div style={{ padding: '0.85rem', borderRadius: '12px', backgroundColor: '#ECFDF5', color: '#047857', fontSize: '0.82rem', fontWeight: 600, textAlign: 'center', marginBottom: '1.25rem' }}>
+              <div style={{ padding: '0.85rem', borderRadius: '12px', backgroundColor: '#ECFDF5', color: '#00502A', fontSize: '0.82rem', fontWeight: 600, textAlign: 'center', marginBottom: '1.25rem' }}>
                 ✓ Safety countdown complete. You may proceed.
               </div>
             )}

@@ -67,31 +67,10 @@ export default function CommercialDashboardPage({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      {/* Top Banner Header */}
-      <div
-        style={{
-          background: 'linear-gradient(135deg, #166534 0%, #047857 100%)',
-          borderRadius: '20px',
-          padding: '1.75rem 2rem',
-          color: '#FFFFFF',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          boxShadow: '0 10px 25px rgba(22, 101, 52, 0.25)',
-        }}
-      >
-        <div>
-          <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', opacity: 0.9, fontWeight: 600 }}>
-            COMMERCIAL &amp; MARKETING CONSOLE • {hubName.toUpperCase()}
-          </div>
-          <h1 style={{ fontSize: '1.8rem', fontWeight: 700, margin: '4px 0 6px', fontFamily: "var(--font-body)" }}>
-            Sales, Profit &amp; Procurement Insights
-          </h1>
-          <p style={{ fontSize: '0.88rem', margin: 0, opacity: 0.9 }}>
-            Real-time analytics for product revenue, P&amp;L performance, farmer milk purchases, and WhatsApp campaigns.
-          </p>
+      {/* Hub line and shortcut */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+        <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#00502A', fontWeight: 600 }}>
+          {hubName}
         </div>
 
         <div style={{ display: 'flex', gap: '0.75rem' }}>
@@ -102,8 +81,8 @@ export default function CommercialDashboardPage({
               padding: '0.65rem 1.25rem',
               borderRadius: '12px',
               border: 'none',
-              backgroundColor: '#FFFFFF',
-              color: '#166534',
+              backgroundColor: '#00502A',
+              color: '#FFFFFF',
               fontSize: '0.85rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -119,7 +98,7 @@ export default function CommercialDashboardPage({
       </div>
 
       {/* KPI Cards Grid */}
-      <div
+      <div className="stat-row"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -137,7 +116,7 @@ export default function CommercialDashboardPage({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>TOTAL GROSS SALES</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>TOTAL GROSS SALES</span>
             <div style={{ backgroundColor: '#DCFCE7', color: '#166534', borderRadius: '10px', padding: '6px' }}>
               <DollarSign size={18} />
             </div>
@@ -162,15 +141,15 @@ export default function CommercialDashboardPage({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>ESTIMATED NET PROFIT</span>
-            <div style={{ backgroundColor: '#ECFDF5', color: '#059669', borderRadius: '10px', padding: '6px' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>ESTIMATED NET PROFIT</span>
+            <div style={{ backgroundColor: '#ECFDF5', color: '#0A6B3C', borderRadius: '10px', padding: '6px' }}>
               <TrendingUp size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#059669' }}>
+          <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#0A6B3C' }}>
             ₹{estimatedNetProfit.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.84rem', color: '#059669', marginTop: '6px', fontWeight: 600 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.84rem', color: '#0A6B3C', marginTop: '6px', fontWeight: 600 }}>
             <span>Net Margin: {totalGrossRevenue > 0 ? ((estimatedNetProfit / totalGrossRevenue) * 100).toFixed(1) : '0.0'}%</span>
           </div>
         </div>
@@ -186,7 +165,7 @@ export default function CommercialDashboardPage({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>FARMER MILK PROCURED</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>FARMER MILK PROCURED</span>
             <div style={{ backgroundColor: '#FEF3C7', color: '#D97706', borderRadius: '10px', padding: '6px' }}>
               <Milk size={18} />
             </div>
@@ -210,7 +189,7 @@ export default function CommercialDashboardPage({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B' }}>WHATSAPP BROADCASTS</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>WHATSAPP BROADCASTS</span>
             <div style={{ backgroundColor: '#DCFCE7', color: '#166534', borderRadius: '10px', padding: '6px' }}>
               <MessageSquare size={18} />
             </div>
@@ -243,10 +222,10 @@ export default function CommercialDashboardPage({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {[
               { id: 'profit-loss', title: 'Profit & Loss Statement', sub: 'Revenue, direct costs, net margins & operating expenses', icon: TrendingUp, color: '#166534', bg: '#DCFCE7' },
-              { id: 'sales-detail', title: 'Sales Reports & Ledgers', sub: 'Itemized sales, summary reports, customer ledgers & leaves', icon: FileText, color: '#2563EB', bg: '#DBEAFE' },
+              { id: 'sales-detail', title: 'Sales Reports & Ledgers', sub: 'Itemized sales, summary reports, customer ledgers & leaves', icon: FileText, color: '#00502A', bg: '#F1F5F9' },
               { id: 'farmers', title: 'Farmer Milk Procurement', sub: 'Sellers directory, fat/SNF rate charts & milk purchase logs', icon: Milk, color: '#D97706', bg: '#FEF3C7' },
-              { id: 'counter-sales', title: 'Counter POS & Demand Load', sub: 'Direct store billing, route loading sheets & sales requirements', icon: ShoppingBag, color: '#9333EA', bg: '#F3E8FF' },
-              { id: 'whatsapp-campaigns', title: 'WhatsApp Marketing & Alerts', sub: 'Promotional campaigns, automated reminders & customer cohorts', icon: MessageSquare, color: '#059669', bg: '#ECFDF5' },
+              { id: 'counter-sales', title: 'Counter POS & Demand Load', sub: 'Direct store billing, route loading sheets & sales requirements', icon: ShoppingBag, color: '#00502A', bg: '#F1F5F9' },
+              { id: 'whatsapp-campaigns', title: 'WhatsApp Marketing & Alerts', sub: 'Promotional campaigns, automated reminders & customer cohorts', icon: MessageSquare, color: '#0A6B3C', bg: '#ECFDF5' },
             ].map((item) => {
               const IconComp = item.icon;
               return (
@@ -271,10 +250,10 @@ export default function CommercialDashboardPage({
                     </div>
                     <div>
                       <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#1E293B' }}>{item.title}</div>
-                      <div style={{ fontSize: '0.84rem', color: '#64748B' }}>{item.sub}</div>
+                      <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{item.sub}</div>
                     </div>
                   </div>
-                  <ArrowUpRight size={18} style={{ color: '#94A3B8' }} />
+                  <ArrowUpRight size={18} style={{ color: '#5B6475' }} />
                 </div>
               );
             })}
@@ -306,7 +285,7 @@ export default function CommercialDashboardPage({
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             {topProducts.length === 0 && (
-              <div style={{ fontSize: '0.82rem', color: '#64748B', padding: '0.75rem 0' }}>No closed days this month yet. Press "Close day" on Today's Deliveries after each delivery day.</div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', padding: '0.75rem 0' }}>No closed days this month yet. Press "Close day" on Regular Deliveries after each delivery day.</div>
             )}
             {topProducts.map((prod, idx) => {
               const estShare = prod.qty;
@@ -318,14 +297,14 @@ export default function CommercialDashboardPage({
                     </div>
                     <div>
                       <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1E293B' }}>{prod.name}</div>
-                      <div style={{ fontSize: '0.82rem', color: '#64748B' }}>₹{(prod.qty ? prod.value / prod.qty / 100 : 0).toFixed(2)} per {prod.unit || 'pack'}</div>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>₹{(prod.qty ? prod.value / prod.qty / 100 : 0).toFixed(2)} per {prod.unit || 'pack'}</div>
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#166534' }}>
                       ₹{(prod.value / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.78rem', color: '#0A6B3C', fontWeight: 600 }}>
                       {estShare} units sold
                     </div>
                   </div>

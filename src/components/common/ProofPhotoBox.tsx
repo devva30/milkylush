@@ -30,7 +30,7 @@ export function ProofPhotoBox({ hubId, deliveryId, hasProofPhoto, riderNote, onZ
       {url ? (
         <img src={url} alt="Doorstep delivery proof" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       ) : (
-        <div style={{ color: '#6B7280', fontSize: '0.85rem', fontWeight: 600, textAlign: 'center', padding: 16 }}>
+        <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600, textAlign: 'center', padding: 16 }}>
           {photo.loading && hasProofPhoto ? 'Loading photo…' : hasProofPhoto ? 'Photo deleted (older than 30 days)' : 'No doorstep photo for this delivery'}
         </div>
       )}

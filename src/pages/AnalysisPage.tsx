@@ -80,10 +80,10 @@ export default function AnalysisPage({
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+          <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.5rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
             Analysis &amp; Operational Insights
           </h2>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+          <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
             Financial performance &amp; fulfillment metrics for <strong>{isHosur ? 'Hosur Central Hub' : 'Bangalore Electronic City Hub'}</strong> ({metrics.periodLabel}).
           </p>
         </div>
@@ -112,7 +112,7 @@ export default function AnalysisPage({
       </div>
 
       {/* Metric Cards */}
-      <div className="metrics-grid-4">
+      <div className="stat-row metrics-grid-4">
         <div className="metric-card-clean">
           <div>
             <div className="metric-label">{metrics.periodLabel.toUpperCase()} REVENUE</div>
@@ -130,7 +130,7 @@ export default function AnalysisPage({
             <div className="metric-val">{metrics.ordersCount}</div>
             <div className="metric-trend up">▲ Fulfilled Drops</div>
           </div>
-          <div className="metric-icon-bg" style={{ backgroundColor: '#DBEAFE', color: '#2563EB' }}>
+          <div className="metric-icon-bg" style={{ backgroundColor: '#F1F5F9', color: '#00502A' }}>
             <TrendingUp size={20} />
           </div>
         </div>
@@ -201,7 +201,7 @@ export default function AnalysisPage({
                 Live products &amp; category breakdown for {isHosur ? 'Hosur' : 'Bangalore'}
               </p>
             </div>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '12px' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#00502A', backgroundColor: '#ECFDF5', padding: '3px 10px', borderRadius: '12px' }}>
               {totalProducts} {totalProducts === 1 ? 'Product' : 'Products'} Live
             </span>
           </div>
@@ -222,7 +222,7 @@ export default function AnalysisPage({
                     color: 'var(--text-main)',
                   }}
                 >
-                  {cat}: <strong style={{ color: '#047857' }}>{count}</strong> ({Math.round((count / Math.max(1, totalProducts)) * 100)}%)
+                  {cat}: <strong style={{ color: '#00502A' }}>{count}</strong> ({Math.round((count / Math.max(1, totalProducts)) * 100)}%)
                 </span>
               ))}
             </div>
@@ -267,7 +267,7 @@ export default function AnalysisPage({
                       </div>
                     </div>
                   </div>
-                  <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#047857', whiteSpace: 'nowrap', marginLeft: '8px' }}>
+                  <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#00502A', whiteSpace: 'nowrap', marginLeft: '8px' }}>
                     ₹{p.price} / {p.unit || 'unit'}
                   </span>
                 </div>
@@ -285,7 +285,7 @@ export default function AnalysisPage({
         <div className="card-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
           <div>
             <h4 style={{ fontFamily: 'var(--font-title)', fontSize: '1.05rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
-              🎁 Prepaid Subscription Packages (Customer App Checkout)
+              Prepaid Subscription Packages (Customer App Checkout)
             </h4>
             <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
               Offered in Customer Mobile App Checkout across all Hubs
@@ -298,27 +298,27 @@ export default function AnalysisPage({
                 <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-main)' }}>15 Days Pack</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{plan15Count} Subscriptions Active · Standard Plan</div>
               </div>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748B', backgroundColor: '#F1F5F9', padding: '3px 8px', borderRadius: '8px' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-muted)', backgroundColor: '#F1F5F9', padding: '3px 8px', borderRadius: '8px' }}>
                 0% OFF
               </span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #A7F3D0', backgroundColor: '#ECFDF5' }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#047857' }}>30 Days Gold Plan ⭐</div>
-                <div style={{ fontSize: '0.8rem', color: '#059669' }}>{plan30Count} Subscriptions Active · Most Popular App Selection</div>
+                <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#00502A' }}>30 Days Gold Plan ⭐</div>
+                <div style={{ fontSize: '0.8rem', color: '#0A6B3C' }}>{plan30Count} Subscriptions Active · Most Popular App Selection</div>
               </div>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#047857', padding: '3px 8px', borderRadius: '8px' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#00502A', padding: '3px 8px', borderRadius: '8px' }}>
                 10% OFF
               </span>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #BFDBFE', backgroundColor: '#EFF6FF' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #E2E8F0', backgroundColor: '#F1F5F9' }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1E40AF' }}>90 Days Elite Plan 🚀</div>
-                <div style={{ fontSize: '0.8rem', color: '#2563EB' }}>{plan90Count} Subscriptions Active · Maximum Savings Pack</div>
+                <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#334155' }}>90 Days Elite Plan 🚀</div>
+                <div style={{ fontSize: '0.8rem', color: '#00502A' }}>{plan90Count} Subscriptions Active · Maximum Savings Pack</div>
               </div>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#2563EB', padding: '3px 8px', borderRadius: '8px' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF', backgroundColor: '#00502A', padding: '3px 8px', borderRadius: '8px' }}>
                 15% OFF
               </span>
             </div>
@@ -329,7 +329,7 @@ export default function AnalysisPage({
         <div className="card-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
           <div>
             <h4 style={{ fontFamily: 'var(--font-title)', fontSize: '1.05rem', fontWeight: 700, margin: 0, color: 'var(--text-main)' }}>
-              📈 Subscription Renewal Projection (Real-Time)
+              Subscription Renewal Projection (Real-Time)
             </h4>
             <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
               Forecasted recurring renewals &amp; upfront cashflow inflow
@@ -339,23 +339,23 @@ export default function AnalysisPage({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
               <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Next 7 Days Renewals</span>
-              <span style={{ fontWeight: 700, color: '#047857' }}>{est7DayRenewals} Plans (Est. ₹{est7DayValue.toLocaleString('en-IN')})</span>
+              <span style={{ fontWeight: 700, color: '#00502A' }}>{est7DayRenewals} Plans (Est. ₹{est7DayValue.toLocaleString('en-IN')})</span>
             </div>
             <div style={{ width: '100%', height: '8px', backgroundColor: 'var(--bg-main)', borderRadius: '4px', overflow: 'hidden' }}>
-              <div style={{ width: `${Math.min(100, Math.max(15, (est7DayRenewals / Math.max(1, totalActiveSubs)) * 100))}%`, height: '100%', backgroundColor: '#047857' }} />
+              <div style={{ width: `${Math.min(100, Math.max(15, (est7DayRenewals / Math.max(1, totalActiveSubs)) * 100))}%`, height: '100%', backgroundColor: '#00502A' }} />
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
               <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Next 15 Days Renewals</span>
-              <span style={{ fontWeight: 700, color: '#0284C7' }}>{est15DayRenewals} Plans (Est. ₹{est15DayValue.toLocaleString('en-IN')})</span>
+              <span style={{ fontWeight: 700, color: '#00502A' }}>{est15DayRenewals} Plans (Est. ₹{est15DayValue.toLocaleString('en-IN')})</span>
             </div>
             <div style={{ width: '100%', height: '8px', backgroundColor: 'var(--bg-main)', borderRadius: '4px', overflow: 'hidden' }}>
-              <div style={{ width: `${Math.min(100, Math.max(30, (est15DayRenewals / Math.max(1, totalActiveSubs)) * 100))}%`, height: '100%', backgroundColor: '#0284C7' }} />
+              <div style={{ width: `${Math.min(100, Math.max(30, (est15DayRenewals / Math.max(1, totalActiveSubs)) * 100))}%`, height: '100%', backgroundColor: '#00502A' }} />
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
               <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Next 30 Days Renewals</span>
-              <span style={{ fontWeight: 700, color: '#9333EA' }}>{est30DayRenewals} Plans (Est. ₹{est30DayValue.toLocaleString('en-IN')})</span>
+              <span style={{ fontWeight: 700, color: '#00502A' }}>{est30DayRenewals} Plans (Est. ₹{est30DayValue.toLocaleString('en-IN')})</span>
             </div>
           </div>
         </div>

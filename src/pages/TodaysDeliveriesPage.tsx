@@ -11,6 +11,7 @@ import {
 } from '../data/deliveries';
 import { DateFilter, todayRange, type DateRange } from '../components/common/DateFilter';
 import { DataState } from '../components/common/DataState';
+import { StatusTabs } from '../components/common/StatusTabs';
 
 
 import FulfillmentSheetView from '../components/common/FulfillmentSheetView';
@@ -18,8 +19,8 @@ import { formatAddressDetails } from '../utils/addressFormatter';
 
 // Status view for the day's list: pending = not yet done, cancelled = not delivered
 // (cancelled, failed or skipped).
-type StatusView = 'all' | 'pending' | 'delivered' | 'cancelled';
-const statusGroup = (s: string): Exclude<StatusView, 'all'> =>
+type StatusView = 'pending' | 'delivered' | 'cancelled';
+const statusGroup = (s: string): StatusView =>
   s === 'delivered' ? 'delivered' : (s === 'cancelled' || s === 'failed' || s === 'skipped') ? 'cancelled' : 'pending';
 
 interface TodaysDeliveriesPageProps {
@@ -49,7 +50,7 @@ export default function TodaysDeliveriesPage({
 }: TodaysDeliveriesPageProps) {
   const [filterType, setFilterType] = useState<string>('all');
   const [driverView, setDriverView] = useState<string>('all');
-  const [statusView, setStatusView] = useState<StatusView>('all');
+  const [statusView, setStatusView] = useState<StatusView>('pending');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedFulfillmentOrder, setSelectedFulfillmentOrder] = useState<Order | null>(null);
   const [cancellationReason, setCancellationReason] = useState<string>('');
@@ -185,14 +186,14 @@ export default function TodaysDeliveriesPage({
   const oneTimeScheduledCount = activeOrdersList.filter((o) => !o.isSubscriptionDelivery && o.orderType !== 'subscription').length;
 
   const statusCounts = useMemo(() => {
-    const c = { all: activeOrdersList.length, pending: 0, delivered: 0, cancelled: 0 };
+    const c = { pending: 0, delivered: 0, cancelled: 0 };
     activeOrdersList.forEach((o) => { c[statusGroup(o.status as string)]++; });
     return c;
   }, [activeOrdersList]);
 
   const filteredOrders = useMemo(() => {
     return activeOrdersList.filter((o) => {
-      if (statusView !== 'all' && statusGroup(o.status as string) !== statusView) return false;
+      if (statusGroup(o.status as string) !== statusView) return false;
       const u = users.find((usr) => usr.id === o.userId);
       const { phone, email } = detailsOf(o);
       const matchesSearch =
@@ -304,14 +305,14 @@ export default function TodaysDeliveriesPage({
       <DataState loading={deliveriesQuery.loading} error={deliveriesQuery.error} onRetry={deliveriesQuery.retry} loadingLabel="Loading deliveries…">
 
       {/* Top 3 Summary Cards - COMPACT SLEEK SIZE */}
-      <div className="dl-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+      <div className="stat-row dl-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
         
         {/* Card 1: TODAY'S SCHEDULED DELIVERIES */}
         <div style={{
           backgroundColor: 'var(--bg-card)',
           borderRadius: '14px',
           padding: '0.85rem 1.15rem',
-          borderLeft: '4px solid #047857',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid var(--border-color)',
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)',
@@ -333,7 +334,7 @@ export default function TodaysDeliveriesPage({
           backgroundColor: 'var(--bg-card)',
           borderRadius: '14px',
           padding: '0.85rem 1.15rem',
-          borderLeft: '4px solid #0284C7',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid var(--border-color)',
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)',
@@ -342,7 +343,7 @@ export default function TodaysDeliveriesPage({
           <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             SUBSCRIPTION SCHEDULED
           </div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#0284C7', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
+          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#00502A', margin: '0.15rem 0 0.05rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {subScheduledCount}
           </div>
           <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
@@ -355,7 +356,7 @@ export default function TodaysDeliveriesPage({
           backgroundColor: 'var(--bg-card)',
           borderRadius: '14px',
           padding: '0.85rem 1.15rem',
-          borderLeft: '4px solid #D97706',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid var(--border-color)',
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)',
@@ -377,7 +378,7 @@ export default function TodaysDeliveriesPage({
           backgroundColor: 'var(--bg-card)',
           borderRadius: '14px',
           padding: '0.85rem 1.15rem',
-          borderLeft: '4px solid #7C3AED',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid var(--border-color)',
           borderRight: '1px solid var(--border-color)',
           borderBottom: '1px solid var(--border-color)',
@@ -386,7 +387,7 @@ export default function TodaysDeliveriesPage({
           <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             TOTAL MILK {isToday ? 'TODAY' : formatDay(date).toUpperCase()}
           </div>
-          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#7C3AED', margin: '0.15rem 0 0.35rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
+          <div style={{ fontSize: '1.65rem', fontWeight: 700, color: '#00502A', margin: '0.15rem 0 0.35rem 0', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {Number(milk.litres.toFixed(2))} L
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', borderTop: '1px solid var(--border-color)', paddingTop: '0.35rem' }}>
@@ -403,6 +404,18 @@ export default function TodaysDeliveriesPage({
 
       {/* Main Delivery Pipeline Card */}
       <div style={{ padding: 0 }}>
+
+        <div style={{ marginBottom: '0.85rem' }}>
+          <StatusTabs<StatusView>
+            active={statusView}
+            onChange={(v) => { setStatusView(v); setCurrentPage(1); }}
+            tabs={[
+              { id: 'pending', label: 'Pending', count: statusCounts.pending },
+              { id: 'delivered', label: 'Completed', count: statusCounts.delivered },
+              { id: 'cancelled', label: 'Cancelled', count: statusCounts.cancelled },
+            ]}
+          />
+        </div>
         
         {/* Header & Filter Bar */}
         <div style={{
@@ -443,16 +456,6 @@ export default function TodaysDeliveriesPage({
 
           {([
             {
-              id: 'status-filter', label: 'Status', value: statusView as string,
-              onChange: (v: string) => setStatusView(v as StatusView),
-              options: [
-                ['all', `All deliveries (${statusCounts.all})`],
-                ['pending', `Pending (${statusCounts.pending})`],
-                ['delivered', `Delivered (${statusCounts.delivered})`],
-                ['cancelled', `Cancelled (${statusCounts.cancelled})`],
-              ],
-            },
-            {
               id: 'type-filter', label: 'Order type', value: filterType, onChange: (v: string) => setFilterType(v),
               options: [['all', 'All types'], ['subscriptions', 'Subscriptions'], ['onetime', 'One-time']],
             },
@@ -470,7 +473,7 @@ export default function TodaysDeliveriesPage({
               style={{
                 padding: '0.42rem 0.6rem',
                 borderRadius: '8px',
-                border: f.value === 'all' ? '1px solid var(--border-color)' : '1px solid #047857',
+                border: f.value === 'all' ? '1px solid var(--border-color)' : '1px solid #00502A',
                 backgroundColor: f.value === 'all' ? 'var(--bg-main)' : 'var(--nav-active-bg)',
                 color: 'var(--text-main)',
                 fontWeight: 600,
@@ -490,7 +493,7 @@ export default function TodaysDeliveriesPage({
                 style={{
                   padding: '0.38rem 0.75rem',
                   borderRadius: '8px',
-                  backgroundColor: '#047857',
+                  backgroundColor: '#00502A',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,
@@ -525,7 +528,7 @@ export default function TodaysDeliveriesPage({
 
         {/* Table matching Screenshot 1 */}
         <div className="table-container dl-table-wrap" style={{ border: 'none', borderRadius: 0, overflowX: 'auto', backgroundColor: 'transparent' }}>
-          <table className="admin-table deliveries-table flat-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <table className="admin-table deliveries-table flat-table person-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--bg-main)' }}>
                 <th style={{ padding: '0.75rem 0.85rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>CUSTOMER</th>
@@ -598,7 +601,7 @@ export default function TodaysDeliveriesPage({
                                 <CalendarDays size={12} style={{ flexShrink: 0 }} />
                                 <span>Started {plan ? formatDay(plan.startDate) : waiting}</span>
                                 {plan && (
-                                  <span style={{ padding: '1px 8px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 600, backgroundColor: endingSoon ? '#FEF3C7' : '#ECFDF5', color: endingSoon ? '#92400E' : '#065F46' }}>
+                                  <span style={{ padding: '1px 8px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 600, backgroundColor: endingSoon ? '#FEF3C7' : '#ECFDF5', color: endingSoon ? '#92400E' : '#00421F' }}>
                                     {left}
                                   </span>
                                 )}
@@ -643,7 +646,7 @@ export default function TodaysDeliveriesPage({
                       <span
                         style={{
                           backgroundColor: isSub ? '#ECFDF5' : '#FEF3C7',
-                          color: isSub ? '#047857' : '#D97706',
+                          color: isSub ? '#00502A' : '#D97706',
                           border: isSub ? '1px solid #A7F3D0' : '1px solid #FDE68A',
                           padding: '3px 9px',
                           borderRadius: '8px',
@@ -693,9 +696,9 @@ export default function TodaysDeliveriesPage({
                     <td style={{ verticalAlign: 'top', padding: '0.85rem 0.85rem' }}>
                       <span
                         style={{
-                          backgroundColor: o.status === 'delivered' ? '#ECFDF5' : o.status === 'outForDelivery' ? '#FFFBEB' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '#FEF2F2' : '#EFF6FF',
-                          color: o.status === 'delivered' ? '#065F46' : o.status === 'outForDelivery' ? '#92400E' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '#991B1B' : '#1E40AF',
-                          border: o.status === 'delivered' ? '1px solid #A7F3D0' : o.status === 'outForDelivery' ? '1px solid #FDE68A' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '1px solid #FECACA' : '1px solid #BFDBFE',
+                          backgroundColor: o.status === 'delivered' ? '#ECFDF5' : o.status === 'outForDelivery' ? '#FFFBEB' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '#FEF2F2' : '#F1F5F9',
+                          color: o.status === 'delivered' ? '#00421F' : o.status === 'outForDelivery' ? '#92400E' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '#991B1B' : '#334155',
+                          border: o.status === 'delivered' ? '1px solid #A7F3D0' : o.status === 'outForDelivery' ? '1px solid #FDE68A' : ['cancelled', 'skipped', 'failed'].includes(o.status as string) ? '1px solid #FECACA' : '1px solid #E2E8F0',
                           whiteSpace: 'nowrap',
                           padding: '4px 10px',
                           borderRadius: '12px',
@@ -740,11 +743,11 @@ export default function TodaysDeliveriesPage({
                         width: '38px',
                         height: '38px',
                         border: '3.5px solid #E5E7EB',
-                        borderTop: '3.5px solid #047857',
+                        borderTop: '3.5px solid #00502A',
                         borderRadius: '50%',
                         animation: 'spinToday 0.8s linear infinite'
                       }} />
-                      <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#047857' }}>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#00502A' }}>
                         Syncing &amp; Fetching Today's Live Deliveries...
                       </div>
                       <style>{`@keyframes spinToday { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
@@ -754,7 +757,9 @@ export default function TodaysDeliveriesPage({
               ) : paginatedOrders.length === 0 ? (
                 <tr>
                   <td colSpan={6} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)' }}>
-                    No delivery records for {dayLabel} matching the filters. If none were generated yet, press "Generate deliveries" above.
+                    {totalTodayCount === 0
+                      ? `No delivery records for ${dayLabel}. If none were generated yet, press "Generate deliveries" above.`
+                      : `No ${statusView === 'delivered' ? 'completed' : statusView} deliveries for ${dayLabel} matching the filters.`}
                   </td>
                 </tr>
               ) : null}

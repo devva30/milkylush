@@ -401,7 +401,7 @@ const getCalendarDayStatus = (
   if (!start || key < start || (end && key > end)) return { isScheduled: false, status: 'offDay', label: '-' };
 
   if (String(plan.status || '').toLowerCase() === 'cancelled') {
-    return { isScheduled: false, status: 'exception', label: '❌ Plan Cancelled', reason: plan.cancellationReason || 'Cancelled plan' };
+    return { isScheduled: false, status: 'exception', label: 'Plan Cancelled', reason: plan.cancellationReason || 'Cancelled plan' };
   }
 
   const reasons = plan.pausedDateReasons || {};
@@ -414,7 +414,7 @@ const getCalendarDayStatus = (
 
   const vs = String(plan.vacationStart || '').slice(0, 10);
   const ve = String(plan.vacationEnd || '').slice(0, 10);
-  if (vs && ve && key >= vs && key <= ve) return { isScheduled: false, status: 'vacation', label: '🏖️ Vacation' };
+  if (vs && ve && key >= vs && key <= ve) return { isScheduled: false, status: 'vacation', label: 'Vacation' };
 
   const freq = String(plan.frequency || 'daily').toLowerCase();
   let due = true;
@@ -1290,7 +1290,7 @@ export default function SubscriptionsPage({
                 height: '40px',
                 borderRadius: '50%',
                 border: '1px solid #E5E7EB',
-                backgroundColor: '#F9FAFB',
+                backgroundColor: '#F8FAFC',
                 color: '#111827',
                 display: 'flex',
                 alignItems: 'center',
@@ -1301,13 +1301,13 @@ export default function SubscriptionsPage({
               <ArrowLeft size={18} />
             </button>
             <div>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#00502A', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
                 CUSTOMER SUBSCRIPTION &amp; SCHEDULE PORTAL
               </div>
               <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.4rem', fontWeight: 700, margin: 0, color: '#111827' }}>
                 {cust.name}
               </h2>
-              <div style={{ fontSize: '0.8rem', color: '#6B7280', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                 Assigned Hub: <strong>{hubCodeName}</strong>
               </div>
             </div>
@@ -1318,7 +1318,7 @@ export default function SubscriptionsPage({
             style={{
               padding: '0.55rem 1.15rem',
               borderRadius: '10px',
-              backgroundColor: '#047857',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               border: 'none',
               fontWeight: 600,
@@ -1340,7 +1340,7 @@ export default function SubscriptionsPage({
               width: '52px',
               height: '52px',
               borderRadius: '50%',
-              backgroundColor: '#047857',
+              backgroundColor: '#00502A',
               color: '#FFFFFF',
               display: 'flex',
               alignItems: 'center',
@@ -1354,10 +1354,10 @@ export default function SubscriptionsPage({
               <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.2rem', fontWeight: 700, margin: 0, color: '#111827' }}>
                 {cust.name || 'Customer'}
               </h3>
-              <div style={{ fontSize: '0.82rem', color: '#4B5563', marginTop: '3px', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <span><Phone size={14} style={{ display: 'inline', verticalAlign: 'middle', color: '#047857' }} /> {cust.phone || 'N/A'}</span>
-                <span><Mail size={14} style={{ display: 'inline', verticalAlign: 'middle', color: '#047857' }} /> {cust.email || 'N/A'}</span>
-                <span><MapPin size={14} style={{ display: 'inline', verticalAlign: 'middle', color: '#047857' }} /> {cust.address || 'N/A'}</span>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '3px', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                <span><Phone size={14} style={{ display: 'inline', verticalAlign: 'middle', color: '#00502A' }} /> {cust.phone || 'N/A'}</span>
+                <span><Mail size={14} style={{ display: 'inline', verticalAlign: 'middle', color: '#00502A' }} /> {cust.email || 'N/A'}</span>
+                <span><MapPin size={14} style={{ display: 'inline', verticalAlign: 'middle', color: '#00502A' }} /> {cust.address || 'N/A'}</span>
               </div>
             </div>
           </div>
@@ -1368,7 +1368,7 @@ export default function SubscriptionsPage({
             fontWeight: 700,
             fontSize: '0.84rem',
             backgroundColor: cust.status === 'On Vacation' ? '#FEF3C7' : '#DCFCE7',
-            color: cust.status === 'On Vacation' ? '#D97706' : '#059669'
+            color: cust.status === 'On Vacation' ? '#D97706' : '#0A6B3C'
           }}>
             STATUS: {(cust.status || 'Active Delivery').toUpperCase()}
           </span>
@@ -1381,7 +1381,7 @@ export default function SubscriptionsPage({
             {/* Plan Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ backgroundColor: '#ECFDF5', color: '#047857', padding: '4px 10px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700 }}>
+                <span style={{ backgroundColor: '#ECFDF5', color: '#00502A', padding: '4px 10px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700 }}>
                   Plan #{idx + 1}
                 </span>
                 <h3 style={{ fontFamily: 'var(--font-title)', fontSize: '1.2rem', fontWeight: 700, margin: 0, color: '#111827' }}>
@@ -1395,7 +1395,7 @@ export default function SubscriptionsPage({
                     <>
                       <span style={{
                         backgroundColor: isCancelled ? '#FEF2F2' : '#ECFDF5',
-                        color: isCancelled ? '#DC2626' : '#059669',
+                        color: isCancelled ? '#DC2626' : '#0A6B3C',
                         padding: '4px 12px',
                         borderRadius: '12px',
                         fontSize: '0.8rem',
@@ -1411,7 +1411,7 @@ export default function SubscriptionsPage({
                             padding: '0.45rem 0.9rem',
                             borderRadius: '8px',
                             backgroundColor: '#ECFDF5',
-                            color: '#047857',
+                            color: '#00502A',
                             border: '1px solid #A7F3D0',
                             fontWeight: 600,
                             fontSize: '0.8rem',
@@ -1450,7 +1450,7 @@ export default function SubscriptionsPage({
                             padding: '0.45rem 0.9rem',
                             borderRadius: '8px',
                             backgroundColor: '#ECFDF5',
-                            color: '#047857',
+                            color: '#00502A',
                             border: '1px solid #A7F3D0',
                             fontWeight: 600,
                             fontSize: '0.8rem',
@@ -1484,7 +1484,7 @@ export default function SubscriptionsPage({
                   />
                   <button
                     onClick={() => handleMarkPaid(plan)}
-                    style={{ padding: '0.5rem 0.9rem', borderRadius: '8px', backgroundColor: '#047857', color: '#FFFFFF', border: 'none', fontWeight: 600, fontSize: '0.84rem', cursor: 'pointer' }}
+                    style={{ padding: '0.5rem 0.9rem', borderRadius: '8px', backgroundColor: '#00502A', color: '#FFFFFF', border: 'none', fontWeight: 600, fontSize: '0.84rem', cursor: 'pointer' }}
                   >
                     Mark as paid &amp; activate
                   </button>
@@ -1507,7 +1507,7 @@ export default function SubscriptionsPage({
 
             {/* Plan Specs Grid */}
             <div style={{
-              backgroundColor: '#F9FAFB',
+              backgroundColor: '#F8FAFC',
               borderRadius: '12px',
               padding: '1rem',
               display: 'grid',
@@ -1517,43 +1517,43 @@ export default function SubscriptionsPage({
               border: '1px solid #F3F4F6'
             }}>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>DAILY DROP QTY</div>
-                <div style={{ fontWeight: 700, color: '#047857', marginTop: '2px', fontSize: '0.95rem' }}>{plan.dailyQty} Unit(s)</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>DAILY DROP QTY</div>
+                <div style={{ fontWeight: 700, color: '#00502A', marginTop: '2px', fontSize: '0.95rem' }}>{plan.dailyQty} Unit(s)</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>DAILY RATE</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>DAILY RATE</div>
                 <div style={{ fontWeight: 700, color: '#111827', marginTop: '2px', fontSize: '0.95rem' }}>₹{plan.dailyRate}/day</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>FREQUENCY</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>FREQUENCY</div>
                 <div style={{ fontWeight: 700, color: '#111827', marginTop: '2px' }}>{plan.frequency}</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>DELIVERY TIMING</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>DELIVERY TIMING</div>
                 <div style={{ fontWeight: 700, color: '#111827', marginTop: '2px' }}>{plan.timing}</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>PACKAGE DURATION</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>PACKAGE DURATION</div>
                 <div style={{ fontWeight: 700, color: '#111827', marginTop: '2px' }}>{plan.duration}</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>SUBSCRIBED TIME</div>
-                <div style={{ fontWeight: 700, color: '#047857', marginTop: '2px', fontSize: '0.85rem' }}>{formatSubscribedTime(plan)}</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>SUBSCRIBED TIME</div>
+                <div style={{ fontWeight: 700, color: '#00502A', marginTop: '2px', fontSize: '0.85rem' }}>{formatSubscribedTime(plan)}</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>START DATE</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>START DATE</div>
                 <div style={{ fontWeight: 700, color: '#111827', marginTop: '2px' }}>{formatDateLabel(plan.startDate)}</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>ESTIMATED END DATE</div>
-                <div style={{ fontWeight: 700, color: '#047857', marginTop: '2px' }}>{plan.calculatedEndDate}</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>ESTIMATED END DATE</div>
+                <div style={{ fontWeight: 700, color: '#00502A', marginTop: '2px' }}>{plan.calculatedEndDate}</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>PREPAID PAID</div>
-                <div style={{ fontWeight: 700, color: '#047857', marginTop: '2px' }}>₹{plan.prepaidPaid?.toLocaleString('en-IN')}</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>PREPAID PAID</div>
+                <div style={{ fontWeight: 700, color: '#00502A', marginTop: '2px' }}>₹{plan.prepaidPaid?.toLocaleString('en-IN')}</div>
               </div>
               <div>
-                <div style={{ color: '#6B7280', fontSize: '0.78rem', fontWeight: 600 }}>SKIPPED DROPS</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 600 }}>SKIPPED DROPS</div>
                 <div style={{ fontWeight: 700, color: plan.pausedDates?.length > 0 ? '#D97706' : '#6B7280', marginTop: '2px' }}>
                   {plan.pausedDates?.length || 0} Drop(s) {plan.pausedDates?.length > 0 ? '(Auto-Extended)' : ''}
                 </div>
@@ -1566,7 +1566,7 @@ export default function SubscriptionsPage({
               {/* Calendar Month Navigation Controls */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
                 <h4 style={{ fontFamily: 'var(--font-title)', fontSize: '1.05rem', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px', color: '#111827' }}>
-                  <CalendarIcon size={18} style={{ color: '#047857' }} /> Delivery Schedule &amp; Vacation Calendar
+                  <CalendarIcon size={18} style={{ color: '#00502A' }} /> Delivery Schedule &amp; Vacation Calendar
                 </h4>
 
                 {/* Dynamic Month Selector Buttons */}
@@ -1587,7 +1587,7 @@ export default function SubscriptionsPage({
                         padding: '0.4rem 0.85rem',
                         borderRadius: '8px',
                         border: 'none',
-                        backgroundColor: calendarMonthIndex === m.monthIndex && calendarYear === m.year ? '#047857' : '#F3F4F6',
+                        backgroundColor: calendarMonthIndex === m.monthIndex && calendarYear === m.year ? '#00502A' : '#F3F4F6',
                         color: calendarMonthIndex === m.monthIndex && calendarYear === m.year ? '#FFFFFF' : '#374151',
                         fontWeight: 600,
                         fontSize: '0.84rem',
@@ -1615,12 +1615,12 @@ export default function SubscriptionsPage({
               <div style={{ border: '1px solid #E5E7EB', borderRadius: '14px', padding: '1.25rem', backgroundColor: '#FFFFFF' }}>
                 
                 <div style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '1rem', color: '#111827', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span>🗓️ {MONTH_NAMES[calendarMonthIndex]} {calendarYear}</span>
-                  <span style={{ fontSize: '0.84rem', color: '#6B7280', fontWeight: 600 }}>💡 Click any date tile to set delivery exception, skip date, or active status</span>
+                  <span>{MONTH_NAMES[calendarMonthIndex]} {calendarYear}</span>
+                  <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)', fontWeight: 600 }}>Click any date tile to set delivery exception, skip date, or active status</span>
                 </div>
 
                 {/* Day Headers */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px', textAlign: 'center', fontWeight: 700, fontSize: '0.8rem', color: '#6B7280', marginBottom: '8px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px', textAlign: 'center', fontWeight: 700, fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '8px' }}>
                   <div>SUN</div>
                   <div>MON</div>
                   <div>TUE</div>
@@ -1635,7 +1635,7 @@ export default function SubscriptionsPage({
                   
                   {/* Empty Day Offset Boxes */}
                   {Array.from({ length: monthFirstDayOfWeek }).map((_, emptyIdx) => (
-                    <div key={`empty_${emptyIdx}`} style={{ height: '62px', backgroundColor: '#F9FAFB', borderRadius: '10px', border: '1px dashed #E5E7EB' }}></div>
+                    <div key={`empty_${emptyIdx}`} style={{ height: '62px', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px dashed #E5E7EB' }}></div>
                   ))}
 
                   {/* Days 1 to daysInSelectedMonth */}
@@ -1692,7 +1692,7 @@ export default function SubscriptionsPage({
                             : isVac
                             ? '#FEF3C7'
                             : isOff
-                            ? '#F9FAFB'
+                            ? '#F8FAFC'
                             : '#ECFDF5',
                           padding: '6px 8px',
                           display: 'flex',
@@ -1704,10 +1704,10 @@ export default function SubscriptionsPage({
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontWeight: 700, fontSize: '0.8rem', color: isCancelledPlan || isExc || isSkip ? '#DC2626' : isVac ? '#B45309' : isOff ? '#9CA3AF' : '#047857' }}>
+                          <span style={{ fontWeight: 700, fontSize: '0.8rem', color: isCancelledPlan || isExc || isSkip ? '#DC2626' : isVac ? '#B45309' : isOff ? '#9CA3AF' : '#00502A' }}>
                             {dayNum}
                           </span>
-                          <span style={{ fontSize: '0.75rem', fontWeight: 600, color: isCancelledPlan || isExc || isSkip ? '#DC2626' : isVac ? '#B45309' : isOff ? '#9CA3AF' : '#047857' }}>
+                          <span style={{ fontSize: '0.75rem', fontWeight: 600, color: isCancelledPlan || isExc || isSkip ? '#DC2626' : isVac ? '#B45309' : isOff ? '#9CA3AF' : '#00502A' }}>
                             {dayName}
                           </span>
                         </div>
@@ -1779,7 +1779,7 @@ export default function SubscriptionsPage({
                           <span style={{
                             fontSize: '0.75rem',
                             fontWeight: 700,
-                            backgroundColor: '#047857',
+                            backgroundColor: '#00502A',
                             color: '#FFFFFF',
                             borderRadius: '4px',
                             padding: '1px 3px',
@@ -1791,7 +1791,7 @@ export default function SubscriptionsPage({
                           <span style={{
                             fontSize: '0.75rem',
                             fontWeight: 600,
-                            color: '#9CA3AF',
+                            color: '#5B6475',
                             textAlign: 'center'
                           }}>
                             -
@@ -1950,7 +1950,7 @@ export default function SubscriptionsPage({
                 <div style={{ marginTop: '1.25rem', borderTop: '1px solid #E5E7EB', paddingTop: '1.25rem', textAlign: 'left' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                     <h4 style={{ fontFamily: 'var(--font-title)', fontSize: '1rem', fontWeight: 700, margin: 0, color: '#111827', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <CalendarIcon size={18} style={{ color: '#047857' }} /> Subscription activity &amp; skip history ({plan.productName || 'Subscription'})
+                      <CalendarIcon size={18} style={{ color: '#00502A' }} /> Subscription activity &amp; skip history ({plan.productName || 'Subscription'})
                     </h4>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -1962,7 +1962,7 @@ export default function SubscriptionsPage({
                           padding: '4px 10px',
                           borderRadius: '12px',
                           border: '1px solid #E5E7EB',
-                          backgroundColor: '#F9FAFB',
+                          backgroundColor: '#F8FAFC',
                           fontSize: '0.82rem',
                           fontWeight: 600,
                           color: '#374151',
@@ -2005,7 +2005,7 @@ export default function SubscriptionsPage({
                   </div>
 
                   {filteredLogs.length === 0 ? (
-                    <div style={{ fontSize: '0.85rem', color: '#6B7280', padding: '0.5rem 0' }}>
+                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', padding: '0.5rem 0' }}>
                       {groupedLogs.length === 0
                         ? 'No activity or skip history recorded yet for this plan. Deliveries scheduled as planned.'
                         : 'No activity logs matching the selected filter criteria.'}
@@ -2037,7 +2037,7 @@ export default function SubscriptionsPage({
                         }
 
                         const circleBg = isResumedType ? '#ECFDF5' : '#FEF3C7';
-                        const iconColor = isResumedType ? '#047857' : '#D97706';
+                        const iconColor = isResumedType ? '#00502A' : '#D97706';
 
                         return (
                           <div key={lIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', padding: '0.85rem 1rem', borderRadius: '12px', backgroundColor: '#FFFFFF', border: '1px solid #F3F4F6' }}>
@@ -2067,11 +2067,11 @@ export default function SubscriptionsPage({
                                 <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#111827' }}>
                                   {dateDisplay} · {titleText}
                                 </div>
-                                <div style={{ fontSize: '0.82rem', color: '#6B7280', marginTop: '2px' }}>
+                                <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                                   {actorLabel} {formattedLogged ? `· ${formattedLogged}` : ''}
                                 </div>
                                 {log.notes && (
-                                  <div style={{ fontSize: '0.8rem', color: '#4B5563', marginTop: '4px', fontStyle: 'italic', backgroundColor: '#FFFFFF', padding: '4px 8px', borderRadius: '6px', border: '1px solid #E5E7EB' }}>
+                                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px', fontStyle: 'italic', backgroundColor: '#FFFFFF', padding: '4px 8px', borderRadius: '6px', border: '1px solid #E5E7EB' }}>
                                     Notes: {log.notes}
                                   </div>
                                 )}
@@ -2084,7 +2084,7 @@ export default function SubscriptionsPage({
                                   background: 'none',
                                   border: 'none',
                                   cursor: 'pointer',
-                                  color: '#9CA3AF',
+                                  color: '#5B6475',
                                   padding: '4px',
                                   borderRadius: '6px',
                                   display: 'flex',
@@ -2142,14 +2142,14 @@ export default function SubscriptionsPage({
                 </h3>
                 <button
                   onClick={() => setActiveDateModal(null)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
                 >
                   <X size={20} />
                 </button>
               </div>
 
-              <p style={{ fontSize: '0.85rem', color: '#6B7280', marginBottom: '1rem' }}>
-                Date: <strong style={{ color: '#111827' }}>{activeDateModal.dayNum} {MONTH_NAMES[activeDateModal.monthIndex]} {activeDateModal.year}</strong> • Product: <strong style={{ color: '#047857' }}>{activeDateModal.planName}</strong>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+                Date: <strong style={{ color: '#111827' }}>{activeDateModal.dayNum} {MONTH_NAMES[activeDateModal.monthIndex]} {activeDateModal.year}</strong> • Product: <strong style={{ color: '#00502A' }}>{activeDateModal.planName}</strong>
               </p>
 
               {/* Customer Skip Reason Notice (if skipped via App) */}
@@ -2190,7 +2190,7 @@ export default function SubscriptionsPage({
                   <select
                     value={modalReason}
                     onChange={(e) => setModalReason(e.target.value)}
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#F9FAFB', fontSize: '0.82rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#F8FAFC', fontSize: '0.82rem', outline: 'none' }}
                   >
                     <option value="Supply / Stock Shortage">Supply / Stock Shortage</option>
                     <option value="Heavy Rain / Weather Alert">Heavy Rain / Weather Alert</option>
@@ -2207,7 +2207,7 @@ export default function SubscriptionsPage({
                   <select
                     value={modalSuggestion}
                     onChange={(e) => setModalSuggestion(e.target.value)}
-                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#F9FAFB', fontSize: '0.82rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#F8FAFC', fontSize: '0.82rem', outline: 'none' }}
                   >
                     <option value="">-- None / Optional --</option>
                     <option value="Refund Full Day Amount (₹90) to Wallet">Refund Full Day Amount (₹90) to Wallet</option>
@@ -2280,7 +2280,7 @@ export default function SubscriptionsPage({
                       padding: '0.65rem',
                       borderRadius: '10px',
                       backgroundColor: '#ECFDF5',
-                      color: '#047857',
+                      color: '#00502A',
                       border: '1px solid #A7F3D0',
                       fontWeight: 600,
                       fontSize: '0.82rem',
@@ -2334,14 +2334,14 @@ export default function SubscriptionsPage({
                     <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.25rem', margin: 0, color: '#111827' }}>
                       Cancel Subscription Plan
                     </h3>
-                    <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: '2px 0 0 0' }}>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                       Customer: {cancelModalSub.customer?.name} • Plan: {cancelModalSub.plan?.productName}
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setCancelModalSub(null)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5B6475' }}
                 >
                   <X size={20} />
                 </button>
@@ -2360,7 +2360,7 @@ export default function SubscriptionsPage({
                       padding: '0.7rem',
                       borderRadius: '10px',
                       border: '1px solid #D1D5DB',
-                      backgroundColor: '#F9FAFB',
+                      backgroundColor: '#F8FAFC',
                       fontSize: '0.88rem',
                       fontWeight: 600,
                       color: '#111827',
@@ -2464,21 +2464,21 @@ export default function SubscriptionsPage({
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid #E5E7EB', paddingBottom: '0.75rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#ECFDF5', color: '#047857', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#ECFDF5', color: '#00502A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Sparkles size={20} />
                   </div>
                   <div>
                     <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.25rem', margin: 0, color: '#111827' }}>
                       Reactivate Subscription Plan
                     </h3>
-                    <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: '2px 0 0 0' }}>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                       Customer: {reactivateModalSub.customer?.name} • Plan: {reactivateModalSub.plan?.productName}
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setReactivateModalSub(null)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5B6475' }}
                 >
                   <X size={20} />
                 </button>
@@ -2506,8 +2506,8 @@ export default function SubscriptionsPage({
                   />
                 </div>
 
-                <div style={{ backgroundColor: '#ECFDF5', borderRadius: '10px', padding: '0.75rem 1rem', border: '1px solid #A7F3D0', fontSize: '0.84rem', color: '#047857' }}>
-                  💡 Reactivating this plan will restore status to <strong>ACTIVE</strong>, resume daily dispatches, and notify the customer in app.
+                <div style={{ backgroundColor: '#ECFDF5', borderRadius: '10px', padding: '0.75rem 1rem', border: '1px solid #A7F3D0', fontSize: '0.84rem', color: '#00502A' }}>
+                  Reactivating this plan will restore status to <strong>ACTIVE</strong>, resume daily dispatches, and notify the customer in app.
                 </div>
               </div>
 
@@ -2533,7 +2533,7 @@ export default function SubscriptionsPage({
                   style={{
                     padding: '0.65rem 1.35rem',
                     borderRadius: '10px',
-                    backgroundColor: '#047857',
+                    backgroundColor: '#00502A',
                     color: '#FFFFFF',
                     border: 'none',
                     fontWeight: 600,
@@ -2559,12 +2559,12 @@ export default function SubscriptionsPage({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', textAlign: 'left' }}>
       
       {/* Registry Title Banner */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-sub" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h2 style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, margin: 0, color: '#111827' }}>
+          <h2 className="page-heading" style={{ fontFamily: 'var(--font-title)', fontSize: '1.65rem', fontWeight: 700, margin: 0, color: '#111827' }}>
             Customer Subscriptions Registry
           </h2>
-          <p style={{ fontSize: '0.85rem', color: '#6B7280', margin: '2px 0 0 0' }}>
+          <p className="page-sub" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
             Grouped customer subscription plans, active delivery schedules, and app prepaid packages for {isHosur ? 'Hosur Hub' : 'Bangalore Hub'}.
           </p>
         </div>
@@ -2573,24 +2573,24 @@ export default function SubscriptionsPage({
           padding: '4px 12px',
           borderRadius: '16px',
           backgroundColor: '#ECFDF5',
-          color: '#047857',
+          color: '#00502A',
           fontWeight: 700,
           fontSize: '0.8rem',
           border: '1px solid #A7F3D0'
         }}>
-          🟢 Live App Sync Active
+          Live App Sync Active
         </span>
       </div>
 
       {/* Top 4 Summary Metric Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
+      <div className="stat-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
         
         {/* Card 1: SUBSCRIBED CUSTOMERS */}
         <div style={{
           backgroundColor: '#FFFFFF',
           borderRadius: '14px',
           padding: '1.15rem',
-          borderLeft: '4px solid #047857',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid #E5E7EB',
           borderRight: '1px solid #E5E7EB',
           borderBottom: '1px solid #E5E7EB',
@@ -2599,14 +2599,14 @@ export default function SubscriptionsPage({
           alignItems: 'center'
         }}>
           <div>
-            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               SUBSCRIBED CUSTOMERS
             </div>
-            <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#047857', marginTop: '2px', fontFamily: 'var(--font-title)' }}>
+            <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#00502A', marginTop: '2px', fontFamily: 'var(--font-title)' }}>
               {subscribedCustomersCount}
             </div>
           </div>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#ECFDF5', color: '#047857', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#ECFDF5', color: '#00502A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <CalendarIcon size={20} />
           </div>
         </div>
@@ -2616,7 +2616,7 @@ export default function SubscriptionsPage({
           backgroundColor: '#FFFFFF',
           borderRadius: '14px',
           padding: '1.15rem',
-          borderLeft: '4px solid #0284C7',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid #E5E7EB',
           borderRight: '1px solid #E5E7EB',
           borderBottom: '1px solid #E5E7EB',
@@ -2625,14 +2625,14 @@ export default function SubscriptionsPage({
           alignItems: 'center'
         }}>
           <div>
-            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               TOTAL ACTIVE PLANS
             </div>
-            <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#0284C7', marginTop: '2px', fontFamily: 'var(--font-title)' }}>
+            <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#00502A', marginTop: '2px', fontFamily: 'var(--font-title)' }}>
               {totalActivePlansCount}
             </div>
           </div>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#EFF6FF', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#F1F5F9', color: '#00502A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Sparkles size={20} />
           </div>
         </div>
@@ -2642,7 +2642,7 @@ export default function SubscriptionsPage({
           backgroundColor: '#FFFFFF',
           borderRadius: '14px',
           padding: '1.15rem',
-          borderLeft: '4px solid #D97706',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid #E5E7EB',
           borderRight: '1px solid #E5E7EB',
           borderBottom: '1px solid #E5E7EB',
@@ -2651,7 +2651,7 @@ export default function SubscriptionsPage({
           alignItems: 'center'
         }}>
           <div>
-            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               CUSTOMERS ON VACATION
             </div>
             <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#D97706', marginTop: '2px', fontFamily: 'var(--font-title)' }}>
@@ -2668,7 +2668,7 @@ export default function SubscriptionsPage({
           backgroundColor: '#FFFFFF',
           borderRadius: '14px',
           padding: '1.15rem',
-          borderLeft: '4px solid #DC2626',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid #E5E7EB',
           borderRight: '1px solid #E5E7EB',
           borderBottom: '1px solid #E5E7EB',
@@ -2677,7 +2677,7 @@ export default function SubscriptionsPage({
           alignItems: 'center'
         }}>
           <div>
-            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               EXPIRED / INACTIVE PLANS
             </div>
             <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#DC2626', marginTop: '2px', fontFamily: 'var(--font-title)' }}>
@@ -2694,15 +2694,15 @@ export default function SubscriptionsPage({
           backgroundColor: '#FFFFFF',
           borderRadius: '14px',
           padding: '1.15rem',
-          borderLeft: '4px solid #7C3AED',
+          borderLeft: '1px solid var(--border-color)',
           borderTop: '1px solid #E5E7EB',
           borderRight: '1px solid #E5E7EB',
           borderBottom: '1px solid #E5E7EB',
         }}>
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B7280', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             MILK TODAY
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#7C3AED', marginTop: '2px', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
+          <div style={{ fontSize: '1.85rem', fontWeight: 700, color: '#00502A', marginTop: '2px', fontFamily: 'var(--font-title)', lineHeight: 1.1 }}>
             {Number(todaysMilk.litres.toFixed(2))} L
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', borderTop: '1px solid #E5E7EB', paddingTop: '0.35rem', marginTop: '0.35rem' }}>
@@ -2740,8 +2740,8 @@ export default function SubscriptionsPage({
               { id: 'all', label: 'All Status' },
               { id: 'active', label: 'Active' },
               { id: 'vacation', label: 'On Vacation' },
-              { id: 'skipped', label: '⏸️ Skipped / Paused' },
-              { id: 'expired', label: '🔴 Expired / Inactive' },
+              { id: 'skipped', label: 'Skipped / Paused' },
+              { id: 'expired', label: 'Expired / Inactive' },
             ].map((s) => (
               <button
                 key={s.id}
@@ -2750,7 +2750,7 @@ export default function SubscriptionsPage({
                   padding: '0.38rem 0.75rem',
                   borderRadius: '8px',
                   border: '1px solid #E5E7EB',
-                  backgroundColor: statusFilter === s.id ? '#047857' : '#FFFFFF',
+                  backgroundColor: statusFilter === s.id ? '#00502A' : '#FFFFFF',
                   color: statusFilter === s.id ? '#FFFFFF' : '#374151',
                   fontWeight: 600,
                   fontSize: '0.84rem',
@@ -2794,7 +2794,7 @@ export default function SubscriptionsPage({
                   padding: '0.38rem 0.75rem',
                   borderRadius: '8px',
                   border: '1px solid #E5E7EB',
-                  backgroundColor: frequencyFilter === f.id ? '#0284C7' : '#FFFFFF',
+                  backgroundColor: frequencyFilter === f.id ? '#00502A' : '#FFFFFF',
                   color: frequencyFilter === f.id ? '#FFFFFF' : '#374151',
                   fontWeight: 600,
                   fontSize: '0.84rem',
@@ -2808,7 +2808,7 @@ export default function SubscriptionsPage({
 
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <Search size={14} style={{ position: 'absolute', left: '10px', color: '#9CA3AF' }} />
+              <Search size={14} style={{ position: 'absolute', left: '10px', color: '#5B6475' }} />
               <input
                 type="text"
                 placeholder="Search sub ID or customer..."
@@ -2818,7 +2818,7 @@ export default function SubscriptionsPage({
                   padding: '0.38rem 0.75rem 0.38rem 28px',
                   borderRadius: '8px',
                   border: '1px solid #E5E7EB',
-                  backgroundColor: '#F9FAFB',
+                  backgroundColor: '#F8FAFC',
                   fontSize: '0.84rem',
                   color: '#111827',
                   outline: 'none',
@@ -2836,7 +2836,7 @@ export default function SubscriptionsPage({
                 padding: '0.38rem 0.85rem',
                 borderRadius: '8px',
                 border: 'none',
-                backgroundColor: '#047857',
+                backgroundColor: '#00502A',
                 color: '#FFFFFF',
                 fontWeight: 600,
                 fontSize: '0.84rem',
@@ -2852,14 +2852,14 @@ export default function SubscriptionsPage({
         <div className="table-container dl-table-wrap" style={{ border: 'none', borderRadius: 0, overflowX: 'auto', backgroundColor: 'transparent' }}>
           <table className="admin-table flat-table subs-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid #E5E7EB', backgroundColor: '#F9FAFB' }}>
-                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textAlign: 'left' }}>CUSTOMER</th>
-                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textAlign: 'left' }}>PLANS</th>
-                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textAlign: 'left' }}>PRODUCTS</th>
-                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textAlign: 'left' }}>DAILY DROP</th>
-                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textAlign: 'left' }}>DAILY RATE</th>
-                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textAlign: 'left' }}>STATUS</th>
-                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: '#6B7280', textAlign: 'left' }}>ACTIONS</th>
+              <tr style={{ borderBottom: '1px solid #E5E7EB', backgroundColor: '#F8FAFC' }}>
+                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>CUSTOMER</th>
+                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>PLANS</th>
+                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>PRODUCTS</th>
+                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>DAILY DROP</th>
+                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>DAILY RATE</th>
+                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>STATUS</th>
+                <th style={{ padding: '0.85rem 1rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textAlign: 'left' }}>ACTIONS</th>
               </tr>
             </thead>
             <tbody>
@@ -2871,11 +2871,11 @@ export default function SubscriptionsPage({
                         width: '38px',
                         height: '38px',
                         border: '3.5px solid #E5E7EB',
-                        borderTop: '3.5px solid #047857',
+                        borderTop: '3.5px solid #00502A',
                         borderRadius: '50%',
                         animation: 'spinSub 0.8s linear infinite'
                       }} />
-                      <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#047857' }}>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 600, color: '#00502A' }}>
                         Syncing &amp; Fetching Subscription Plans &amp; Customer Schedules...
                       </div>
                       <style>{`@keyframes spinSub { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
@@ -2884,7 +2884,7 @@ export default function SubscriptionsPage({
                 </tr>
               ) : paginatedCustomerList.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '2.5rem', color: '#6B7280', fontSize: '0.88rem' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
                     No subscription records found matching the filters.
                   </td>
                 </tr>
@@ -2902,7 +2902,7 @@ export default function SubscriptionsPage({
                             width: '36px',
                             height: '36px',
                             borderRadius: '50%',
-                            backgroundColor: '#047857',
+                            backgroundColor: '#00502A',
                             color: '#FFFFFF',
                             fontWeight: 700,
                             fontSize: '0.85rem',
@@ -2915,7 +2915,7 @@ export default function SubscriptionsPage({
                           <div>
                             <div style={{ fontWeight: 700, color: '#111827', fontSize: '0.88rem' }}>{c.name}</div>
                             {(() => {
-                              const line = { fontSize: '0.78rem', color: '#4B5563', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' as const };
+                              const line = { fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' as const };
                               const email = emailOf(c);
                               const today = todayKey();
                               return (
@@ -2931,14 +2931,14 @@ export default function SubscriptionsPage({
                                         <CalendarIcon size={12} style={{ flexShrink: 0 }} />
                                         <span>{formatSingleDate(p.startDate)} → {end ? formatSingleDate(end) : 'no end date'}</span>
                                         {end && p.status === 'ACTIVE' && (
-                                          <span style={{ padding: '1px 7px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 600, backgroundColor: endingSoon ? '#FEF3C7' : '#ECFDF5', color: endingSoon ? '#92400E' : '#065F46' }}>
+                                          <span style={{ padding: '1px 7px', borderRadius: '999px', fontSize: '0.72rem', fontWeight: 600, backgroundColor: endingSoon ? '#FEF3C7' : '#ECFDF5', color: endingSoon ? '#92400E' : '#00421F' }}>
                                             {left}
                                           </span>
                                         )}
                                       </div>
                                     );
                                   })}
-                                  <div style={{ ...line, fontSize: '0.72rem', color: '#9CA3AF' }}>ID: {c.customerCode || c.id}</div>
+                                  <div style={{ ...line, fontSize: '0.72rem', color: '#5B6475' }}>ID: {c.customerCode || c.id}</div>
                                 </>
                               );
                             })()}
@@ -2952,7 +2952,7 @@ export default function SubscriptionsPage({
                           padding: '3px 8px',
                           borderRadius: '6px',
                           backgroundColor: '#ECFDF5',
-                          color: '#047857',
+                          color: '#00502A',
                           fontWeight: 700,
                           fontSize: '0.84rem',
                           whiteSpace: 'nowrap'
@@ -2972,7 +2972,7 @@ export default function SubscriptionsPage({
                       </td>
 
                       {/* Daily Rate */}
-                      <td style={{ verticalAlign: 'middle', padding: '0.85rem 1rem', fontWeight: 700, color: '#047857', fontSize: '0.88rem' }}>
+                      <td style={{ verticalAlign: 'middle', padding: '0.85rem 1rem', fontWeight: 700, color: '#00502A', fontSize: '0.88rem' }}>
                         ₹{c.dailyRate}/day
                       </td>
 
@@ -2981,7 +2981,7 @@ export default function SubscriptionsPage({
                         <span style={{
                           padding: '3px 10px',
                           backgroundColor: c.status === 'Active Delivery' ? '#ECFDF5' : c.status === 'On Vacation' ? '#FEF3C7' : '#F3F4F6',
-                          color: c.status === 'Active Delivery' ? '#047857' : c.status === 'On Vacation' ? '#B45309' : '#6B7280',
+                          color: c.status === 'Active Delivery' ? '#00502A' : c.status === 'On Vacation' ? '#B45309' : '#6B7280',
                           borderRadius: '12px',
                           fontSize: '0.8rem',
                           fontWeight: 700,
@@ -2998,7 +2998,7 @@ export default function SubscriptionsPage({
                           style={{
                             padding: '0.45rem 0.85rem',
                             borderRadius: '8px',
-                            backgroundColor: '#047857',
+                            backgroundColor: '#00502A',
                             color: '#FFFFFF',
                             border: 'none',
                             fontWeight: 600,
@@ -3029,10 +3029,10 @@ export default function SubscriptionsPage({
           gap: '1rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontSize: '0.84rem', color: '#6B7280' }}>
+            <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
               Showing {filteredCustomerList.length > 0 ? (currentPage - 1) * (pageSize === 9999 ? filteredCustomerList.length : pageSize) + 1 : 0} to {Math.min(currentPage * (pageSize === 9999 ? filteredCustomerList.length : pageSize), filteredCustomerList.length)} of {filteredCustomerList.length} entries
             </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', color: '#6B7280' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
               <span>Show</span>
               <select
                 value={pageSize}
@@ -3133,27 +3133,27 @@ export default function SubscriptionsPage({
                 <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.2rem', margin: 0, color: '#111827' }}>
                   Delete History Entry
                 </h3>
-                <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: '2px 0 0 0' }}>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                   Choose deletion scope for this record
                 </p>
               </div>
             </div>
 
-            <div style={{ backgroundColor: '#F9FAFB', padding: '1rem', borderRadius: '12px', border: '1px solid #E5E7EB', marginBottom: '1.25rem' }}>
+            <div style={{ backgroundColor: '#F8FAFC', padding: '1rem', borderRadius: '12px', border: '1px solid #E5E7EB', marginBottom: '1.25rem' }}>
               <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#111827' }}>
                 {deleteHistoryModal.log.reason || 'Skipped delivery'}
               </div>
-              <div style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                 Date: {deleteHistoryModal.log.date || deleteHistoryModal.log.startDate || 'N/A'}
               </div>
             </div>
 
             {deleteCountdown > 0 ? (
               <div style={{ padding: '0.85rem', borderRadius: '12px', backgroundColor: '#FEF3C7', color: '#D97706', fontSize: '0.82rem', fontWeight: 600, textAlign: 'center', marginBottom: '1.25rem' }}>
-                ⚠️ Action options enabled in {deleteCountdown} seconds...
+                Action options enabled in {deleteCountdown} seconds...
               </div>
             ) : (
-              <div style={{ padding: '0.85rem', borderRadius: '12px', backgroundColor: '#ECFDF5', color: '#047857', fontSize: '0.82rem', fontWeight: 600, textAlign: 'center', marginBottom: '1.25rem' }}>
+              <div style={{ padding: '0.85rem', borderRadius: '12px', backgroundColor: '#ECFDF5', color: '#00502A', fontSize: '0.82rem', fontWeight: 600, textAlign: 'center', marginBottom: '1.25rem' }}>
                 ✓ Verified. Select your deletion action below:
               </div>
             )}
@@ -3165,9 +3165,9 @@ export default function SubscriptionsPage({
                 style={{
                   padding: '0.75rem 1rem',
                   borderRadius: '10px',
-                  backgroundColor: deleteCountdown > 0 ? '#F3F4F6' : '#EFF6FF',
-                  color: deleteCountdown > 0 ? '#9CA3AF' : '#2563EB',
-                  border: deleteCountdown > 0 ? '1px solid #E5E7EB' : '1px solid #BFDBFE',
+                  backgroundColor: deleteCountdown > 0 ? '#F3F4F6' : '#F1F5F9',
+                  color: deleteCountdown > 0 ? '#9CA3AF' : '#00502A',
+                  border: deleteCountdown > 0 ? '1px solid #E5E7EB' : '1px solid #E2E8F0',
                   fontWeight: 600,
                   fontSize: '0.85rem',
                   cursor: deleteCountdown > 0 ? 'not-allowed' : 'pointer',
@@ -3201,7 +3201,7 @@ export default function SubscriptionsPage({
                   padding: '0.65rem 1rem',
                   borderRadius: '10px',
                   backgroundColor: 'transparent',
-                  color: '#6B7280',
+                  color: 'var(--text-muted)',
                   border: 'none',
                   fontWeight: 600,
                   fontSize: '0.82rem',
@@ -3251,14 +3251,14 @@ export default function SubscriptionsPage({
                   <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.25rem', margin: 0, color: '#111827' }}>
                     Cancel Subscription Plan
                   </h3>
-                  <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: '2px 0 0 0' }}>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                     Customer: {cancelModalSub.customer?.name} • Plan: {cancelModalSub.plan?.productName}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setCancelModalSub(null)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5B6475' }}
               >
                 <X size={20} />
               </button>
@@ -3277,7 +3277,7 @@ export default function SubscriptionsPage({
                     padding: '0.7rem',
                     borderRadius: '10px',
                     border: '1px solid #D1D5DB',
-                    backgroundColor: '#F9FAFB',
+                    backgroundColor: '#F8FAFC',
                     fontSize: '0.88rem',
                     fontWeight: 600,
                     color: '#111827',
@@ -3381,21 +3381,21 @@ export default function SubscriptionsPage({
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid #E5E7EB', paddingBottom: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#ECFDF5', color: '#047857', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#ECFDF5', color: '#00502A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Sparkles size={20} />
                 </div>
                 <div>
                   <h3 style={{ fontFamily: 'var(--font-title)', fontWeight: 700, fontSize: '1.25rem', margin: 0, color: '#111827' }}>
                     Reactivate Subscription Plan
                   </h3>
-                  <p style={{ fontSize: '0.8rem', color: '#6B7280', margin: '2px 0 0 0' }}>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                     Customer: {reactivateModalSub.customer?.name} • Plan: {reactivateModalSub.plan?.productName}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setReactivateModalSub(null)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF' }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5B6475' }}
               >
                 <X size={20} />
               </button>
@@ -3423,8 +3423,8 @@ export default function SubscriptionsPage({
                 />
               </div>
 
-              <div style={{ backgroundColor: '#ECFDF5', borderRadius: '10px', padding: '0.75rem 1rem', border: '1px solid #A7F3D0', fontSize: '0.84rem', color: '#047857' }}>
-                💡 Reactivating this plan will restore status to <strong>ACTIVE</strong>, resume daily dispatches, and notify the customer in app.
+              <div style={{ backgroundColor: '#ECFDF5', borderRadius: '10px', padding: '0.75rem 1rem', border: '1px solid #A7F3D0', fontSize: '0.84rem', color: '#00502A' }}>
+                Reactivating this plan will restore status to <strong>ACTIVE</strong>, resume daily dispatches, and notify the customer in app.
               </div>
             </div>
 
@@ -3450,7 +3450,7 @@ export default function SubscriptionsPage({
                 style={{
                   padding: '0.65rem 1.35rem',
                   borderRadius: '10px',
-                  backgroundColor: '#047857',
+                  backgroundColor: '#00502A',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,

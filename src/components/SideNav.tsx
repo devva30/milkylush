@@ -107,7 +107,9 @@ export default function SideNav({
       {isMobileOpen && <div className="sidebar-mobile-backdrop" onClick={onCloseMobile} />}
       <aside className={`sidebar-container sidenav ${isMobileOpen ? 'mobile-open' : ''}`} style={{ width }}>
         <div className="sidenav-brand">
-          <img src={logoImg} alt="MilkyLush" style={{ height: isCollapsed ? '24px' : '32px', maxWidth: isCollapsed ? '40px' : '150px', objectFit: 'contain' }} />
+          {isCollapsed
+            ? <img src="/icon-192.png" alt="MilkyLush" style={{ width: '38px', height: '38px', padding: 0 }} />
+            : <img src={logoImg} alt="MilkyLush" style={{ height: '32px', maxWidth: '150px', objectFit: 'contain' }} />}
           {!isCollapsed && consoleName && <div className="sidenav-console">{consoleName}</div>}
         </div>
 

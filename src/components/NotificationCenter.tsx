@@ -191,7 +191,7 @@ export default function NotificationCenter({
               height: '28px',
               borderRadius: '50%',
               backgroundColor: '#ECFDF5',
-              color: '#047857',
+              color: '#00502A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -217,7 +217,7 @@ export default function NotificationCenter({
               style={{
                 fontSize: '0.8rem',
                 fontWeight: 600,
-                color: '#047857',
+                color: '#00502A',
                 backgroundColor: '#ECFDF5',
                 border: '1px solid #A7F3D0',
                 borderRadius: '6px',
@@ -265,8 +265,8 @@ export default function NotificationCenter({
           style={{
             padding: '0.3rem 0.75rem',
             borderRadius: '14px',
-            border: activeFilter === 'all' ? '1px solid #047857' : '1px solid var(--border-color)',
-            backgroundColor: activeFilter === 'all' ? '#047857' : 'var(--bg-card)',
+            border: activeFilter === 'all' ? '1px solid #00502A' : '1px solid var(--border-color)',
+            backgroundColor: activeFilter === 'all' ? '#00502A' : 'var(--bg-card)',
             color: activeFilter === 'all' ? '#FFFFFF' : 'var(--text-main)',
             fontSize: '0.8rem',
             fontWeight: 600,
@@ -281,8 +281,8 @@ export default function NotificationCenter({
           style={{
             padding: '0.3rem 0.75rem',
             borderRadius: '14px',
-            border: activeFilter === 'unread' ? '1px solid #047857' : '1px solid var(--border-color)',
-            backgroundColor: activeFilter === 'unread' ? '#047857' : 'var(--bg-card)',
+            border: activeFilter === 'unread' ? '1px solid #00502A' : '1px solid var(--border-color)',
+            backgroundColor: activeFilter === 'unread' ? '#00502A' : 'var(--bg-card)',
             color: activeFilter === 'unread' ? '#FFFFFF' : 'var(--text-main)',
             fontSize: '0.8rem',
             fontWeight: 600,
@@ -298,10 +298,10 @@ export default function NotificationCenter({
         {filteredList.length > 0 ? (
           filteredList.map((notif) => {
             const getIcon = () => {
-              if (notif.type === 'order') return <ShoppingBag size={15} style={{ color: '#2563EB' }} />;
-              if (notif.type === 'subscription') return <Calendar size={15} style={{ color: '#047857' }} />;
+              if (notif.type === 'order') return <ShoppingBag size={15} style={{ color: '#00502A' }} />;
+              if (notif.type === 'subscription') return <Calendar size={15} style={{ color: '#00502A' }} />;
               if (notif.type === 'delivery') return <Truck size={15} style={{ color: '#D97706' }} />;
-              return <RefreshCw size={15} style={{ color: '#8B5CF6' }} />;
+              return <RefreshCw size={15} style={{ color: '#0A6B3C' }} />;
             };
 
             return (
@@ -331,7 +331,7 @@ export default function NotificationCenter({
                       width: '5px',
                       height: '24px',
                       borderRadius: '3px',
-                      backgroundColor: '#047857'
+                      backgroundColor: '#00502A'
                     }}
                   />
                 )}
@@ -359,7 +359,7 @@ export default function NotificationCenter({
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '2px', lineHeight: 1.35 }}>
                       {notif.message}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '4px', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.75rem', color: '#5B6475', marginTop: '4px', fontWeight: 600 }}>
                       {notif.timestamp}
                     </div>
                   </div>
@@ -371,7 +371,7 @@ export default function NotificationCenter({
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#94A3B8',
+                    color: '#5B6475',
                     cursor: 'pointer',
                     padding: '2px',
                     borderRadius: '4px'

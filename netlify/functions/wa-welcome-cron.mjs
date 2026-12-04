@@ -5,6 +5,7 @@
 // whole point of it existing: the browser version only ran while a tab was open.
 
 import { connect, getAutomations } from '../lib/firestore.mjs';
+import { recentSince } from '../lib/records.mjs';
 import { templateSpec, sendTemplate, normalizePhone, apiKey, campaignId } from '../lib/getgabs.mjs';
 import { sendWelcomeEmail } from '../lib/email.mjs';
 
@@ -36,11 +37,11 @@ export default async () => {
   const db = await connect();
   const settingsRef = db.collection(SETTINGS_PATH[0]).doc(SETTINGS_PATH[1]);
   const settings = await settingsRef.get();
-  const users = await db.collection('users').get();
 
   // First ever run: everyone already registered counts as an existing customer
   // and must not be greeted. Marking them is what stops a mass send later.
   if (!settings.exists || settings.data()?.initialized !== true) {
+    const users = await db.collection('users').get(); // the one time everyone is read
     let marked = 0;
     for (const snap of users.docs) {
       const u = snap.data();
@@ -53,7 +54,14 @@ export default async () => {
     return;
   }
 
-  const pending = users.docs
+  // Only recent signups, plus any the app has explicitly flagged, are read.
+  const [recent, flagged] = await Promise.all([
+    db.collection('users').where('createdAt', '>=', recentSince()).get(),
+    db.collection('users').where('welcomeWhatsappStatus', '==', PENDING).get(),
+  ]);
+  const candidates = new Map([...recent.docs, ...flagged.docs].map((snap) => [snap.id, snap]));
+
+  const pending = [...candidates.values()]
     .filter((snap) => !alreadyHandled(snap.data()) && reachable(snap.data()))
     .slice(0, MAX_PER_RUN);
 
@@ -122,4 +130,4 @@ export default async () => {
   }
 };
 
-export const config = { schedule: '*/5 * * * *' };
+export const config = { schedule: '*/10 * * * *' };

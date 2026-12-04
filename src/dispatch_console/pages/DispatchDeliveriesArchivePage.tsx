@@ -96,7 +96,7 @@ export default function DispatchDeliveriesArchivePage({
               borderRadius: '24px',
               border: activeTab === 'delivered' ? '1px solid #A7F3D0' : '1px solid #E2E8F0',
               backgroundColor: activeTab === 'delivered' ? '#FFFFFF' : '#F8FAFC',
-              color: activeTab === 'delivered' ? '#047857' : '#64748B',
+              color: activeTab === 'delivered' ? '#00502A' : '#64748B',
               fontWeight: 700,
               fontSize: '0.82rem',
               cursor: 'pointer',
@@ -106,7 +106,7 @@ export default function DispatchDeliveriesArchivePage({
               boxShadow: activeTab === 'delivered' ? '0 2px 6px rgba(0,0,0,0.05)' : 'none'
             }}
           >
-            <span style={{ color: '#059669' }}>🟢</span> Delivered ({deliveredOrders.length})
+            Delivered ({deliveredOrders.length})
           </button>
 
           <button
@@ -126,12 +126,12 @@ export default function DispatchDeliveriesArchivePage({
               boxShadow: activeTab === 'cancelled' ? '0 2px 6px rgba(0,0,0,0.05)' : 'none'
             }}
           >
-            <span style={{ color: '#EF4444' }}>🔴</span> Cancelled / Undelivered ({cancelledOrders.length})
+            Cancelled / Undelivered ({cancelledOrders.length})
           </button>
         </div>
 
         {/* Total Payout Floating Right */}
-        <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#047857' }}>
+        <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#00502A' }}>
           Total Payout: ₹{totalPayout}
         </div>
 
@@ -141,8 +141,8 @@ export default function DispatchDeliveriesArchivePage({
       <div style={{ backgroundColor: '#FFFFFF', borderRadius: '18px', border: '1px solid #E2E8F0', overflow: 'hidden', padding: '1.25rem' }}>
         
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.25rem' }}>
-          <span style={{ fontSize: '1.1rem' }}>🟢</span>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#047857', margin: 0 }}>
+          
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#00502A', margin: 0 }}>
             Delivered Dispatches Spec List
           </h3>
         </div>
@@ -150,7 +150,7 @@ export default function DispatchDeliveriesArchivePage({
         <div className="table-container" style={{ border: '1px solid #F1F5F9', borderRadius: '12px' }}>
           <table className="admin-table" style={{ width: '100%' }}>
             <thead>
-              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.76rem', color: '#64748B', letterSpacing: '0.04em' }}>
+              <tr style={{ backgroundColor: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.76rem', color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
                 <th style={{ padding: '0.95rem 1.25rem' }}>ORDER ID</th>
                 <th style={{ padding: '0.95rem 1.25rem' }}>CUSTOMER NAME</th>
                 <th style={{ padding: '0.95rem 1.25rem' }}>ASSIGNED RIDER</th>
@@ -163,7 +163,7 @@ export default function DispatchDeliveriesArchivePage({
             <tbody>
               {displayOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '3rem', color: '#94A3B8' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '3rem', color: '#5B6475' }}>
                     No archived dispatches in this category.
                   </td>
                 </tr>
@@ -191,11 +191,11 @@ export default function DispatchDeliveriesArchivePage({
                         {order.deliveryAddress || order.address || '—'}
                       </td>
 
-                      <td style={{ padding: '1rem 1.25rem', fontSize: '0.8rem', color: '#64748B', fontWeight: 600 }}>
+                      <td style={{ padding: '1rem 1.25rem', fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                         {order.deliveredAt ? formatDateTime(order.deliveredAt) : formatDay(order.orderDate)}
                       </td>
 
-                      <td style={{ padding: '1rem 1.25rem', fontSize: '0.8rem', color: '#64748B' }}>
+                      <td style={{ padding: '1rem 1.25rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                         {order.hasProofPhoto ? 'Photo attached' : 'No Photo'}
                       </td>
 
